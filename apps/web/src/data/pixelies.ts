@@ -4,7 +4,7 @@ import type { PixelieEntry, PixelieSection } from '@typings/pixelies';
 
 export const footerPixelies: PixelieEntry[] = [
 	{ img: '/88x31/button.png', alt: 'nyamelia (me)' },
-	{ img: '/88x31/lori_button.gif', alt: 'lori <3' },
+	{ img: '/88x31/lori_button.gif', alt: 'lori <3 (gf)' },
 ];
 
 export const pixelies = (generator: string): PixelieSection[] => {
@@ -17,7 +17,8 @@ export const pixelies = (generator: string): PixelieSection[] => {
 			name: 'friends',
 			pixelies: [
 				{ url: 'https://hazelthats.me/', img: 'https://hazelthats.me/badges/hazelthatsme.gif', alt: 'hazel' },
-				{
+				{ url: 'https://asterssmol.space/', img: 'https://asterssmol.space/imgs/asterbutton.png', alt: "aster's mystical button" },
+                {
 					url: 'https://mayaqq.dev',
 					img: 'https://mayaqq.dev/assets/88x31/me.gif',
 					alt: 'mayaqq (ty for the domain <3)',
