@@ -49,6 +49,7 @@ const { handleSubmit, resetForm } = useForm({
 	initialValues: {
 		name: '',
 		email: '',
+		subject: '',
 		message: '',
 	},
 });
