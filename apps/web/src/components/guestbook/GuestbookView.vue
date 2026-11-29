@@ -2,7 +2,7 @@
 	<AsyncState :loading="loading" :error="error" :empty="data?.data.length === 0">
 		<Paginator v-if="data" :items="data.data">
 			<template #default="{ item }">
-				<GuestbookEntry :entry="item" :clamp="limitItems" />
+				<GuestbookNote :note="item" :clamp="limitItems" />
 			</template>
 		</Paginator>
 	</AsyncState>
@@ -15,7 +15,7 @@ const props = defineProps<{
 
 import AsyncState from '@components/ui/AsyncState.vue';
 import { useWorker } from '@composables/useWorker';
-import GuestbookEntry from '@components/guestbook/GuestbookEntry.vue';
+import GuestbookNote from '@components/guestbook/GuestbookNote.vue';
 import { onMounted } from 'vue';
 import Paginator from '@components/ui/Paginator.vue';
 import type { GETGuestbook } from '@website/lib';

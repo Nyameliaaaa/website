@@ -1,6 +1,6 @@
 <template>
 	<AsyncState :loading="loading" :error="error" :empty="false">
-		<GuestbookEntry v-if="data" :entry="data" />
+		<GuestbookNote v-if="data" :note="data" />
 	</AsyncState>
 
 	<hr class="border-ctp-crust my-2 border border-dashed" />
@@ -11,7 +11,7 @@
 				label="message"
 				id="message"
 				name="message"
-				placeholder="what's wrong w this message"
+				placeholder="what's wrong w this note"
 				is-text-area
 				required
 			/>
@@ -28,12 +28,12 @@
 </template>
 
 <script setup lang="ts">
-import { useMutation } from '@/composables/useMutation';
+import GuestbookNote from '@components/guestbook/GuestbookNote.vue';
 import AsyncState from '@components/ui/AsyncState.vue';
 import Field from '@components/ui/forms/Field.vue';
 import SubmitButton from '@components/ui/forms/SubmitButton.vue';
-import GuestbookEntry from '@components/guestbook/GuestbookEntry.vue';
 import { useFormSubmit } from '@composables/useFormSubmit';
+import { useMutation } from '@composables/useMutation';
 import { useWorker } from '@composables/useWorker';
 import { toTypedSchema } from '@vee-validate/zod';
 import { postGuestbookReportSchema, type GETGuestbookID, type POSTGuestbookIDReport } from '@website/lib';

@@ -59,7 +59,7 @@
 		<hr class="border-ctp-crust my-2 border border-dashed" />
 
 		<h2 :class="`${subHeading} mb-2`">preview</h2>
-		<GuestbookEntry :entry="entry" />
+		<GuestbookNote :note="note" />
 	</form>
 </template>
 
@@ -69,7 +69,7 @@ import Field from '@components/ui/forms/Field.vue';
 import SelectMenu from '@components/ui/forms/SelectMenu.vue';
 import { useMutation } from '@composables/useMutation';
 import { CATPPUCCIN_MACCHIATO_COLORS, postGuestbookSchema, type POSTGuestbook } from '@website/lib';
-import GuestbookEntry from '@components/guestbook/GuestbookEntry.vue';
+import GuestbookNote from '@components/guestbook/GuestbookNote.vue';
 import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/zod';
 import { useFormSubmit } from '@composables/useFormSubmit';
@@ -78,7 +78,7 @@ import { subHeading } from '@lib/classes';
 
 const { mutate } = useMutation<POSTGuestbook>('guestbook');
 const date = computed(() => new Date().toISOString());
-const entry = computed(() => {
+const note = computed(() => {
 	return {
 		id: 0,
 		name: values.name || 'anonymous',
