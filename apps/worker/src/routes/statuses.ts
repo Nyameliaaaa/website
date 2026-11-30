@@ -1,4 +1,4 @@
-import { createDb, schema } from '@/db';
+import { createDb, schema } from '$/db';
 import { GETStatus, GETStatusLatest } from '@website/lib';
 import { env } from 'cloudflare:workers';
 import { desc } from 'drizzle-orm';

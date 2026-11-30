@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { formFieldDesc, formFieldLabel, formFieldOptional, formFieldRequired } from '@lib/classes';
+import { formFieldDesc, formFieldLabel, formFieldOptional, formFieldRequired } from '$lib/classes';
 
 const props = defineProps<{
 	name: string;

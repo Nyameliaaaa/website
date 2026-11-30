@@ -1,5 +1,5 @@
-import { TTL } from '@/lib/consts';
-import { cachedFetch, cacheKey } from '@/lib/requests';
+import { TTL } from '$/lib/consts';
+import { cachedFetch, cacheKey } from '$/lib/requests';
 
 export const getReleaseCoverUrl = (params: {
 	caaReleaseMbid?: string;

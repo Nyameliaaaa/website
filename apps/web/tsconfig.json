@@ -3,13 +3,13 @@
 		"jsx": "preserve",
 		"paths": {
 			"@/*": ["./src/*"],
-			"@assets/*": ["./src/assets/*"],
-			"@components/*": ["./src/components/*"],
-			"@composables/*": ["./src/composables/*"],
-			"@data/*": ["./src/data/*"],
-			"@layouts/*": ["./src/layouts/*"],
-			"@lib/*": ["./src/lib/*"],
-			"@typings/*": ["./src/types/*"]
+			"$assets/*": ["./src/assets/*"],
+			"$components/*": ["./src/components/*"],
+			"$composables/*": ["./src/composables/*"],
+			"$data/*": ["./src/data/*"],
+			"$layouts/*": ["./src/layouts/*"],
+			"$lib/*": ["./src/lib/*"],
+			"$types/*": ["./src/types/*"]
 		},
 		"strictNullChecks": true,
 		"types": ["astro/client"]

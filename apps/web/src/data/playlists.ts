@@ -1,4 +1,4 @@
-import type { Playlist } from '@typings/media';
+import type { Playlist } from '$types/media';
 
 export const playlists: Playlist[] = [
 	{

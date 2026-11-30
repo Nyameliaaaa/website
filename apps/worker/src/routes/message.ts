@@ -1,5 +1,5 @@
-import { sendDiscordPacket } from '@/lib/helpers';
-import { MessagePacket, PacketType } from '@/types/packets';
+import { sendDiscordPacket } from '$/lib/helpers';
+import { MessagePacket, PacketType } from '$/types/packets';
 import { messageSchema, isValidEmail, POSTMessage, mailToSchema } from '@website/lib';
 import { Hono } from 'hono';
 

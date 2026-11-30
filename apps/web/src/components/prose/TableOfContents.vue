@@ -49,9 +49,9 @@
 </template>
 
 <script setup lang="ts">
+import { body, link, outlineLg } from '$lib/classes';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import { Icon } from '@iconify/vue';
-import { body, link, outlineLg } from '@lib/classes';
 import type { MarkdownHeading } from 'astro';
 import { Transition } from 'vue';
 

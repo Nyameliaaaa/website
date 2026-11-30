@@ -1,5 +1,5 @@
-import { isActionRow, isButtonWithCustomID, isContainer } from '@/types/discord';
-import type { Packet } from '@/types/packets';
+import { isActionRow, isButtonWithCustomID, isContainer } from '$/types/discord';
+import type { Packet } from '$/types/packets';
 import type { APIMessageTopLevelComponent } from 'discord-api-types/v10';
 import type { Context } from 'hono';
 

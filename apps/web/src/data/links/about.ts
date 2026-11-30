@@ -1,4 +1,4 @@
-import type { LinkEntry } from '@typings/links';
+import type { LinkEntry } from '$types/links';
 
 export const meLinks: LinkEntry[] = [
 	{ label: 'pronouns.page', handle: '@nyameliaaaaa', url: 'https://en.pronouns.page/@Nyameliaaaa' },

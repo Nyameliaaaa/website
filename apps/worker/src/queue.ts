@@ -1,11 +1,11 @@
-import { COMPONENTS_V2, DISCORD_CHANNEL_ID } from '@/lib/consts';
-import { Packet, PacketType } from '@/types/packets';
+import { COMPONENTS_V2, DISCORD_CHANNEL_ID } from '$/lib/consts';
+import { Packet, PacketType } from '$/types/packets';
 import {
 	ActionRowBuilder,
 	ButtonBuilder,
 	ContainerBuilder,
 	SeparatorBuilder,
-	TextDisplayBuilder
+	TextDisplayBuilder,
 } from '@discordjs/builders';
 import { REST } from '@discordjs/rest';
 import { COLOR_VALUES } from '@website/lib';

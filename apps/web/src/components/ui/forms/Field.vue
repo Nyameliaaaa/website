@@ -27,11 +27,10 @@
 </template>
 
 <script setup lang="ts">
-import { outlineMd } from '@lib/classes';
-
+import FieldLabel from '$components/ui/forms/FieldLabel.vue';
+import { outlineMd } from '$lib/classes';
 import { useField } from 'vee-validate';
 import { computed, type InputTypeHTMLAttribute } from 'vue';
-import FieldLabel from './FieldLabel.vue';
 
 const props = withDefaults(
 	defineProps<{

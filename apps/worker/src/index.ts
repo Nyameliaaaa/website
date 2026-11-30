@@ -1,11 +1,11 @@
-import { getOrigin } from '@/lib/helpers';
-import { queue } from '@/queue';
-import discord from '@/routes/discord';
-import guestbook from '@/routes/guestbook';
-import music from '@/routes/music';
-import message from '@/routes/message';
-import rss from '@/routes/rss';
-import statuses from '@/routes/statuses';
+import { getOrigin } from '$/lib/helpers';
+import { queue } from '$/queue';
+import discord from '$/routes/discord';
+import guestbook from '$/routes/guestbook';
+import music from '$/routes/music';
+import message from '$/routes/message';
+import rss from '$/routes/rss';
+import statuses from '$/routes/statuses';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 

@@ -1,9 +1,9 @@
 ---
-import WrapLink from '@components/link/WrapLink.astro';
-import RamblingDate from '@components/rambling/RamblingDate.astro';
-import Tag from '@components/rambling/Tag.astro';
-import { leadText, link, ramblingHeader } from '@lib/classes';
-import { type CollectionEntry } from 'astro:content';
+import WrapLink from '$components/link/WrapLink.astro';
+import RamblingDate from '$components/rambling/RamblingDate.astro';
+import Tag from '$components/rambling/Tag.astro';
+import { leadText, link, ramblingHeader } from '$lib/classes';
+import type { CollectionEntry } from 'astro:content';
 
 interface Props {
 	rambling: CollectionEntry<'ramblings'>;

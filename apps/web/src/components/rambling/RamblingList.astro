@@ -1,11 +1,11 @@
 ---
-import Page from '@/layouts/Page.astro';
-import { RAMBLINGS_RSS_DESCRIPTION, RAMBLINGS_RSS_TITLE } from '@/lib/consts';
-import IconLink from '@components/link/IconLink.astro';
-import Rambling from '@components/rambling/RamblingCard.astro';
-import RamblingTagSelector from '@components/rambling/RamblingTagSelector.vue';
-import Divider from '@components/ui/Divider.astro';
-import { caption, subHeading } from '@lib/classes';
+import IconLink from '$components/link/IconLink.astro';
+import Rambling from '$components/rambling/RamblingCard.astro';
+import RamblingTagSelector from '$components/rambling/RamblingTagSelector.vue';
+import Divider from '$components/ui/Divider.astro';
+import Page from '$layouts/Page.astro';
+import { caption, subHeading } from '$lib/classes';
+import { RAMBLINGS_RSS_DESCRIPTION, RAMBLINGS_RSS_TITLE } from '$lib/consts';
 import { getCollection } from 'astro:content';
 
 const ramblings = await getCollection('ramblings');

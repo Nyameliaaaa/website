@@ -7,14 +7,7 @@
 
 	<form novalidate @submit.prevent="submit">
 		<div class="mb-4 w-full">
-			<Field
-				label="message"
-				id="message"
-				name="message"
-				placeholder="what's wrong w this note"
-				is-text-area
-				required
-			/>
+			<Field label="message" id="message" name="message" placeholder="what's wrong w this note" is-text-area required />
 		</div>
 
 		<SubmitButton
@@ -28,13 +21,13 @@
 </template>
 
 <script setup lang="ts">
-import GuestbookNote from '@components/guestbook/GuestbookNote.vue';
-import AsyncState from '@components/ui/AsyncState.vue';
-import Field from '@components/ui/forms/Field.vue';
-import SubmitButton from '@components/ui/forms/SubmitButton.vue';
-import { useFormSubmit } from '@composables/useFormSubmit';
-import { useMutation } from '@composables/useMutation';
-import { useWorker } from '@composables/useWorker';
+import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
+import AsyncState from '$components/ui/AsyncState.vue';
+import Field from '$components/ui/forms/Field.vue';
+import SubmitButton from '$components/ui/forms/SubmitButton.vue';
+import { useFormSubmit } from '$composables/useFormSubmit';
+import { useMutation } from '$composables/useMutation';
+import { useWorker } from '$composables/useWorker';
 import { toTypedSchema } from '@vee-validate/zod';
 import { postGuestbookReportSchema, type GETGuestbookID, type POSTGuestbookIDReport } from '@website/lib';
 import { useForm } from 'vee-validate';

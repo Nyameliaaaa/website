@@ -1,5 +1,5 @@
-import { socialLinks } from '@/data/links/about';
-import { gitForgeLinks, reachMeLinks } from '@/data/links/contact';
+import { socialLinks } from '$data/links/about';
+import { gitForgeLinks, reachMeLinks } from '$data/links/contact';
 
 export const getProfile = (profileName: string, searchBy: 'url' | 'label' = 'label') => {
 	const allProfiles = [...reachMeLinks, ...gitForgeLinks, ...socialLinks];

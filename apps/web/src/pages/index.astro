@@ -1,13 +1,13 @@
 ---
-import Divider from '@components/ui/Divider.astro';
-import Guestbook from '@components/guestbook/GuestbookView.vue';
-import IconButton from '@components/link/IconButton.astro';
-import IconLink from '@components/link/IconLink.astro';
-import Recents from '@components/music/Recents.vue';
-import RamblingCard from '@components/rambling/RamblingCard.astro';
-import Base from '@layouts/Base.astro';
-import { heading, leadText, pageSubtitle, pageTitle, subHeading } from '@lib/classes';
-import { RAMBLINGS_RSS_DESCRIPTION } from '@lib/consts';
+import Guestbook from '$components/guestbook/GuestbookView.vue';
+import IconButton from '$components/link/IconButton.astro';
+import IconLink from '$components/link/IconLink.astro';
+import Recents from '$components/music/Recents.vue';
+import RamblingCard from '$components/rambling/RamblingCard.astro';
+import Divider from '$components/ui/Divider.astro';
+import Base from '$layouts/Base.astro';
+import { heading, leadText, pageSubtitle, pageTitle, subHeading } from '$lib/classes';
+import { RAMBLINGS_RSS_DESCRIPTION } from '$lib/consts';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import pfp from '/public/about/pfp.jpg';

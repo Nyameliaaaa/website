@@ -7,10 +7,10 @@
 </template>
 
 <script setup lang="ts">
-import { useWorker } from '@/composables/useWorker';
-import AsyncState from '@components/ui/AsyncState.vue';
-import MediaGrid from '@components/ui/MediaGrid.vue';
-import type { MediaGridItem } from '@typings/media';
+import AsyncState from '$components/ui/AsyncState.vue';
+import MediaGrid from '$components/ui/MediaGrid.vue';
+import { useWorker } from '$composables/useWorker';
+import type { MediaGridItem } from '$types/media';
 import type { GETMusicTopArtists } from '@website/lib';
 import { onMounted } from 'vue';
 

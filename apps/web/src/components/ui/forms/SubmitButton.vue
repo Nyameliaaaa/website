@@ -39,9 +39,9 @@
 </template>
 
 <script setup lang="ts">
-import { useFormContext } from 'vee-validate';
-import { formFieldDesc, outlineLg } from '@lib/classes';
+import { formFieldDesc, outlineLg } from '$lib/classes';
 import { Icon } from '@iconify/vue';
+import { useFormContext } from 'vee-validate';
 
 defineProps<{
 	loadingText: string;

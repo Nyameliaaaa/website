@@ -1,4 +1,4 @@
-import type { LinkEntry, LinkWithComment } from '@typings/links';
+import type { LinkWithComment } from '$types/links';
 
 export const reachMeLinks: LinkWithComment[] = [
 	{
@@ -73,4 +73,3 @@ export const gitForgeLinks: LinkWithComment[] = [
 		},
 	},
 ];
-

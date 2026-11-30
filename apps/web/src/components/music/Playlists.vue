@@ -5,9 +5,9 @@
 </template>
 
 <script setup lang="ts">
-import type { MediaGridItem, Playlist } from '@typings/media';
-import MediaGrid from '@components/ui/MediaGrid.vue';
-import { playlists } from '@data/playlists';
+import MediaGrid from '$components/ui/MediaGrid.vue';
+import { playlists } from '$data/playlists';
+import type { MediaGridItem, Playlist } from '$types/media';
 
 const migrateDataFormat = (data: Playlist[]): MediaGridItem[] => {
 	return data.map(playlist => ({

@@ -1,7 +1,7 @@
-import { createDb, schema } from '@/db';
-import { EPHEMERAL } from '@/lib/consts';
-import { disableDelete } from '@/lib/helpers';
-import { isLabel, isSlashCommand, isTextInput } from '@/types/discord';
+import { createDb, schema } from '$/db';
+import { EPHEMERAL } from '$/lib/consts';
+import { disableDelete } from '$/lib/helpers';
+import { isLabel, isSlashCommand, isTextInput } from '$/types/discord';
 import {
 	ContainerBuilder,
 	LabelBuilder,

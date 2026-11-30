@@ -1,4 +1,4 @@
-import type { ObsessionSection } from '@/types/obsessions';
+import type { ObsessionSection } from '$types/obsessions';
 
 export const musicObsessions: ObsessionSection[] = [
 	{

@@ -1,12 +1,12 @@
-import { createDb, schema } from '@/db';
-import { sendDiscordPacket } from '@/lib/helpers';
-import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '@/types/packets';
+import { createDb, schema } from '$/db';
+import { sendDiscordPacket } from '$/lib/helpers';
+import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '$/types/packets';
 import {
 	type GETGuestbook,
 	GETGuestbookID,
 	type POSTGuestbook,
 	postGuestbookReportSchema,
-	postGuestbookSchema
+	postGuestbookSchema,
 } from '@website/lib';
 import { env } from 'cloudflare:workers';
 import { desc, eq, getTableColumns } from 'drizzle-orm';

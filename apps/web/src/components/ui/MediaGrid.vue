@@ -38,8 +38,8 @@
 </template>
 
 <script setup lang="ts">
-import FallbackImage from '@components/ui/FallbackImage.vue';
-import type { MediaGridItem } from '@typings/media';
+import FallbackImage from '$components/ui/FallbackImage.vue';
+import type { MediaGridItem } from '$types/media';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 const {

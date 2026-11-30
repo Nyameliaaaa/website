@@ -48,9 +48,9 @@
 </template>
 
 <script setup lang="ts">
+import { outlineLg } from '$lib/classes';
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/vue';
 import { Icon } from '@iconify/vue';
-import { outlineLg } from '@lib/classes';
 import { navigate } from 'astro:transitions/client';
 import { ref } from 'vue';
 

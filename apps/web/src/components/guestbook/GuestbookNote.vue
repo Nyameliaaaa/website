@@ -66,8 +66,8 @@
 </template>
 
 <script setup lang="ts">
+import { caption, leadText, outlineLg } from '$lib/classes';
 import { Icon } from '@iconify/vue';
-import { caption, leadText, outlineLg } from '@lib/classes';
 import type { GETGuestbookID } from '@website/lib';
 
 defineProps<{

@@ -63,11 +63,11 @@
 </template>
 
 <script setup lang="ts">
+import FieldLabel from '$components/ui/forms/FieldLabel.vue';
+import { outlineLg } from '$lib/classes';
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/vue';
 import { Icon } from '@iconify/vue';
-import { outlineLg } from '@lib/classes';
 import { useField } from 'vee-validate';
-import FieldLabel from './FieldLabel.vue';
 
 const props = defineProps<{
 	name: string;

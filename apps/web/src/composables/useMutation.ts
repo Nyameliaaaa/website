@@ -1,4 +1,4 @@
-import { WORKERS_URL } from '@lib/consts';
+import { WORKERS_URL } from '$lib/consts';
 import { ref } from 'vue';
 
 export const useMutation = <TBody>(endpoint: string) => {
@@ -12,7 +12,7 @@ export const useMutation = <TBody>(endpoint: string) => {
 		try {
 			const res = await fetch(`${WORKERS_URL}/api/${endpoint}`, {
 				method: 'POST',
-				body: JSON.stringify(body)
+				body: JSON.stringify(body),
 			});
 
 			if (!res.ok) {

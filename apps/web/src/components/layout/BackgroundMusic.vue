@@ -23,9 +23,9 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
 import { Icon } from '@iconify/vue';
 import { useStorage } from '@vueuse/core';
+import { onMounted, onUnmounted, ref } from 'vue';
 
 const audioElement = ref<HTMLAudioElement | null>(null);
 const musicPlaying = useStorage('music-playing', true);

@@ -1,4 +1,4 @@
-import type { PixelieEntry, PixelieSection } from '@typings/pixelies';
+import type { PixelieEntry, PixelieSection } from '$types/pixelies';
 
 // https://gayspace.fr/images/buttons/button.gif
 
@@ -17,8 +17,12 @@ export const pixelies = (generator: string): PixelieSection[] => {
 			name: 'friends',
 			pixelies: [
 				{ url: 'https://hazelthats.me/', img: 'https://hazelthats.me/badges/hazelthatsme.gif', alt: 'hazel' },
-				{ url: 'https://asterssmol.space/', img: 'https://asterssmol.space/imgs/asterbutton.png', alt: "aster's mystical button" },
-                {
+				{
+					url: 'https://asterssmol.space/',
+					img: 'https://asterssmol.space/imgs/asterbutton.png',
+					alt: "aster's mystical button",
+				},
+				{
 					url: 'https://mayaqq.dev',
 					img: 'https://mayaqq.dev/assets/88x31/me.gif',
 					alt: 'mayaqq (ty for the domain <3)',

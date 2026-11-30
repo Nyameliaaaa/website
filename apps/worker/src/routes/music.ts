@@ -1,6 +1,6 @@
-import { LISTENBRAINZ_BASE, LISTENBRAINZ_USER, TTL } from '@/lib/consts';
-import { getArtistImage, getReleaseCoverUrl } from '@/lib/music';
-import { cachedFetch } from '@/lib/requests';
+import { LISTENBRAINZ_BASE, LISTENBRAINZ_USER, TTL } from '$/lib/consts';
+import { getArtistImage, getReleaseCoverUrl } from '$/lib/music';
+import { cachedFetch } from '$/lib/requests';
 import type {
 	GETMusicTopAlbums,
 	GETMusicTopArtists,

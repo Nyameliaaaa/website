@@ -1,8 +1,8 @@
-import { RAMBLINGS_RSS_DESCRIPTION, RAMBLINGS_RSS_TITLE } from '@lib/consts';
+import { RAMBLINGS_RSS_DESCRIPTION, RAMBLINGS_RSS_TITLE } from '$lib/consts';
+import { readingTime } from '$lib/readingTime';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { create } from 'xmlbuilder2';
-import { readingTime } from '@lib/readingTime';
 
 export async function GET(context: APIContext) {
 	const ramblings = await getCollection('ramblings');

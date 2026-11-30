@@ -1,4 +1,4 @@
-import { createDb } from '@/db';
+import { createDb } from '$/db';
 import { STATUSES_RSS_DESCRIPTION, STATUSES_RSS_TITLE } from '@website/lib';
 import { statuses } from '@website/schema';
 import { env } from 'cloudflare:workers';
