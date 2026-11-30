@@ -1,17 +1,16 @@
+import { COMPONENTS_V2, DISCORD_CHANNEL_ID } from '@/lib/consts';
 import { Packet, PacketType } from '@/types/packets';
 import {
 	ActionRowBuilder,
 	ButtonBuilder,
 	ContainerBuilder,
-	EmbedBuilder,
 	SeparatorBuilder,
-	TextDisplayBuilder,
+	TextDisplayBuilder
 } from '@discordjs/builders';
 import { REST } from '@discordjs/rest';
 import { COLOR_VALUES } from '@website/lib';
 import { ButtonStyle } from 'discord-api-types/payloads/v10';
 import { Routes } from 'discord-api-types/rest/v10';
-import { COMPONENTS_V2, CONTACT_CHANNEL_ID, NEW_GUESTBOOK_ENTRY_CHANNEL_ID, REPORT_CHANNEL_ID } from './lib/consts';
 
 export const queue: ExportedHandlerQueueHandler<Cloudflare.Env, Packet> = async (batch, env) => {
 	const rest = new REST({ version: '10' }).setToken(env.DISCORD_TOKEN);
@@ -56,7 +55,7 @@ export const queue: ExportedHandlerQueueHandler<Cloudflare.Env, Packet> = async 
 						])
 					);
 
-				await rest.post(Routes.channelMessages(NEW_GUESTBOOK_ENTRY_CHANNEL_ID), {
+				await rest.post(Routes.channelMessages(DISCORD_CHANNEL_ID.GUESTBOOK_ENTRY), {
 					body: { components: [container], flags: COMPONENTS_V2 },
 				});
 
@@ -104,7 +103,7 @@ export const queue: ExportedHandlerQueueHandler<Cloudflare.Env, Packet> = async 
 						])
 					);
 
-				await rest.post(Routes.channelMessages(REPORT_CHANNEL_ID), {
+				await rest.post(Routes.channelMessages(DISCORD_CHANNEL_ID.GUESTBOOK_REPORT), {
 					body: { components: [container], flags: COMPONENTS_V2 },
 				});
 
@@ -114,20 +113,6 @@ export const queue: ExportedHandlerQueueHandler<Cloudflare.Env, Packet> = async 
 
 			case PacketType.Message: {
 				const { data } = body;
-
-				const embed = new EmbedBuilder()
-					.setTitle(data.name)
-					.setDescription(data.message)
-					.setAuthor({ name: 'new message ^^' })
-					.setFields({ name: 'email', value: data.email })
-					.setColor(COLOR_VALUES.pink);
-
-				const actionRow = new ActionRowBuilder().addComponents([
-					new ButtonBuilder()
-						.setLabel('reply')
-						.setStyle(ButtonStyle.Link)
-						.setURL(`${body.workerUrl}/api/message/mail?to=${data.email}`),
-				]);
 
 				const container = new ContainerBuilder()
 					.setAccentColor(COLOR_VALUES['pink'])
@@ -149,7 +134,7 @@ export const queue: ExportedHandlerQueueHandler<Cloudflare.Env, Packet> = async 
 						)
 					);
 
-				await rest.post(Routes.channelMessages(CONTACT_CHANNEL_ID), {
+				await rest.post(Routes.channelMessages(DISCORD_CHANNEL_ID.MESSAGE), {
 					body: { components: [container], flags: COMPONENTS_V2 },
 				});
 
