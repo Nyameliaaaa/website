@@ -32,7 +32,7 @@ const props = defineProps<{
 import AsyncState from '$components/ui/AsyncState.vue';
 import { useWorker } from '$composables/useWorker';
 import { caption, leadText, link } from '$lib/classes';
-import type { GETStatusLatest } from '@website/lib';
+import type { GETStatusLatest } from '@website/contracts';
 import { onMounted } from 'vue';
 
 const { loading, error, data, useFetch } = useWorker<GETStatusLatest>('statuses/latest');

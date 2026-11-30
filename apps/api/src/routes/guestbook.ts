@@ -7,7 +7,7 @@ import {
 	type POSTGuestbook,
 	postGuestbookReportSchema,
 	postGuestbookSchema,
-} from '@website/lib';
+} from '@website/contracts';
 import { env } from 'cloudflare:workers';
 import { desc, eq, getTableColumns } from 'drizzle-orm';
 import { Hono } from 'hono';

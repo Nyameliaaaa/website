@@ -8,7 +8,7 @@ import type {
 	MusicAlbum,
 	MusicArtist,
 	MusicRecentSong,
-} from '@website/lib';
+} from '@website/contracts';
 import { Hono } from 'hono';
 
 const music = new Hono<{ Bindings: Cloudflare.Env }>();

@@ -68,7 +68,7 @@
 <script setup lang="ts">
 import { caption, leadText, outlineLg } from '$lib/classes';
 import { Icon } from '@iconify/vue';
-import type { GETGuestbookID } from '@website/lib';
+import type { GETGuestbookID } from '@website/contracts';
 
 defineProps<{
 	note: GETGuestbookID;

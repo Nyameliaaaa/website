@@ -1,4 +1,4 @@
-import { GuestbookRow, POSTGuestbookIDReport, POSTMessage } from '@website/lib';
+import { GuestbookRow, POSTGuestbookIDReport, POSTMessage } from '@website/contracts';
 
 export enum PacketType {
 	Report,

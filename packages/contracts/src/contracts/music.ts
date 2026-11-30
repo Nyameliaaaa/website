@@ -1,4 +1,4 @@
-import { GETArray } from './helpers';
+import { GETArray } from '@website/lib';
 
 export interface MusicRecentSong {
 	name: string;

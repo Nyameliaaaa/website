@@ -29,7 +29,7 @@ import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { useWorker } from '$composables/useWorker';
 import { toTypedSchema } from '@vee-validate/zod';
-import { postGuestbookReportSchema, type GETGuestbookID, type POSTGuestbookIDReport } from '@website/lib';
+import { postGuestbookReportSchema, type GETGuestbookID, type POSTGuestbookIDReport } from '@website/contracts';
 import { useForm } from 'vee-validate';
 import { onMounted } from 'vue';
 

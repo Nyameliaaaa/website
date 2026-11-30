@@ -1,5 +1,5 @@
 import { createDb, schema } from '$/db';
-import { GETStatus, GETStatusLatest } from '@website/lib';
+import { GETStatus, GETStatusLatest } from '@website/contracts';
 import { env } from 'cloudflare:workers';
 import { desc } from 'drizzle-orm';
 import { Hono } from 'hono';

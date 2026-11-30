@@ -1,5 +1,11 @@
 {
-	"name": "website",
+	"name": "@nyamelia/website",
+	"version": "6",
+	"author": {
+		"name": "Amelia Winters",
+		"email": "nyameliaaaa@proton.me",
+		"url": "https://nyamelia.is-immensely.gay"
+	},
 	"private": true,
 	"packageManager": "pnpm@11.1.2",
 	"type": "module",
@@ -8,10 +14,10 @@
 		"web:local": "pnpm --filter web dev:local",
 		"web:build": "pnpm --filter web build",
 		"web:astro": "pnpm --filter web astro",
-		"worker:dev": "pnpm --filter worker dev",
-		"worker:deploy": "pnpm --filter worker deploy",
-		"worker:wrangler": "pnpm --filter worker wrangler",
-		"worker:types": "pnpm --filter worker types"
+		"api:dev": "pnpm --filter api dev",
+		"api:deploy": "pnpm --filter api deploy",
+		"api:wrangler": "pnpm --filter api wrangler",
+		"api:types": "pnpm --filter api types"
 	},
 	"devDependencies": {
 		"prettier": "^3.8.3",

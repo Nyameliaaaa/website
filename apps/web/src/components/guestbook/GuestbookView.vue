@@ -17,7 +17,7 @@ import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
 import AsyncState from '$components/ui/AsyncState.vue';
 import Paginator from '$components/ui/Paginator.vue';
 import { useWorker } from '$composables/useWorker';
-import type { GETGuestbook } from '@website/lib';
+import type { GETGuestbook } from '@website/contracts';
 import { onMounted } from 'vue';
 
 const { loading, error, data, useFetch } = useWorker<GETGuestbook>('guestbook');

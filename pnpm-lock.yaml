@@ -47,6 +47,9 @@ importers:
       '@vueuse/core':
         specifier: ^15.0.0
         version: 15.0.0(vue@3.5.34(typescript@6.0.3))
+      '@website/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@website/lib':
         specifier: workspace:*
         version: link:../../packages/lib
@@ -105,6 +108,9 @@ importers:
       '@discordjs/rest':
         specifier: ^2.6.1
         version: 2.6.1
+      '@website/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@website/lib':
         specifier: workspace:*
         version: link:../../packages/lib
@@ -137,8 +143,11 @@ importers:
         specifier: ^4.87.0
         version: 4.90.1
 
-  packages/lib:
+  packages/contracts:
     dependencies:
+      '@website/lib':
+        specifier: workspace:*
+        version: link:../lib
       '@website/schema':
         specifier: workspace:*
         version: link:../schema
@@ -148,6 +157,12 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/lib:
+    dependencies:
+      '@website/schema':
+        specifier: workspace:*
+        version: link:../schema
 
   packages/schema:
     dependencies:

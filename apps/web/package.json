@@ -1,5 +1,6 @@
 {
 	"name": "web",
+	"private": "true",
 	"type": "module",
 	"version": "0.0.1",
 	"engines": {
@@ -21,6 +22,7 @@
 		"@tailwindcss/vite": "^4.2.4",
 		"@vee-validate/zod": "^4.15.1",
 		"@vueuse/core": "^15.0.0",
+		"@website/contracts": "workspace:*",
 		"@website/lib": "workspace:*",
 		"astro": "^7.4.13",
 		"astro-expressive-code": "^0.44.4",

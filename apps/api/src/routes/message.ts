@@ -1,6 +1,6 @@
 import { sendDiscordPacket } from '$/lib/helpers';
 import { MessagePacket, PacketType } from '$/types/packets';
-import { messageSchema, isValidEmail, POSTMessage, mailToSchema } from '@website/lib';
+import { mailToSchema, messageSchema, POSTMessage } from '@website/contracts';
 import { Hono } from 'hono';
 
 const message = new Hono<{ Bindings: Cloudflare.Env }>();
