@@ -18,6 +18,49 @@ importers:
         specifier: ^0.8.0
         version: 0.8.0(prettier-plugin-astro@0.14.1)(prettier@3.8.3)
 
+  apps/api:
+    dependencies:
+      '@discordjs/builders':
+        specifier: ^1.15.0
+        version: 1.15.0
+      '@discordjs/rest':
+        specifier: ^2.6.1
+        version: 2.6.1
+      '@website/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@website/lib':
+        specifier: workspace:*
+        version: link:../../packages/lib
+      '@website/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
+      drizzle-orm:
+        specifier: ^0.45.2
+        version: 0.45.2(@libsql/client@0.17.3)
+      hono:
+        specifier: ^4.12.15
+        version: 4.12.18
+      hono-discord-verify:
+        specifier: ^0.4.2
+        version: 0.4.2
+    devDependencies:
+      '@libsql/client':
+        specifier: ^0.17.3
+        version: 0.17.3
+      '@types/node':
+        specifier: ^25.6.0
+        version: 25.7.0
+      discord-api-types:
+        specifier: ^0.38.47
+        version: 0.38.59
+      drizzle-kit:
+        specifier: ^0.31.10
+        version: 0.31.10
+      wrangler:
+        specifier: ^4.87.0
+        version: 4.90.1
+
   apps/web:
     dependencies:
       '@astrojs/mdx':
@@ -99,49 +142,6 @@ importers:
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
-
-  apps/worker:
-    dependencies:
-      '@discordjs/builders':
-        specifier: ^1.15.0
-        version: 1.15.0
-      '@discordjs/rest':
-        specifier: ^2.6.1
-        version: 2.6.1
-      '@website/contracts':
-        specifier: workspace:*
-        version: link:../../packages/contracts
-      '@website/lib':
-        specifier: workspace:*
-        version: link:../../packages/lib
-      '@website/schema':
-        specifier: workspace:*
-        version: link:../../packages/schema
-      drizzle-orm:
-        specifier: ^0.45.2
-        version: 0.45.2(@libsql/client@0.17.3)
-      hono:
-        specifier: ^4.12.15
-        version: 4.12.18
-      hono-discord-verify:
-        specifier: ^0.4.2
-        version: 0.4.2
-    devDependencies:
-      '@libsql/client':
-        specifier: ^0.17.3
-        version: 0.17.3
-      '@types/node':
-        specifier: ^25.6.0
-        version: 25.7.0
-      discord-api-types:
-        specifier: ^0.38.47
-        version: 0.38.47
-      drizzle-kit:
-        specifier: ^0.31.10
-        version: 0.31.10
-      wrangler:
-        specifier: ^4.87.0
-        version: 4.90.1
 
   packages/contracts:
     dependencies:
@@ -702,11 +702,11 @@ packages:
 
   '@esbuild-kit/core-utils@3.3.2':
     resolution: {integrity: sha512-sPRAnw9CdSsRmEtnsl2WXWdyquogVpB3yZ3dgwJfe8zrOzTsV7cJvmwrKVa+0ma5BoiGJ+BoqkMvawbayKUsqQ==}
-    deprecated: 'Merged into tsx: https://tsx.is'
+    deprecated: 'Merged into tsx: https://tsx.hirok.io'
 
   '@esbuild-kit/esm-loader@2.6.5':
     resolution: {integrity: sha512-FxEMIkJKnodyA1OaCUoEvbYRkoZlLZ4d/eXFu9Fh8CbBBgP5EmZxrfTRyN0qpXZ4vOvqnE5YdRdcrmUUXuU+dA==}
-    deprecated: 'Merged into tsx: https://tsx.is'
+    deprecated: 'Merged into tsx: https://tsx.hirok.io'
 
   '@esbuild/aix-ppc64@0.25.12':
     resolution: {integrity: sha512-Hhmwd6CInZ3dwpuGTF8fJG6yoWmsToE+vYgD4nytZVxcu1ulHpUQRAB1UJ8+N1Am3Mz4+xOByoQoSZf4D+CpkA==}
@@ -2636,9 +2636,6 @@ packages:
   direction@2.0.1:
     resolution: {integrity: sha512-9S6m9Sukh1cZNknO1CWAr2QAWsbKLafQiyM5gZ7VgXHeuaoUwffKN4q6NC4A/Mf9iiPlOXQEKW/Mv/mh9/3YFA==}
     hasBin: true
-
-  discord-api-types@0.38.47:
-    resolution: {integrity: sha512-XgXQodHQBAE6kfD7kMvVo30863iHX1LHSqNq6MGUTDwIFCCvHva13+rwxyxVXDqudyApMNAd32PGjgVETi5rjA==}
 
   discord-api-types@0.38.59:
     resolution: {integrity: sha512-LZqh8gvWU/Bhl9qEVIRLeLJuaPGO7rA26IXLrXnMcjXxofh/h5UhP6notfCTj4X5kR1ogMvVgcrVYIuynY/CxQ==}
@@ -4639,7 +4636,7 @@ snapshots:
 
   '@discordjs/formatters@0.6.2':
     dependencies:
-      discord-api-types: 0.38.47
+      discord-api-types: 0.38.59
 
   '@discordjs/rest@2.6.1':
     dependencies:
@@ -4648,14 +4645,14 @@ snapshots:
       '@sapphire/async-queue': 1.5.5
       '@sapphire/snowflake': 3.5.5
       '@vladfrangu/async_event_emitter': 2.4.7
-      discord-api-types: 0.38.47
+      discord-api-types: 0.38.59
       magic-bytes.js: 1.13.0
       tslib: 2.8.1
       undici: 6.24.1
 
   '@discordjs/util@1.2.0':
     dependencies:
-      discord-api-types: 0.38.47
+      discord-api-types: 0.38.59
 
   '@drizzle-team/brocli@0.10.2': {}
 
@@ -5318,7 +5315,7 @@ snapshots:
   '@jridgewell/trace-mapping@0.3.9':
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   '@libsql/client@0.17.3':
     dependencies:
@@ -6298,8 +6295,6 @@ snapshots:
   diff@9.0.0: {}
 
   direction@2.0.1: {}
-
-  discord-api-types@0.38.47: {}
 
   discord-api-types@0.38.59: {}
 
