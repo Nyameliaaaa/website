@@ -11,25 +11,38 @@ const {
 	data: { pubDate, updatedDate },
 	...rambling
 } = Astro.props;
+
+const icons = [
+	{ icon: 'calendar-clock', label: 'date published', data: pubDate, isDate: true, condition: true },
+	{ icon: 'calendar-edit', label: 'last updated', data: updatedDate, isDate: true, condition: updatedDate },
+	{
+		icon: 'clock outline',
+		label: 'reading time',
+		data: `${readingTime(rambling.body ?? '')} mins`,
+		isDate: false,
+		condition: true,
+	},
+];
 ---
 
 <div class="flex flex-row max-lg:gap-1 lg:gap-4 items-center">
 	<div class="flex flex-row gap-2 items-center">
-		<Icon name="mdi:calendar-clock" size="20" class={ramblingIcon} title="date published" />
-		<p class={ramblingLabel}><FormattedDate date={pubDate} /></p>
+		<Icon name="mdi:calendar-clock" size="20" class={ramblingIcon} title="date published" aria-hidden />
+		<p class={ramblingLabel}><span class="sr-only">published: </span><FormattedDate date={pubDate} /></p>
 	</div>
 	{
 		updatedDate && (
 			<div class="flex flex-row gap-2 items-center">
-				<Icon name="mdi:calendar-edit" size="20" class={ramblingIcon} title="date updated" />
+				<Icon name="mdi:calendar-edit" size="20" class={ramblingIcon} title="date updated" aria-hidden />
 				<p class={ramblingLabel}>
+					<span class="sr-only">updated: </span>
 					<FormattedDate date={updatedDate} />
 				</p>
 			</div>
 		)
 	}
 	<div class="flex flex-row gap-2 items-center">
-		<Icon name="mdi:clock-outline" size="20" class={ramblingIcon} title="reading time" />
-		<p class={ramblingLabel}>{readingTime(rambling.body ?? '')} mins</p>
+		<Icon name="mdi:clock-outline" size="20" class={ramblingIcon} title="reading time" aria-hidden />
+		<p class={ramblingLabel}><span class="sr-only">reading time: </span>{readingTime(rambling.body ?? '')} mins</p>
 	</div>
 </div>

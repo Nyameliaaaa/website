@@ -1,6 +1,6 @@
 ---
 import WrapLink from '$components/link/WrapLink.astro';
-import { formFieldLabel } from '$lib/classes';
+import { formFieldLabel, outlineMd } from '$lib/classes';
 
 interface Props {
 	tag: string;
@@ -11,7 +11,11 @@ const { tag } = Astro.props;
 
 <WrapLink
 	href={`/ramblings/tags/${tag}`}
-	class="border-2 border-ctp-surface0 px-2 rounded-md bg-ctp-crust hover:bg-ctp-surface1 transition-colors duration-300 baseAccentOutline"
+	class:list={[
+		'border-2 border-ctp-surface0 px-2 bg-ctp-crust hover:bg-ctp-surface1 transition-colors duration-300',
+		formFieldLabel,
+		outlineMd,
+	]}
 >
-	<p class={formFieldLabel}># {tag}</p>
+	# {tag}
 </WrapLink>

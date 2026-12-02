@@ -4,45 +4,41 @@ import { headerLinks } from '$data/links/navigation';
 import { text, websiteTitle } from '$lib/classes';
 
 const isActiveURL = (href: string) => {
-	const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-	const subpath = pathname.match(/[^\/]+/g);
-	const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+	const pathname = Astro.url.pathname;
 
-	return isActive;
+	if (href === '/') return pathname === '/';
+	return pathname === href || pathname.startsWith(`${href}/`);
+};
+
+const styleLink = (active: boolean) => {
+	return text({
+		color: active ? 'accent' : 'primary',
+		weight: 'medium',
+		hover: 'underline',
+		size: 'lg',
+		class: 'px-2',
+		accentOutline: 'md',
+	});
 };
 ---
 
 <header>
 	<nav
-		class:list={[
-			'flex flex-col gap-2 items-center justify-center select-none',
-			'lg:flex-row lg:justify-between lg:items-center',
-		]}
+		class="flex flex-col gap-2 items-center justify-center select-none lg:flex-row lg:justify-between lg:items-center"
 	>
-		<span>
-			<WrapLink href="/" class={websiteTitle}>amelia :3</WrapLink>
-		</span>
+		<WrapLink href="/" class={websiteTitle} aria-label="amelia home">amelia :3</WrapLink>
+
 		<ul
 			class="flex flex-row p-2 rounded-lg bg-ctp-crust border-2 border-dashed border-ctp-mantle divide-x-2 divide-ctp-base divide-dashed"
 		>
 			{
-				headerLinks.map((url, index) => {
-					const active = isActiveURL(url.url);
+				headerLinks.map((link, index) => {
+					const active = isActiveURL(link.url);
 
 					return (
 						<li transition:name={`header-link-${index}`} transition:animate="fade">
-							<WrapLink
-								href={url.url}
-								class={text({
-									color: active ? 'accent' : 'primary',
-									weight: 'medium',
-									hover: 'underline',
-									size: 'lg',
-									class: 'px-2',
-									accentOutline: 'md',
-								})}
-							>
-								{url.name}
+							<WrapLink href={link.url} aria-current={active ? 'page' : undefined} class={styleLink(active)}>
+								{link.name}
 							</WrapLink>
 						</li>
 					);

@@ -2,39 +2,45 @@
 import WrapLink from '$components/link/WrapLink.astro';
 import RamblingDate from '$components/rambling/RamblingDate.astro';
 import Tag from '$components/rambling/Tag.astro';
-import { leadText, link, ramblingHeader } from '$lib/classes';
+import { leadText, link, outlineMd, ramblingHeader } from '$lib/classes';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
 	rambling: CollectionEntry<'ramblings'>;
 }
+
 const { rambling } = Astro.props;
+const headingId = `rambling-${rambling.id}-heading`;
+const descId = `rambling-${rambling.id}-desc`;
 ---
 
-<li class="rounded-lg py-2">
-	<article transition:name={rambling.id}>
-		<div class="mb-2.5">
-			<WrapLink class="mb-1.25" href={`/ramblings/${rambling.id}/`}>
-				<h2 class:list={[ramblingHeader, link]}>
+<li class="rounded-lg py-2" transition:name={`rambling-${rambling.id}`} transition:animate="fade">
+	<article aria-labelledby={headingId} aria-describedby={descId}>
+		<header class="mb-2.5">
+			<h2 id={headingId} class:list={[ramblingHeader, link, 'mb-1.25']}>
+				<WrapLink href={`/ramblings/${rambling.id}`} class={outlineMd}>
 					{rambling.data.title}
-				</h2>
-			</WrapLink>
-			<RamblingDate {...rambling} />
-		</div>
+				</WrapLink>
+			</h2>
 
-		<div class="mb-1 pl-2 border-l-2 border-ctp-surface0">
+			<RamblingDate {...rambling} />
+		</header>
+
+		<div class="mb-1 pl-2 border-l-2 border-ctp-surface0" id={descId}>
 			<p class={leadText}>
 				{rambling.data.description}
 			</p>
 		</div>
 
 		{
-			rambling.data.tags && (
-				<div class="flex flex-row flex-wrap gap-2 mt-2">
+			rambling.data.tags && rambling.data.tags.length > 0 && (
+				<ul class="flex flex-row flex-wrap gap-2 mt-2" aria-label="tags">
 					{rambling.data.tags.map(tag => (
-						<Tag tag={tag} />
+						<li>
+							<Tag tag={tag} />
+						</li>
 					))}
-				</div>
+				</ul>
 			)
 		}
 	</article>
