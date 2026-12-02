@@ -3,11 +3,14 @@
 		<button
 			class="bg-ctp-base text-ctp-text baseAccentOutline rounded-md p-2 text-lg drop-shadow-md"
 			@click="() => toggle()"
+			:aria-label="isPlaying ? 'pause background music' : 'play background music'"
+			:aria-pressed="isPlaying"
 		>
 			<Icon
-				:icon="musicPlaying && confirmedPlayState ? 'mdi:pause' : 'mdi:play'"
+				aria-hidden
+				:icon="isPlaying ? 'mdi:pause' : 'mdi:play'"
 				size="48"
-				:title="musicPlaying && confirmedPlayState ? 'pause the song' : 'play the song'"
+				:title="isPlaying ? 'pause the song' : 'play the song'"
 			/>
 		</button>
 	</div>
@@ -25,12 +28,13 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue';
 import { useStorage } from '@vueuse/core';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 const audioElement = ref<HTMLAudioElement | null>(null);
 const musicPlaying = useStorage('music-playing', true);
 const musicTime = useStorage('music-time', 0, sessionStorage);
 const confirmedPlayState = ref(false);
+const isPlaying = computed(() => musicPlaying.value && confirmedPlayState.value);
 
 const confirmPlaying = () => {
 	if (!confirmedPlayState.value) {
@@ -60,8 +64,6 @@ const play = () => {
 			console.warn('no autoplay!', error);
 			musicPlaying.value = false;
 		});
-
-	musicPlaying.value = true;
 };
 
 const pause = () => {

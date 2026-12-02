@@ -2,24 +2,24 @@
 	<component :is="static ? 'div' : Transition" v-bind="static ? {} : transitionProps" tag="div">
 		<template v-if="loading">
 			<slot name="loading">
-				<div :class="duringBox">
-					<Icon icon="mdi:loading" class="animate-spin" size="18" />
+				<div :class="duringBox" role="status" aria-live="polite">
+					<Icon aria-hidden icon="mdi:loading" class="animate-spin" size="18" />
 					<p>loading {{ '<3' }}</p>
 				</div>
 			</slot>
 		</template>
 		<template v-else-if="error">
 			<slot name="error">
-				<div :class="duringBox">
-					<Icon icon="mdi:alert-circle-outline" size="18" />
+				<div :class="duringBox" role="alert">
+					<Icon aria-hidden icon="mdi:alert-circle-outline" size="18" />
 					<p>something went wrong {{ '<\/3' }}</p>
 				</div>
 			</slot>
 		</template>
 		<template v-else-if="empty">
 			<slot name="empty">
-				<div :class="duringBox">
-					<Icon icon="mdi:cup-outline" size="18" />
+				<div :class="duringBox" role="status" aria-live="polite">
+					<Icon aria-hidden icon="mdi:cup-outline" size="18" />
 					<p>no entries {{ '<\/3' }}</p>
 				</div>
 			</slot>
