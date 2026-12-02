@@ -9,7 +9,7 @@ import { RAMBLINGS_RSS_DESCRIPTION, RAMBLINGS_RSS_TITLE } from '$lib/consts';
 import { getCollection } from 'astro:content';
 
 const ramblings = await getCollection('ramblings');
-const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname.slice(0, -1) : Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/$/, '');
 const tags = [...new Set(ramblings.flatMap(rambling => rambling.data.tags ?? []))];
 const tag = Astro.props.tag;
 
