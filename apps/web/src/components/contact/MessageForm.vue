@@ -37,7 +37,7 @@ import SubmitButton from '$components/ui/forms/SubmitButton.vue';
 import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { toTypedSchema } from '@vee-validate/zod';
-import { messageSchema, type POSTMessage } from '@website/lib';
+import { messageSchema, type POSTMessage } from '@website/contracts';
 import { useForm } from 'vee-validate';
 
 const { mutate } = useMutation<POSTMessage>('message');
