@@ -103,6 +103,14 @@ export const subHeading = text({
 	color: 'secondary',
 });
 
+export const sectionHeading = text({
+	color: 'tertiary',
+	size: 'base',
+	font: 'display',
+	weight: 'medium',
+	tracking: 'tight',
+});
+
 export const leadText = text({
 	font: 'sans',
 	weight: 'medium',

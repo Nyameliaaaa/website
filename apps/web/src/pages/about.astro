@@ -8,7 +8,7 @@ import { flags, kin } from '$data/aboutMe';
 import { meLinks, socialLinks } from '$data/links/about';
 import { musicObsessions } from '$data/obsessions';
 import Base from '$layouts/Base.astro';
-import { heading, leadText, pageSubtitle, pageTitle, subHeading, text } from '$lib/classes';
+import { heading, leadText, pageSubtitle, pageTitle, sectionHeading, subHeading, text } from '$lib/classes';
 
 const aboutTitle = 'about';
 const aboutSub = 'this page is about me. this site also being about me is your problem';
@@ -35,18 +35,18 @@ const genFlagColors = (colors: string[]) => {
 <Base title={aboutTitle} description={aboutSub}>
 	<div class="flex max-xl:flex-col gap-4">
 		<article>
-			<div class="mb-4">
+			<header>
 				<h1 class={pageTitle}>{aboutTitle}</h1>
 				<p class={pageSubtitle}>{aboutSub}</p>
-			</div>
+			</header>
 
 			<Divider />
 
 			<section class="flex flex-col gap-3">
-				<div>
+				<header>
 					<h2 class={heading}>me</h2>
 					<p class={leadText}>but what exactly *is* an amelia? hey vsauce michael here</p>
-				</div>
+				</header>
 
 				<ul class="list-disc list-inside">
 					<li>i use it/she/fae/xe pronouns :3</li>
@@ -62,7 +62,7 @@ const genFlagColors = (colors: string[]) => {
 						{
 							flags.map(flag => (
 								<li
-									class="relative isolate border-2 border-ctp-surface0 rounded-md bg-ctp-crust grow"
+									class="relative isolate border-2 border-ctp-surface0 rounded-md bg-ctp-crust grow overflow-hidden"
 									style={genFlagColors(flag.colors)}
 								>
 									<div class="absolute -z-10 h-full w-full bg-ctp-crust/65" />
@@ -103,17 +103,7 @@ const genFlagColors = (colors: string[]) => {
 						{
 							musicObsessions.map(section => (
 								<div>
-									<h4
-										class={text({
-											color: 'tertiary',
-											size: 'md',
-											font: 'display',
-											weight: 'medium',
-											tracking: 'tight',
-										})}
-									>
-										{section.label}
-									</h4>
+									<h4 class={sectionHeading}>{section.label}</h4>
 									<ul class="flex flex-row gap-2 mt-1 flex-wrap">
 										{section.obsessions.map(obsession => (
 											<li class="px-2 py-1 border-2 border-ctp-surface0 rounded-md bg-ctp-crust grow">
@@ -125,7 +115,7 @@ const genFlagColors = (colors: string[]) => {
 							))
 						}
 					</div>
-					<IconLink text="see all music stats" icon="music-box-multiple" url="/music" />
+					<IconLink text="see my music taste :3" icon="music-box-multiple" url="/music" />
 				</section>
 
 				<section>
@@ -144,10 +134,11 @@ const genFlagColors = (colors: string[]) => {
 			<Divider />
 
 			<section class="flex flex-col gap-2">
-				<div>
+				<header>
 					<h2 class={heading}>beliefs</h2>
 					<p class={leadText}>i have opinions and i WILL be sharing them</p>
-				</div>
+				</header>
+
 				<p>
 					i think the web should be weird, free, open, federated, and YOURS. i am an advocate for internet privacy,
 					federated protocols, and libre software.
@@ -165,12 +156,12 @@ const genFlagColors = (colors: string[]) => {
 			<Divider />
 
 			<section class="my-4">
-				<div class="mb-3">
+				<header class="mb-3">
 					<h2 class={heading}>elsewhere</h2>
 					<p class={leadText}>
 						where can the amelia be found. you did not ask that question or you did but im answering it
 					</p>
-				</div>
+				</header>
 				<LinkSection links={socialLinks} />
 			</section>
 		</article>

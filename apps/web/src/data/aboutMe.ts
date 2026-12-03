@@ -1,4 +1,4 @@
-export const kin = ['adachi rei', 'miku', 'arlecchino', 'stelle'];
+export const kin = ['adachi rei', 'hatsune miku', 'arlecchino', 'stelle'];
 
 export const flags = [
 	{
