@@ -1,5 +1,6 @@
 {
 	"plugins": ["prettier-plugin-tailwindcss", "prettier-plugin-astro"],
+	"tailwindStylesheet": "./apps/web/src/styles/global.css",
 	"trailingComma": "es5",
 	"useTabs": true,
 	"semi": true,

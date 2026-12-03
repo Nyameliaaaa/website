@@ -11,7 +11,7 @@
 			target="_blank"
 			rel="noopener noreferrer"
 			:class="[
-				'group hover:border-ctp-pink focus:ring-ctp-pink focus:ring-offset-ctp-base text-ctp-text relative block overflow-hidden rounded-lg border-2 border-transparent transition duration-300 focus:ring-2 focus:outline-none',
+				'group relative block overflow-hidden rounded-lg border-2 border-transparent text-ctp-text transition duration-300 hover:border-ctp-pink focus:ring-2 focus:ring-ctp-pink focus:ring-offset-ctp-base focus:outline-none',
 				aspectRatio,
 				activeItem === `${index}/${item.url}` ? 'is-active' : '',
 			]"
@@ -22,15 +22,15 @@
 			<FallbackImage
 				:images="item.imageSet"
 				:alt="item.cardItem?.alt ?? ''"
-				class="bg-ctp-crust h-full w-full object-cover transition duration-300 group-hover:opacity-90 group-hover:blur-sm group-[.is-active]:opacity-90"
+				class="h-full w-full bg-ctp-crust object-cover transition duration-300 group-hover:opacity-90 group-hover:blur-sm group-[.is-active]:opacity-90"
 			/>
 			<div
-				class="bg-ctp-mantle/60 pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-4 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-[.is-active]:opacity-100"
+				class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-ctp-mantle/60 p-4 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-[.is-active]:opacity-100"
 			>
-				<p class="text-ctp-text w-full text-xl font-bold">{{ item.name }}</p>
-				<p class="text-ctp-text w-full text-base">{{ item.secondaryText }}</p>
+				<p class="w-full text-xl font-bold text-ctp-text">{{ item.name }}</p>
+				<p class="w-full text-base text-ctp-text">{{ item.secondaryText }}</p>
 				<template v-if="item.tertiaryText">
-					<p class="text-ctp-subtext1 text-sm">{{ item.tertiaryText }}</p>
+					<p class="text-sm text-ctp-subtext1">{{ item.tertiaryText }}</p>
 				</template>
 			</div>
 		</a>

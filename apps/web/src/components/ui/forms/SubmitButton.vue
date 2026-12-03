@@ -4,10 +4,10 @@
 			type="submit"
 			:class="[
 				'transition-all duration-300',
-				'text-ctp-subtext0 rounded-lg px-5 py-1',
+				'rounded-lg px-5 py-1 text-ctp-subtext0',
 				outlineLg,
 				{
-					'bg-ctp-base hover:bg-ctp-pink hover:text-ctp-crust cursor-pointer': !isSubmitting,
+					'cursor-pointer bg-ctp-base hover:bg-ctp-pink hover:text-ctp-crust': !isSubmitting,
 					'bg-ctp-crust': isSubmitting,
 				},
 			]"

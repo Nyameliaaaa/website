@@ -6,17 +6,17 @@
 
 		<div v-if="totalPages > 1" class="mt-2 flex justify-center">
 			<div
-				class="border-ctp-crust divide-ctp-mantle flex w-fit flex-row items-center divide-x-2 overflow-hidden rounded-lg border-2"
+				class="flex w-fit flex-row items-center divide-x-2 divide-ctp-mantle overflow-hidden rounded-lg border-2 border-ctp-crust"
 			>
 				<button
 					:class="[
-						'text-ctp-subtext0 h-full p-2',
+						'h-full p-2 text-ctp-subtext0',
 						{
-							'bg-ctp-base hover:text-ctp-subtext1 hover:bg-ctp-surface0 cursor-pointer transition-all duration-300':
+							'cursor-pointer bg-ctp-base transition-all duration-300 hover:bg-ctp-surface0 hover:text-ctp-subtext1':
 								currentPage !== 1,
 							[outline]: currentPage !== 1,
 
-							'bg-ctp-crust cursor-not-allowed': currentPage === 1,
+							'cursor-not-allowed bg-ctp-crust': currentPage === 1,
 						},
 					]"
 					:disabled="currentPage === 1"
@@ -24,16 +24,16 @@
 				>
 					<Icon icon="mdi:chevron-left" size="24" />
 				</button>
-				<span class="bg-ctp-mantle text-ctp-subtext0 p-2 font-semibold">{{ currentPage }} / {{ totalPages }}</span>
-				<span class="bg-ctp-mantle text-ctp-subtext1 p-2">{{ startItems }}–{{ endItems }} of {{ items.length }}</span>
+				<span class="bg-ctp-mantle p-2 font-semibold text-ctp-subtext0">{{ currentPage }} / {{ totalPages }}</span>
+				<span class="bg-ctp-mantle p-2 text-ctp-subtext1">{{ startItems }}–{{ endItems }} of {{ items.length }}</span>
 				<button
 					:class="[
-						'text-ctp-subtext0 h-full p-2',
+						'h-full p-2 text-ctp-subtext0',
 						{
-							'bg-ctp-base hover:text-ctp-subtext1 hover:bg-ctp-surface0 cursor-pointer transition-all duration-300':
+							'cursor-pointer bg-ctp-base transition-all duration-300 hover:bg-ctp-surface0 hover:text-ctp-subtext1':
 								currentPage !== totalPages,
 							[outline]: currentPage !== totalPages,
-							'bg-ctp-crust cursor-not-allowed': currentPage === totalPages,
+							'cursor-not-allowed bg-ctp-crust': currentPage === totalPages,
 						},
 					]"
 					:disabled="currentPage === totalPages"

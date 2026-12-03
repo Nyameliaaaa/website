@@ -1,13 +1,13 @@
 <template>
 	<div v-if="headings.length" class="w-full px-4 pt-4 xl:sticky xl:top-4">
-		<div class="bg-ctp-mantle border-ctp-pink mx-auto w-full max-w-md rounded-lg border-2">
+		<div class="mx-auto w-full max-w-md rounded-lg border-2 border-ctp-pink bg-ctp-mantle">
 			<Disclosure v-slot="{ open }">
 				<DisclosureButton
-					class="text-ctp-crust bg-ctp-pink baseAccentOutline flex w-full cursor-pointer items-center justify-between px-2 py-2 text-left font-medium"
+					class="baseAccentOutline flex w-full cursor-pointer items-center justify-between bg-ctp-pink px-2 py-2 text-left font-medium text-ctp-crust"
 				>
 					<div class="flex items-center gap-2">
 						<Icon icon="mdi:table-of-contents" class="text-ctp-crust" size="24" />
-						<p class="text-ctp-crust font-semibold">table of contents</p>
+						<p class="font-semibold text-ctp-crust">table of contents</p>
 					</div>
 
 					<Icon
@@ -27,7 +27,7 @@
 					leave-to-class="opacity-0"
 					mode="out-in"
 				>
-					<DisclosurePanel :class="['bg-ctp-mantle max-h-128 overflow-y-scroll px-4 py-2.5', outlineLg]">
+					<DisclosurePanel :class="['max-h-128 overflow-y-scroll bg-ctp-mantle px-4 py-2.5', outlineLg]">
 						<ul>
 							<li v-for="(heading, i) in headings" :key="i">
 								<a

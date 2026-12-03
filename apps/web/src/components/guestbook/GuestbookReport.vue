@@ -3,7 +3,7 @@
 		<GuestbookNote v-if="data" :note="data" />
 	</AsyncState>
 
-	<hr class="border-ctp-crust my-2 border border-dashed" />
+	<hr class="my-2 border border-dashed border-ctp-crust" />
 
 	<form novalidate @submit.prevent="submit">
 		<div class="mb-4 w-full">

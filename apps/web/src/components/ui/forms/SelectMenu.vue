@@ -8,7 +8,7 @@
 					:aria-invalid="!!errorMessage"
 					:aria-describedby="`${name}-description`"
 				>
-					<span class="text-ctp-text block truncate"
+					<span class="block truncate text-ctp-text"
 						><slot name="selected" :value="value">{{ value }}</slot></span
 					>
 
@@ -44,7 +44,7 @@
 									'relative py-2 pr-10 pl-3 select-none',
 									{
 										'bg-ctp-surface0 text-ctp-pink': selected,
-										'bg-ctp-base hover:bg-ctp-mantle text-ctp-text cursor-pointer': !selected,
+										'cursor-pointer bg-ctp-base text-ctp-text hover:bg-ctp-mantle': !selected,
 									},
 								]"
 							>

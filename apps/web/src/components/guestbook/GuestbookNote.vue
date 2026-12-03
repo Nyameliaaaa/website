@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="bg-ctp-base mb-2 w-full rounded-lg border-2 p-3"
+		class="mb-2 w-full rounded-lg border-2 bg-ctp-base p-3"
 		:style="{ borderColor: `var(--catppuccin-color-${note.borderColor})` }"
 	>
 		<div class="flex flex-row items-center justify-between">
@@ -16,7 +16,7 @@
 			>
 				<Icon
 					icon="mdi:link-variant"
-					class="hover:text-ctp-text! text-lg transition-colors duration-300"
+					class="text-lg transition-colors duration-300 hover:text-ctp-text!"
 					:style="{ color: `var(--catppuccin-color-${note.borderColor})` }"
 				/>
 			</a>
@@ -27,7 +27,7 @@
 				{{ clamp && note.message.length > 250 ? `${note.message.slice(0, 250)}...` : note.message }}
 			</p>
 
-			<div v-if="note.ameliaReply" class="bg-ctp-mantle mt-1 rounded-lg p-2">
+			<div v-if="note.ameliaReply" class="mt-1 rounded-lg bg-ctp-mantle p-2">
 				<div class="flex flex-row items-center gap-2">
 					<Icon icon="mdi:reply" :class="[caption, 'text-lg']" />
 					<p :class="caption">amelia replied</p>
@@ -57,7 +57,7 @@
 			>
 				<Icon
 					icon="mdi:flag"
-					class="hover:text-ctp-text! text-lg transition-colors duration-300"
+					class="text-lg transition-colors duration-300 hover:text-ctp-text!"
 					:style="{ color: `var(--catppuccin-color-${note.borderColor})` }"
 				/>
 			</a>

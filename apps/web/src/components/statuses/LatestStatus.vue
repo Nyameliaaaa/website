@@ -2,7 +2,7 @@
 	<AsyncState :loading="loading" :error="error" :empty="false">
 		<div
 			v-if="data"
-			class="bg-ctp-crust border-ctp-base flex flex-col rounded-lg border-2 border-dashed px-4 py-2 md:flex-row md:items-center md:justify-between"
+			class="flex flex-col rounded-lg border-2 border-dashed border-ctp-base bg-ctp-crust px-4 py-2 md:flex-row md:items-center md:justify-between"
 		>
 			<p :class="leadText">{{ data.text }}</p>
 			<p :class="[caption, 'text-right']">

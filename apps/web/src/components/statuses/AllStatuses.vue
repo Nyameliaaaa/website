@@ -3,7 +3,7 @@
 		<Paginator v-if="data" :items="data.data">
 			<template #default="{ item }">
 				<div
-					class="bg-ctp-base border-ctp-crust my-3 flex flex-col rounded-lg border-2 px-4 py-2 md:flex-row md:items-center md:justify-between"
+					class="my-3 flex flex-col rounded-lg border-2 border-ctp-crust bg-ctp-base px-4 py-2 md:flex-row md:items-center md:justify-between"
 				>
 					<p :class="leadText">{{ item.text }}</p>
 					<p :class="[caption, 'text-right']">

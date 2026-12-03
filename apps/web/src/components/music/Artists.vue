@@ -11,7 +11,7 @@ import AsyncState from '$components/ui/AsyncState.vue';
 import MediaGrid from '$components/ui/MediaGrid.vue';
 import { useWorker } from '$composables/useWorker';
 import type { MediaGridItem } from '$types/media';
-import type { GETMusicTopArtists } from '@website/lib';
+import type { GETMusicTopArtists } from '@website/contracts';
 import { onMounted } from 'vue';
 
 const migrateDataFormat = (data: GETMusicTopArtists): MediaGridItem[] => {

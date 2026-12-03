@@ -1,7 +1,7 @@
 <template>
 	<div class="macchiato fixed right-6 bottom-6 z-50">
 		<button
-			class="bg-ctp-base text-ctp-text baseAccentOutline rounded-md p-2 text-lg drop-shadow-md"
+			class="baseAccentOutline rounded-md bg-ctp-base p-2 text-lg text-ctp-text drop-shadow-md"
 			@click="() => toggle()"
 			:aria-label="isPlaying ? 'pause background music' : 'play background music'"
 			:aria-pressed="isPlaying"

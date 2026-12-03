@@ -56,7 +56,7 @@
 			done-text="signed! sending u back in a bit ^^"
 		/>
 
-		<hr class="border-ctp-crust my-2 border border-dashed" />
+		<hr class="my-2 border border-dashed border-ctp-crust" />
 
 		<h2 :class="`${subHeading} mb-2`">preview</h2>
 		<GuestbookNote :note="note" />

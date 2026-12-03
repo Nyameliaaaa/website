@@ -5,7 +5,7 @@
 				id="tag-select"
 				:class="['formField relative cursor-pointer py-2 pr-10 pl-3 text-left', outlineLg]"
 			>
-				<span class="text-ctp-text block truncate">{{ tags.find(x => x.value === selected)?.label }}</span>
+				<span class="block truncate text-ctp-text">{{ tags.find(x => x.value === selected)?.label }}</span>
 				<span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
 					<Icon
 						icon="mdi:chevron-down"
@@ -32,7 +32,7 @@
 								'relative py-2 pr-10 pl-3 select-none',
 								{
 									'bg-ctp-surface0 text-ctp-pink': selected,
-									'bg-ctp-base hover:bg-ctp-mantle text-ctp-text cursor-pointer': !selected,
+									'cursor-pointer bg-ctp-base text-ctp-text hover:bg-ctp-mantle': !selected,
 								},
 							]"
 						>

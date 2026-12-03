@@ -53,7 +53,7 @@ const backwards: TransitionAnimationPair = {
 <!doctype html>
 <html
 	lang="en"
-	class="mocha bg-ctp-crust selection:bg-ctp-pink selection:text-ctp-crust"
+	class="bg-[#11111b] selection:bg-ctp-pink selection:text-ctp-crust"
 	transition:name="root"
 	transition:animate="none"
 >
@@ -62,51 +62,40 @@ const backwards: TransitionAnimationPair = {
 		<slot name="head" />
 	</head>
 	<body
-		class:list={[
-			'min-h-dvh w-screen',
-			'bg-linear-to-br from-ctp-mantle via-ctp-crust to-ctp-mantle',
-			'overflow-x-hidden',
-		]}
+		class="min-h-dvh w-screen bg-linear-to-br from-[#11111b] via-[#181825] to-[#11111b] overflow-x-hidden scroll-smooth"
 	>
-		<div class="h-full macchiato scroll-smooth">
-			<TransFlag />
+		<TransFlag />
 
-			<BackgroundMusic client:only />
+		<BackgroundMusic client:only />
 
-			<Container class="my-3">
-				<Header />
+		<Container class="my-3">
+			<Header />
+		</Container>
+
+		<Container transition:persist="statuses" class={body}>
+			<LatestStatus client:load />
+		</Container>
+
+		<div transition:animate={{ forwards, backwards }}>
+			<Container class="mt-3 mb-5">
+				<slot name="left" slot="left" />
+
+				<main class:list={['bg-ctp-mantle px-3 py-2 rounded-lg border-2 border-dashed border-ctp-pink', body]}>
+					<GoBack />
+
+					<slot />
+				</main>
+
+				<slot name="right" slot="right" />
 			</Container>
-
-			<Container transition:persist="statuses" class={body}>
-				<LatestStatus client:load />
-			</Container>
-
-			<div transition:animate={{ forwards, backwards }}>
-				<Container class="mt-3 mb-5">
-					<slot name="left" slot="left" />
-
-					<main
-						class:list={[
-							'bg-ctp-mantle px-3 py-2 rounded-lg border-2 border-dashed border-ctp-pink drop-shadow-2xl drop-shadow-crust',
-							body,
-						]}
-					>
-						<GoBack />
-
-						<slot />
-					</main>
-
-					<slot name="right" slot="right" />
-				</Container>
-			</div>
-
-			<Container>
-				<Footer />
-			</Container>
-
-			<LesbianFlag />
-
-			<a class="hidden" rel="me" href="https://en.pronouns.page/@Nyameliaaaa"></a>
 		</div>
+
+		<Container>
+			<Footer />
+		</Container>
+
+		<LesbianFlag />
+
+		<a class="hidden" rel="me" href="https://en.pronouns.page/@Nyameliaaaa"></a>
 	</body>
 </html>
