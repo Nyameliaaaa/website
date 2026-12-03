@@ -3,7 +3,7 @@
 		<template v-if="loading">
 			<slot name="loading">
 				<div :class="duringBox" role="status" aria-live="polite">
-					<Icon aria-hidden icon="mdi:loading" class="animate-spin" size="18" />
+					<Icon aria-hidden icon="mdi:loading" class="animate-spin" size="20" />
 					<p>loading {{ '<3' }}</p>
 				</div>
 			</slot>
@@ -11,7 +11,7 @@
 		<template v-else-if="error">
 			<slot name="error">
 				<div :class="duringBox" role="alert">
-					<Icon aria-hidden icon="mdi:alert-circle-outline" size="18" />
+					<Icon aria-hidden icon="mdi:alert-circle-outline" size="20" />
 					<p>something went wrong {{ '<\/3' }}</p>
 				</div>
 			</slot>
@@ -19,7 +19,7 @@
 		<template v-else-if="empty">
 			<slot name="empty">
 				<div :class="duringBox" role="status" aria-live="polite">
-					<Icon aria-hidden icon="mdi:cup-outline" size="18" />
+					<Icon aria-hidden icon="mdi:file-question-outline" size="20" />
 					<p>no entries {{ '<\/3' }}</p>
 				</div>
 			</slot>
@@ -50,5 +50,5 @@ const transitionProps = {
 };
 
 const duringBox =
-	'bg-ctp-crust p-2 border-2 border-dashed border-ctp-base rounded-lg flex flex-row items-center justify-center gap-4';
+	'bg-ctp-crust p-2 border-2 border-dashed border-ctp-base rounded-lg flex flex-row items-center justify-center justify-items-center gap-4';
 </script>

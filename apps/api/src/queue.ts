@@ -141,6 +141,29 @@ export const queue: ExportedHandlerQueueHandler<Cloudflare.Env, Packet> = async 
 				message.ack();
 				break;
 			}
+
+			case PacketType.Ask: {
+				const { data } = body;
+
+				const container = new ContainerBuilder()
+					.setAccentColor(COLOR_VALUES.pink)
+					.addTextDisplayComponents(
+						new TextDisplayBuilder().setContent(`## ${data.name || 'anonymous'}\n${data.message}`)
+					)
+					.addActionRowComponents(
+						new ActionRowBuilder<ButtonBuilder>().addComponents([
+							new ButtonBuilder().setCustomId(`ask:answer:${data.id}`).setLabel('answer').setStyle(ButtonStyle.Primary),
+							new ButtonBuilder().setCustomId(`ask:delete:${data.id}`).setLabel('delete').setStyle(ButtonStyle.Danger),
+						])
+					);
+
+				await rest.post(Routes.channelMessages(DISCORD_CHANNEL_ID.ASKS), {
+					body: { components: [container], flags: COMPONENTS_V2 },
+				});
+
+				message.ack();
+				break;
+			}
 		}
 	}
 };

@@ -24,7 +24,7 @@
 				leave-to-class="opacity-0"
 			>
 				<ListboxOptions
-					class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg py-1 text-base shadow-md ring-1 ring-black/5 focus:outline-none"
+					class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-ctp-base py-1 text-base shadow-md ring-1 ring-black/5 focus:outline-none"
 				>
 					<ListboxOption v-for="item in tags" :key="item.label" :value="item.value" v-slot="{ selected }" as="template">
 						<li

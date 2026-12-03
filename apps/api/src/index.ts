@@ -6,6 +6,7 @@ import music from '$/routes/music';
 import message from '$/routes/message';
 import rss from '$/routes/rss';
 import statuses from '$/routes/statuses';
+import asks from '$/routes/asks';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 
@@ -38,6 +39,7 @@ app.route('/api/music', music);
 app.route('/api/guestbook', guestbook);
 app.route('/api/message', message);
 app.route('/api/statuses', statuses);
+app.route('/api/asks', asks);
 app.route('/', rss);
 
 export default {

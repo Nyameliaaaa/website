@@ -1,0 +1,14 @@
+---
+import IconButton from '$components/link/IconButton.astro';
+import Divider from '$components/ui/Divider.astro';
+import Page from '$layouts/Page.astro';
+import AskView from '@/components/asks/AskView.vue';
+---
+
+<Page title="asks :p" description="curiousity killed the cat. or whatever they say">
+	<div><IconButton icon="pencil" text="ask something :3" url="/asks/ask" /></div>
+
+	<Divider />
+
+	<AskView client:load />
+</Page>

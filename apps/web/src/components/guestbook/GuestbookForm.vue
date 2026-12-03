@@ -76,6 +76,7 @@ import { toTypedSchema } from '@vee-validate/zod';
 import { useFormSubmit } from '$composables/useFormSubmit';
 import { computed } from 'vue';
 import { subHeading } from '$lib/classes';
+import { navigate } from 'astro:transitions/client';
 
 const { mutate } = useMutation<POSTGuestbook>('guestbook');
 const date = computed(() => new Date().toISOString());
@@ -107,7 +108,7 @@ const length = computed(() => values.message?.length);
 const { status: mutationStatus, execute } = useFormSubmit<POSTGuestbook>(values => mutate(values), {
 	onSuccess: () => {
 		setTimeout(() => {
-			window.location.href = '/guestbook';
+			navigate('/guestbook');
 		}, 3000);
 	},
 });

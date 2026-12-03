@@ -1,0 +1,8 @@
+---
+import AskForm from '$components/asks/AskForm.vue';
+import Page from '$layouts/Page.astro';
+---
+
+<Page title="ask me anything" description="this action will kill 1 (one) cat">
+	<AskForm client:only />
+</Page>

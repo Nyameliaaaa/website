@@ -28,6 +28,7 @@ import { Routes } from 'discord-api-types/rest/v10';
 import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import discordVerify from 'hono-discord-verify';
+import { asks } from '@website/schema';
 
 const discord = new Hono<{ Bindings: Cloudflare.Env }>();
 const db = createDb(env.NYAMELIA_SERVICES);
@@ -80,7 +81,68 @@ discord.post('/', discordVerify(env.DISCORD_PUBLIC_KEY), async c => {
 										body: {
 											components: [
 												new ContainerBuilder().addTextDisplayComponents(
-													new TextDisplayBuilder().setContent('this entry was deleted!')
+													new TextDisplayBuilder().setContent('this note was deleted!')
+												),
+												...(body.message.components?.map(disableDelete) ?? []),
+											],
+										},
+									}),
+									rest.post(Routes.webhook(body.application_id, body.token), {
+										body: { content: `deleted #${id} ^^`, flags: EPHEMERAL },
+									}),
+								])
+							);
+
+							return c.json({ type: InteractionResponseType.DeferredMessageUpdate });
+						} catch (e) {
+							console.error(e);
+							return c.json({
+								type: InteractionResponseType.ChannelMessageWithSource,
+								data: {
+									flags: EPHEMERAL,
+									content: 'something went wrong :(',
+								},
+							});
+						}
+					}
+				}
+			}
+
+			case 'ask': {
+				switch (action) {
+					case 'answer': {
+						const modal = new ModalBuilder()
+							.setCustomId(`askAnswer:${id}`)
+							.setTitle('answer')
+							.addLabelComponents([
+								new LabelBuilder()
+									.setLabel('answer')
+									.setTextInputComponent(component =>
+										component
+											.setCustomId('askAnswer.answerText')
+											.setRequired()
+											.setPlaceholder(':3')
+											.setStyle(TextInputStyle.Paragraph)
+									),
+							]);
+
+						return c.json({
+							type: InteractionResponseType.Modal,
+							data: modal.toJSON(),
+						});
+					}
+
+					case 'delete': {
+						try {
+							db.delete(asks).where(eq(asks.id, Number(id)));
+
+							c.executionCtx.waitUntil(
+								Promise.all([
+									rest.patch(Routes.webhookMessage(body.application_id, body.token), {
+										body: {
+											components: [
+												new ContainerBuilder().addTextDisplayComponents(
+													new TextDisplayBuilder().setContent('this question was deleted!')
 												),
 												...(body.message.components?.map(disableDelete) ?? []),
 											],
@@ -142,6 +204,39 @@ discord.post('/', discordVerify(env.DISCORD_PUBLIC_KEY), async c => {
 						});
 					}
 				}
+				break;
+			}
+
+			case 'askAnswer': {
+				const reply = body.data.components.find(x => isLabel(x) && x.component.custom_id === 'askAnswer.answerText');
+
+				if (isLabel(reply) && isTextInput(reply.component)) {
+					try {
+						await db
+							.update(asks)
+							.set({ answer: reply.component.value, answeredAt: new Date() })
+							.where(eq(asks.id, Number(id)));
+
+						return c.json({
+							type: InteractionResponseType.ChannelMessageWithSource,
+							data: {
+								flags: EPHEMERAL,
+								content: 'answered :p',
+							},
+						});
+					} catch (e) {
+						console.error(e);
+
+						return c.json({
+							type: InteractionResponseType.ChannelMessageWithSource,
+							data: {
+								flags: EPHEMERAL,
+								content: 'something went wrong :(',
+							},
+						});
+					}
+				}
+				break;
 			}
 		}
 	} else if (isSlashCommand(body)) {
