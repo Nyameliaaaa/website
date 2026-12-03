@@ -43,6 +43,13 @@
       "when": 1778513729180,
       "tag": "0005_perfect_devos",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796326720600,
+      "tag": "0006_real_jackpot",
+      "breakpoints": true
     }
   ]
 }

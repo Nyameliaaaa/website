@@ -21,3 +21,14 @@ export const statuses = sqliteTable('statuses', {
 		.notNull()
 		.default(sql`(unixepoch())`),
 });
+
+export const asks = sqliteTable('asks', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	name: text('name').notNull(),
+	message: text('message').notNull(),
+	createdAt: integer('created_at', { mode: 'timestamp' })
+		.notNull()
+		.default(sql`(unixepoch())`),
+	answer: text('answer'),
+	answeredAt: integer('answered_at', { mode: 'timestamp' }),
+});
