@@ -30,6 +30,7 @@ import { useMutation } from '$composables/useMutation';
 import { useWorker } from '$composables/useWorker';
 import { toTypedSchema } from '@vee-validate/zod';
 import { postGuestbookReportSchema, type GETGuestbookID, type POSTGuestbookIDReport } from '@website/contracts';
+import { navigate } from 'astro:transitions/client';
 import { useForm } from 'vee-validate';
 import { onMounted } from 'vue';
 
@@ -48,7 +49,7 @@ const { handleSubmit } = useForm({
 const { status: mutationStatus, execute } = useFormSubmit<POSTGuestbookIDReport>(values => mutate(values), {
 	onSuccess: () => {
 		setTimeout(() => {
-			window.location.href = '/guestbook';
+			navigate('/guestbook');
 		}, 3000);
 	},
 });
