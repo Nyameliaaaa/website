@@ -1,0 +1,42 @@
+---
+import MarkdownProse from '$components/prose/MarkdownProse.astro';
+import TableOfContents from '$components/prose/TableOfContents.vue';
+import Base from '$layouts/Base.astro';
+import { pageSubtitle, pageTitle } from '$lib/classes';
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	page: CollectionEntry<'info'>;
+	headings: MarkdownHeading[];
+}
+
+const { page, headings } = Astro.props;
+---
+
+<Base title={page.data.title} description={page.data.description}>
+	{
+		page.data.showToc && (
+			<nav aria-label="table of contents" slot="left" class:list={['max-xl:hidden']}>
+				<TableOfContents client:visible headings={headings} />
+			</nav>
+		)
+	}
+
+	<article>
+		<header class="mb-2">
+			<h1 class={pageTitle}>{page.data.title}</h1>
+			<p class={pageSubtitle}>{page.data.description}</p>
+		</header>
+
+		{
+			page.data.showToc && (
+				<nav aria-label="table of contents" class="my-2 xl:hidden w-full">
+					<TableOfContents client:visible headings={headings} />
+				</nav>
+			)
+		}
+
+		<MarkdownProse><slot /></MarkdownProse>
+	</article>
+</Base>

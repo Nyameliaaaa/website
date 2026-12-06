@@ -40,7 +40,7 @@ kbd {
 }
 
 img {
-	@apply text-ctp-text flex items-center justify-center;
+	@apply flex items-center justify-center text-ctp-text;
 }
 
 .footnotes h2 {
@@ -74,16 +74,40 @@ img {
 }
 
 .formField {
-	@apply bg-ctp-base placeholder-ctp-subtext0 text-ctp-text block w-full rounded-lg border-none;
+	@apply block w-full rounded-lg border-none bg-ctp-base text-ctp-text placeholder-ctp-subtext0;
 }
 
 .baseAccentOutline,
 .prose a {
-	@apply focus-visible:ring-ctp-pink focus-visible:ring-offset-ctp-base focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
+	@apply focus-visible:ring-2 focus-visible:ring-ctp-pink focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base focus-visible:outline-none;
 }
 
 .prose a {
 	@apply rounded-md;
+}
+
+.prose {
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@apply gap-1;
+		@apply flex;
+
+		& a {
+			@apply font-sans text-ctp-pink;
+			@apply motion-safe:transition motion-safe:delay-[1ms] motion-safe:ease-in;
+			@apply opacity-0;
+			@apply pl-1;
+
+			&:hover {
+				@apply font-bold;
+				@apply hover:opacity-60 motion-safe:transition motion-safe:ease-out;
+			}
+		}
+	}
 }
 
 @keyframes fadeOutUp {

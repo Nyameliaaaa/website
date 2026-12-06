@@ -1,14 +1,13 @@
 ---
 import PixelieImg from '$components/pixelies/PixelieImg.astro';
 import { pixelies } from '$data/pixelies';
-import { subHeading } from '$lib/classes';
 ---
 
 {
 	pixelies(Astro.generator).map(pixelie => (
 		<section class="py-3">
-			<h2 class:list={[subHeading, 'mb-2']}>{pixelie.name}</h2>
-			<ul class="flex flex-row gap-2 flex-wrap">
+			<h2>{pixelie.name}</h2>
+			<ul class="not-prose flex flex-row gap-2 flex-wrap">
 				{pixelie.pixelies.map(pixelie => (
 					<PixelieImg pixelie={pixelie} />
 				))}

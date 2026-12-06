@@ -1,7 +1,7 @@
 ---
 import WrapLink from '$components/link/WrapLink.astro';
 import Divider from '$components/ui/Divider.astro';
-import MarkdownWithTOC from '$layouts/MarkdownWithTOC.astro';
+import Markdown from '$layouts/Markdown.astro';
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -18,6 +18,6 @@ const page = Astro.props;
 const { Content, headings } = await render(page);
 ---
 
-<MarkdownWithTOC title={page.data.title} description={page.data.description} headings={headings}>
+<Markdown page={page} headings={headings}>
 	<Content components={{ a: WrapLink, hr: Divider }} />
-</MarkdownWithTOC>
+</Markdown>

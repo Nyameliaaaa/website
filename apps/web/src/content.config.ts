@@ -1,6 +1,7 @@
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { defineCollection } from 'astro:content';
+import { optional } from 'astro:schema';
 
 const ramblings = defineCollection({
 	loader: glob({ base: './src/content/ramblings', pattern: '**/*.{md,mdx}' }),
@@ -11,8 +12,8 @@ const ramblings = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			tags: z.array(z.string()).optional(),
-			draft: z.coerce.boolean().default(false)
-		})
+			draft: z.coerce.boolean().default(false),
+		}),
 });
 
 const info = defineCollection({
@@ -20,8 +21,9 @@ const info = defineCollection({
 	schema: () =>
 		z.object({
 			title: z.string(),
-			description: z.string()
-		})
+			description: z.string(),
+			showToc: z.coerce.boolean().optional().default(false),
+		}),
 });
 
 export const collections = { ramblings, info };

@@ -1,0 +1,62 @@
+---
+import MarkdownProse from '$components/prose/MarkdownProse.astro';
+import TableOfContents from '$components/prose/TableOfContents.vue';
+import RamblingDate from '$components/rambling/RamblingDate.astro';
+import Tag from '$components/rambling/Tag.astro';
+import Base from '$layouts/Base.astro';
+import { pageSubtitle, pageTitle } from '$lib/classes';
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	headings: MarkdownHeading[];
+	rambling: CollectionEntry<'ramblings'>;
+}
+
+const { props } = Astro;
+---
+
+<Base title={props.rambling.data.title} description={props.rambling.data.description}>
+	<nav aria-label="table of contents" slot="left" class:list={['max-xl:hidden']}>
+		<TableOfContents client:visible headings={props.headings} />
+	</nav>
+
+	<article>
+		<header class="mb-2">
+			<h1 class={pageTitle}>{props.rambling.data.title}</h1>
+			<p class={pageSubtitle}>{props.rambling.data.description}</p>
+
+			<div class="mt-2">
+				<RamblingDate {...props.rambling} />
+			</div>
+
+			{
+				props.rambling.data.tags && (
+					<div class="mt-2 flex flex-row gap-2">
+						{props.rambling.data.tags.map(tag => (
+							<Tag tag={tag} />
+						))}
+					</div>
+				)
+			}
+		</header>
+
+		<nav aria-label="table of contents" class="xl:hidden w-full mb-2">
+			<TableOfContents client:visible headings={props.headings} />
+		</nav>
+
+		{
+			props.rambling.data.draft && (
+				<aside class="my-2">
+					<div class="bg-ctp-crust text-center p-2 my-4 rounded-md border-ctp-red border-2 border-dashed">
+						<p>this rambling is a draft!</p>
+					</div>{' '}
+				</aside>
+			)
+		}
+
+		<MarkdownProse>
+			<slot />
+		</MarkdownProse>
+	</article>
+</Base>
