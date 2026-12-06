@@ -7,8 +7,8 @@ import LinkSection from '$components/ui/LinkSection.astro';
 import { flags, kin } from '$data/aboutMe';
 import { meLinks, socialLinks } from '$data/links/about';
 import { musicObsessions } from '$data/obsessions';
-import Base from '$layouts/Base.astro';
-import { heading, leadText, pageSubtitle, pageTitle, sectionHeading, subHeading, text } from '$lib/classes';
+import Page from '$layouts/Page.astro';
+import { heading, leadText, sectionHeading, subHeading } from '$lib/classes';
 
 const aboutTitle = 'about';
 const aboutSub = 'this page is about me. this site also being about me is your problem';
@@ -32,16 +32,9 @@ const genFlagColors = (colors: string[]) => {
 };
 ---
 
-<Base title={aboutTitle} description={aboutSub}>
+<Page title={aboutTitle} description={aboutSub}>
 	<div class="flex max-xl:flex-col gap-4">
-		<article>
-			<header>
-				<h1 class={pageTitle}>{aboutTitle}</h1>
-				<p class={pageSubtitle}>{aboutSub}</p>
-			</header>
-
-			<Divider />
-
+		<div>
 			<section class="flex flex-col gap-3">
 				<header>
 					<h2 class={heading}>me</h2>
@@ -164,7 +157,7 @@ const genFlagColors = (colors: string[]) => {
 				</header>
 				<LinkSection links={socialLinks} />
 			</section>
-		</article>
+		</div>
 
 		<aside class="xl:hidden bg-ctp-base p-2 pb-0 inset-shadow-sm inset-shadow-ctp-mantle" transition:persist>
 			<Arlecchino />
@@ -178,4 +171,4 @@ const genFlagColors = (colors: string[]) => {
 	>
 		<Arlecchino />
 	</aside>
-</Base>
+</Page>

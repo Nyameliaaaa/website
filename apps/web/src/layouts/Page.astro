@@ -13,15 +13,21 @@ const hasInfo = props.title ?? props.description;
 ---
 
 <Base {...props}>
-	{
-		hasInfo && (
-			<div class="mb-2">
-				<h1 class={pageTitle}>{props.title}</h1>
-				<p class={pageSubtitle}>
-					<slot name="description">{props.description}</slot>
-				</p>
-			</div>
-		)
-	}
-	<slot />
+	<article>
+		{
+			hasInfo && (
+				<header class="mb-2">
+					<h1 class={pageTitle}>{props.title}</h1>
+					<p class={pageSubtitle}>
+						<slot name="description">{props.description}</slot>
+					</p>
+				</header>
+			)
+		}
+		<slot />
+	</article>
+
+	<slot name="left" slot="left" />
+
+	<slot name="right" slot="right" />
 </Base>

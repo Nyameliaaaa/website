@@ -5,7 +5,7 @@ import RamblingTagSelector from '$components/rambling/RamblingTagSelector.vue';
 import Divider from '$components/ui/Divider.astro';
 import Page from '$layouts/Page.astro';
 import { caption, subHeading } from '$lib/classes';
-import { RAMBLINGS_RSS_DESCRIPTION, RAMBLINGS_RSS_TITLE } from '$lib/consts';
+import { RAMBLINGS_RSS_DESCRIPTION } from '$lib/consts';
 import { getCollection } from 'astro:content';
 
 const ramblings = await getCollection('ramblings');
@@ -33,7 +33,7 @@ interface Props {
 }
 ---
 
-<Page title={RAMBLINGS_RSS_TITLE} description={RAMBLINGS_RSS_DESCRIPTION}>
+<Page title="ramblings :3" description={RAMBLINGS_RSS_DESCRIPTION}>
 	<IconLink text="atom feed" icon="rss" url="/atom.xml" />
 
 	<h2 class:list={[subHeading, 'mt-3 mb-2']}>sort by tags</h2>
