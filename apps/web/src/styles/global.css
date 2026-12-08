@@ -92,7 +92,7 @@ img {
 
 			&:hover {
 				@apply font-bold;
-				@apply hover:opacity-60 motion-safe:transition motion-safe:ease-out;
+				@apply hover:opacity-75 motion-safe:transition motion-safe:ease-out;
 			}
 		}
 	}
