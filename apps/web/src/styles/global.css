@@ -75,6 +75,10 @@ img {
 }
 
 .prose {
+	h2 {
+		@apply text-ctp-pink;
+	}
+
 	h1,
 	h2,
 	h3,
