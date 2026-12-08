@@ -58,8 +58,10 @@ const genFlagColors = (colors: string[]) => {
 									class="relative isolate border-2 border-ctp-surface0 rounded-md bg-ctp-crust grow overflow-hidden"
 									style={genFlagColors(flag.colors)}
 								>
-									<div class="absolute -z-10 h-full w-full bg-ctp-crust/65" />
-									<p class="text-center text-shadow-lg px-2 py-1 font-semibol shadow-md">{flag.name}</p>
+									<div class="absolute macchiato -z-10 h-full w-full bg-ctp-crust/65" />
+									<div class="macchiato text-ctp-text ">
+										<p class="text-center text-shadow-lg px-2 py-1 font-semibol shadow-md">{flag.name}</p>
+									</div>
 								</li>
 							))
 						}
@@ -159,14 +161,17 @@ const genFlagColors = (colors: string[]) => {
 			</section>
 		</div>
 
-		<aside class="xl:hidden bg-ctp-base p-2 pb-0 inset-shadow-sm inset-shadow-ctp-mantle" transition:persist>
+		<aside
+			class="xl:hidden bg-ctp-base p-2 pb-0 inset-shadow-sm inset-shadow-ctp-mantle rounded-b-md"
+			transition:persist
+		>
 			<Arlecchino />
 		</aside>
 	</div>
 
 	<aside
 		slot="right"
-		class="max-xl:hidden sticky top-5 bg-ctp-crust border-2 border-dashed border-ctp-base h-fit p-2 m-3 rounded-lg inset-shadow-ctp-mantle"
+		class="max-xl:hidden sticky top-5 bg-ctp-mantle dark:bg-ctp-crust border-2 border-dashed border-ctp-base dark:border-ctp-mantle h-fit p-2 m-3 rounded-lg inset-shadow-ctp-mantle"
 		transition:persist
 	>
 		<Arlecchino />

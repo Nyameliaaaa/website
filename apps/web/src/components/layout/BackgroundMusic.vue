@@ -1,5 +1,5 @@
 <template>
-	<div class="macchiato fixed right-6 bottom-6 z-50">
+	<div class="fixed right-6 bottom-6 z-50">
 		<button
 			class="baseAccentOutline rounded-md bg-ctp-base p-2 text-lg text-ctp-text drop-shadow-md"
 			@click="() => toggle()"
