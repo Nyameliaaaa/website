@@ -10,6 +10,32 @@
 	--font-mono: 'JetBrains Mono', monospace;
 }
 
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-ctp-pink) var(--color-ctp-mantle);
+}
+
+:root {
+	interpolate-size: allow-keywords;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-ctp-mantle);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-ctp-pink);
+	border-radius: 4px;
+
+	&:hover {
+		background: var(--color-ctp-mauve);
+	}
+}
+
 @utility prose-ctp {
 	--tw-prose-body: var(--color-ctp-text);
 	--tw-prose-headings: var(--color-ctp-text);
@@ -31,46 +57,8 @@
 	--tw-prose-td-borders: var(--color-ctp-surface0);
 }
 
-mark {
-	@apply bg-ctp-crust text-ctp-pink;
-}
-
-kbd {
-	@apply border-ctp-surface0;
-}
-
 img {
 	@apply flex items-center justify-center text-ctp-text;
-}
-
-.footnotes h2 {
-	text-transform: lowercase;
-}
-
-* {
-	scrollbar-width: thin;
-	scrollbar-color: var(--color-ctp-pink) var(--color-ctp-mantle);
-}
-
-::-webkit-scrollbar {
-	width: 8px;
-}
-
-::-webkit-scrollbar-track {
-	background: var(--color-ctp-mantle);
-}
-
-::-webkit-scrollbar-thumb {
-	background: var(--color-ctp-pink);
-	border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: var(--color-ctp-mauve);
-}
-
-:root {
-	interpolate-size: allow-keywords;
 }
 
 .formField {
@@ -107,6 +95,14 @@ img {
 				@apply hover:opacity-60 motion-safe:transition motion-safe:ease-out;
 			}
 		}
+	}
+
+	mark {
+		@apply bg-ctp-crust text-ctp-pink;
+	}
+
+	kbd {
+		@apply border-ctp-surface0;
 	}
 }
 

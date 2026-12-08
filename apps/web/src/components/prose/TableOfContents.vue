@@ -37,7 +37,7 @@
 										marginLeft: `calc(1.25rem * ${hasH1 ? heading.depth - 1 : heading.depth - 2})`,
 									}"
 								>
-									{{ heading.text === 'Footnotes' ? heading.text.toLowerCase() : heading.text }}
+									{{ heading.text }}
 								</a>
 							</li>
 						</ul>
