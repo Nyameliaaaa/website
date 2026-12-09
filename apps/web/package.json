@@ -26,6 +26,7 @@
 		"@website/contracts": "workspace:*",
 		"@website/lib": "workspace:*",
 		"astro": "^7.4.13",
+		"astro-auto-import": "^0.6.0",
 		"astro-expressive-code": "^0.44.4",
 		"astro-icon": "^1.1.5",
 		"cva": "npm:class-variance-authority@^0.7.1",

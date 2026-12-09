@@ -7,6 +7,7 @@ import icon from 'astro-icon';
 import { defineConfig } from 'astro/config';
 import autolinkHeadings from 'rehype-autolink-headings';
 import slug from 'rehype-slug';
+import autoImport from 'astro-auto-import';
 
 pluginFramesTexts.addLocale('en', {
 	terminalWindowFallbackTitle: 'terminal window',
@@ -37,6 +38,7 @@ export default defineConfig({
 				},
 			},
 		}),
+		autoImport({ imports: ['./src/components/prose/Accordion.astro'] }),
 		mdx(),
 	],
 

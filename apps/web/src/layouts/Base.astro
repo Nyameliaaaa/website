@@ -66,7 +66,18 @@ const backwards: TransitionAnimationPair = {
 	>
 		<TransFlag />
 
-		<BackgroundMusic client:only />
+		<div class="pointer-events-none fixed inset-x-4 bottom-6 z-40 flex items-end gap-3 xl:hidden">
+			<div class="pointer-events-auto min-w-0 flex-1">
+				<slot name="toc" />
+			</div>
+			<div class="pointer-events-auto shrink-0">
+				<BackgroundMusic client:only />
+			</div>
+		</div>
+
+		<div class="max-xl:hidden">
+			<BackgroundMusic client:only />
+		</div>
 
 		<Container class="my-3">
 			<Header />
