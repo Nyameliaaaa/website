@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import FieldLabel from '$components/ui/forms/FieldLabel.vue';
+import FieldLabel from '$components/forms/FieldLabel.vue';
 import { outlineMd } from '$lib/classes';
 import { useField } from 'vee-validate';
 import { computed, type InputTypeHTMLAttribute } from 'vue';

@@ -7,9 +7,11 @@ export const useFormSubmit = <TValues>(
 	options?: {
 		onSuccess?: () => Promise<void> | void;
 		onError?: () => Promise<void> | void;
+		getErrorText?: () => string | undefined;
 	}
 ) => {
 	const status = ref<MutationStatus>('idle');
+	const errorText = ref<string>('something went wrong!');
 
 	const execute = async (values: TValues) => {
 		status.value = 'idle';
@@ -19,6 +21,7 @@ export const useFormSubmit = <TValues>(
 
 			if (!ok) {
 				status.value = 'error';
+				errorText.value = options?.getErrorText?.() ?? '';
 				await options?.onError?.();
 				return;
 			}
@@ -27,6 +30,7 @@ export const useFormSubmit = <TValues>(
 			await options?.onSuccess?.();
 		} catch {
 			status.value = 'error';
+			errorText.value = options?.getErrorText?.() ?? '';
 			await options?.onError?.();
 		}
 	};
@@ -34,5 +38,6 @@ export const useFormSubmit = <TValues>(
 	return {
 		status,
 		execute,
+		errorText,
 	};
 };

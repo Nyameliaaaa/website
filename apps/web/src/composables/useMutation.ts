@@ -3,11 +3,11 @@ import { ref } from 'vue';
 
 export const useMutation = <TBody>(endpoint: string) => {
 	const mutating = ref(false);
-	const mutationError = ref(false);
+	const mutationError = ref<string | null>(null);
 
 	const mutate = async (body: TBody) => {
 		mutating.value = true;
-		mutationError.value = false;
+		mutationError.value = null;
 
 		try {
 			const res = await fetch(`${WORKERS_URL}/api/${endpoint}`, {
@@ -16,17 +16,22 @@ export const useMutation = <TBody>(endpoint: string) => {
 			});
 
 			if (!res.ok) {
-				console.error(await res.json());
-				mutationError.value = true;
+				const data = await res.json().catch(() => null);
+				console.error(data);
+				mutationError.value = data.code;
+
+				return false;
 			}
+
+			return true;
 		} catch (e) {
 			console.error(e);
-			mutationError.value = true;
+			mutationError.value = 'FETCH_ERROR';
+
+			return false;
 		} finally {
 			mutating.value = false;
 		}
-
-		return !mutationError.value;
 	};
 
 	return { mutating, mutationError, mutate };

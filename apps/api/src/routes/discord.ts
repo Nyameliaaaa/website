@@ -29,6 +29,7 @@ import { eq } from 'drizzle-orm';
 import { Hono } from 'hono';
 import discordVerify from 'hono-discord-verify';
 import { asks } from '@website/schema';
+import { isFormEnabled, toggleFormEnabled } from '$/lib/predicates';
 
 const discord = new Hono<{ Bindings: Cloudflare.Env }>();
 const db = createDb(env.NYAMELIA_SERVICES);
@@ -106,6 +107,7 @@ discord.post('/', discordVerify(env.DISCORD_PUBLIC_KEY), async c => {
 						}
 					}
 				}
+				break;
 			}
 
 			case 'ask': {
@@ -167,6 +169,7 @@ discord.post('/', discordVerify(env.DISCORD_PUBLIC_KEY), async c => {
 						}
 					}
 				}
+				break;
 			}
 		}
 	} else if (isModalSubmitInteraction(body)) {
@@ -240,19 +243,47 @@ discord.post('/', discordVerify(env.DISCORD_PUBLIC_KEY), async c => {
 			}
 		}
 	} else if (isSlashCommand(body)) {
-		const text = body.data?.options?.[0] ?? '';
+		switch (body.data.name) {
+			case 'status': {
+				const text = body.data?.options?.[0] ?? '';
 
-		if (text && 'value' in text) {
-			await db.insert(statuses).values({ text: text.value.toString() });
+				if (text && 'value' in text) {
+					await db.insert(statuses).values({ text: text.value.toString() });
+				}
+
+				return c.json({
+					type: InteractionResponseType.ChannelMessageWithSource,
+					data: {
+						flags: EPHEMERAL,
+						content: 'added status :3',
+					},
+				});
+			}
+
+			case 'toggle-form': {
+				const form = body.data?.options?.[0] ?? '';
+
+				if (form && 'value' in form) {
+					await toggleFormEnabled(form.value.toString());
+					const enabled = await isFormEnabled(form.value.toString());
+					return c.json({
+						type: InteractionResponseType.ChannelMessageWithSource,
+						data: {
+							flags: EPHEMERAL,
+							content: `${enabled ? 'enabled' : 'disabled'} ${form.value}`,
+						},
+					});
+				}
+
+				return c.json({
+					type: InteractionResponseType.ChannelMessageWithSource,
+					data: {
+						flags: EPHEMERAL,
+						content: 'its broken!',
+					},
+				});
+			}
 		}
-
-		return c.json({
-			type: InteractionResponseType.ChannelMessageWithSource,
-			data: {
-				flags: EPHEMERAL,
-				content: 'added status :3',
-			},
-		});
 	}
 
 	return c.json({ error: 'UNKNOWN', description: "how'd this happen" }, 422);
@@ -279,6 +310,12 @@ discord.get('/pushCommands', async c => {
 			.setContexts(InteractionContextType.BotDM, InteractionContextType.Guild, InteractionContextType.PrivateChannel)
 			.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 			.addStringOption(option => option.setName('text').setDescription('the status text :p')),
+		new SlashCommandBuilder()
+			.setName('toggle-form')
+			.setDescription('toggle a form!')
+			.setContexts(InteractionContextType.BotDM, InteractionContextType.Guild, InteractionContextType.PrivateChannel)
+			.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
+			.addStringOption(option => option.setName('form').setDescription('the form to toggle').setAutocomplete(true)),
 	];
 
 	await rest.put(Routes.applicationCommands(appID), { body: commands });

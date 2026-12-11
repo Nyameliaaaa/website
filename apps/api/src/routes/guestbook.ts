@@ -1,5 +1,6 @@
 import { createDb, schema } from '$/db';
 import { sendDiscordPacket } from '$/lib/helpers';
+import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '$/types/packets';
 import {
@@ -33,13 +34,17 @@ guestbook.get('/', async c => {
 
 guestbook.post('/', async c => {
 	const data = await c.req.json<POSTGuestbook>();
-	console.log(data);
 	const { turnstileToken, ...body } = postGuestbookSchema.parse(data);
 
 	const passed = await verifyTurnstile(turnstileToken, c.env.TURNSTILE_SECRET_KEY, c.req.header('CF-Connecting-IP'));
+	const enabled = await isFormEnabled('guestbookSign');
 
 	if (!passed) {
-		return new Response('turnstile failed', { status: 403 });
+		return c.json({ code: 'TURNSTILE_FAILED', error: 'turnstile failed' }, 400);
+	}
+
+	if (!enabled) {
+		return c.json({ code: 'DISABLED_FORM', error: 'form is currently disabled!' }, 403);
 	}
 
 	const [entry] = await db
@@ -92,7 +97,18 @@ guestbook.get('/:id', async c => {
 guestbook.post('/:id/report', async c => {
 	const _id = c.req.param('id');
 	const data = await c.req.json();
-	const body = postGuestbookReportSchema.parse(data);
+	const { turnstileToken, ...body } = postGuestbookReportSchema.parse(data);
+
+	const passed = await verifyTurnstile(turnstileToken, c.env.TURNSTILE_SECRET_KEY, c.req.header('CF-Connecting-IP'));
+	const enabled = await isFormEnabled('guestbookReport');
+
+	if (!passed) {
+		return c.json({ code: 'TURNSTILE_FAILED', error: 'turnstile failed' }, 400);
+	}
+
+	if (!enabled) {
+		return c.json({ code: 'DISABLED_FORM', error: 'form is currently disabled!' }, 403);
+	}
 
 	if (!Number.isFinite(Number(_id))) {
 		return c.json(

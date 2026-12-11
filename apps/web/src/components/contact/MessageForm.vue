@@ -34,9 +34,9 @@
 </template>
 
 <script setup lang="ts">
-import Field from '$components/ui/forms/Field.vue';
-import SubmitButton from '$components/ui/forms/SubmitButton.vue';
-import Turnstile from '$components/ui/forms/Turnstile.vue';
+import Field from '$components/forms/Field.vue';
+import SubmitButton from '$components/forms/SubmitButton.vue';
+import Turnstile from '$components/forms/Turnstile.vue';
 import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { toTypedSchema } from '@vee-validate/zod';
@@ -44,7 +44,7 @@ import { messageSchema, type POSTMessage } from '@website/contracts';
 import { useForm } from 'vee-validate';
 import { ref } from 'vue';
 
-const { mutate } = useMutation<POSTMessage>('message');
+const { mutate, mutationError } = useMutation<POSTMessage>('message');
 
 const { handleSubmit, resetForm } = useForm({
 	validationSchema: toTypedSchema(messageSchema),
@@ -66,6 +66,13 @@ const { status: mutationStatus, execute } = useFormSubmit<POSTMessage>(values =>
 		mutationStatus.value = 'idle';
 	},
 	onError: () => turnstileRef.value?.reset(),
+	getErrorText: () => {
+		if (mutationError.value === 'TURNSTILE_FAILED') {
+			return "something's fishy about this, are you a fishmonger?";
+		} else if (mutationError.value === 'DISABLED_FORM') {
+			return 'amelia may not be messaged at the moment';
+		}
+	},
 });
 
 const submit = handleSubmit(async values => {

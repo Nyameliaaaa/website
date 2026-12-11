@@ -1,4 +1,4 @@
-import { getOrigin } from '$/lib/helpers';
+import { getOrigin } from '$/lib/predicates';
 import { queue } from '$/queue';
 import discord from '$/routes/discord';
 import guestbook from '$/routes/guestbook';

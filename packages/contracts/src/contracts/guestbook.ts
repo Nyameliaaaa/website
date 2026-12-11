@@ -22,6 +22,7 @@ export const postGuestbookSchema = createInsertSchema(guestbookEntries, {
 
 export const postGuestbookReportSchema = z.object({
 	message: z.string().nonempty('a message is required!'),
+	turnstileToken: z.string().min(1, 'please complete the challenge'),
 });
 
 export type POSTGuestbook = z.infer<typeof postGuestbookSchema>;

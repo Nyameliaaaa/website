@@ -32,3 +32,8 @@ export const asks = sqliteTable('asks', {
 	answer: text('answer'),
 	answeredAt: integer('answered_at', { mode: 'timestamp' }),
 });
+
+export const enabledForms = sqliteTable('enabled_forms', {
+	form: text('form').primaryKey().notNull(),
+	enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),
+});

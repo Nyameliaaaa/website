@@ -1,5 +1,6 @@
 import { createDb, schema } from '$/db';
 import { sendDiscordPacket } from '$/lib/helpers';
+import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { PacketType } from '$/types/packets';
 import { askSchema, type GETAsk, POSTAsk } from '@website/contracts';
@@ -34,9 +35,14 @@ asks.post('/', async c => {
 	const { turnstileToken, ...body } = askSchema.parse(data);
 
 	const passed = await verifyTurnstile(turnstileToken, c.env.TURNSTILE_SECRET_KEY, c.req.header('CF-Connecting-IP'));
+	const enabled = await isFormEnabled('askAQuestion');
 
 	if (!passed) {
-		return new Response('turnstile failed', { status: 403 });
+		return c.json({ code: 'TURNSTILE_FAILED', error: 'turnstile failed' }, 400);
+	}
+
+	if (!enabled) {
+		return c.json({ code: 'DISABLED_FORM', error: 'form is currently disabled!' }, 403);
 	}
 
 	const [entry] = await db

@@ -28,9 +28,9 @@
 </template>
 
 <script setup lang="ts">
-import Field from '$components/ui/forms/Field.vue';
-import SubmitButton from '$components/ui/forms/SubmitButton.vue';
-import Turnstile from '$components/ui/forms/Turnstile.vue';
+import Field from '$components/forms/Field.vue';
+import SubmitButton from '$components/forms/SubmitButton.vue';
+import Turnstile from '$components/forms/Turnstile.vue';
 import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { toTypedSchema } from '@vee-validate/zod';
@@ -39,7 +39,7 @@ import { navigate } from 'astro:transitions/client';
 import { useForm } from 'vee-validate';
 import { computed, ref } from 'vue';
 
-const { mutate } = useMutation<POSTAsk>('asks');
+const { mutate, mutationError } = useMutation<POSTAsk>('asks');
 
 const { handleSubmit, values } = useForm({
 	validationSchema: toTypedSchema(askSchema),
@@ -60,6 +60,13 @@ const { status: mutationStatus, execute } = useFormSubmit<POSTAsk>(values => mut
 		}, 3000);
 	},
 	onError: () => turnstileRef.value?.reset(),
+	getErrorText: () => {
+		if (mutationError.value === 'TURNSTILE_FAILED') {
+			return "something's fishy about this, are you a fishmonger?";
+		} else if (mutationError.value === 'DISABLED_FORM') {
+			return 'interesting question, how about no?';
+		}
+	},
 });
 
 const submit = handleSubmit(async values => {

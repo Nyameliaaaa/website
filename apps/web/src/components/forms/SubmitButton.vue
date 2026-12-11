@@ -29,7 +29,14 @@
 				<span v-if="mutationStatus === 'success'" class="text-ctp-green">
 					{{ doneText }}
 				</span>
-				<span v-else-if="mutationStatus === 'error'" class="text-ctp-maroon"> something went wrong! </span>
+				<span v-else-if="mutationStatus === 'error'" class="text-ctp-maroon">{{
+					errorText ?? 'something went wrong!'
+				}}</span>
+				<span
+					v-else-if="submitCount > 0 && Object.keys(errors).length === 1 && errors.turnstileToken"
+					class="text-ctp-maroon"
+					>something's fishy about this, are you a fishmonger?
+				</span>
 				<span v-else-if="submitCount > 0 && Object.keys(errors).length" class="text-ctp-maroon">
 					check the fields and try again!
 				</span>
@@ -48,6 +55,7 @@ defineProps<{
 	actionText: string;
 	doneText: string;
 	mutationStatus: 'idle' | 'success' | 'error';
+	errorText?: string;
 }>();
 
 const { isSubmitting, errors, submitCount } = useFormContext();

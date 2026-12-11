@@ -18,7 +18,7 @@ export type AskPacket = PacketBase<PacketType.Ask, AskRow>;
 export type ReportPacket = PacketBase<
 	PacketType.Report,
 	{
-		report: POSTGuestbookIDReport;
+		report: Omit<POSTGuestbookIDReport, 'turnstileToken'>;
 		offendingEntry: GuestbookRow;
 	}
 >;
