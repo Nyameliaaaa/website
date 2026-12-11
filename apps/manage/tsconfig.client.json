@@ -1,0 +1,10 @@
+{
+	"extends": "@vue/tsconfig/tsconfig.dom.json",
+	"compilerOptions": {
+		"strict": true,
+		"skipLibCheck": true,
+		"noEmit": true,
+		"paths": {}
+	},
+	"include": ["src/client"]
+}
