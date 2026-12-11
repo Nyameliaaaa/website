@@ -18,8 +18,8 @@
 		},
 	],
 	"queues": {
-		"producers": [{ "queue": "discord-send", "binding": "DISCORD_SEND_QUEUE" }],
-		"consumers": [{ "queue": "discord-send" }],
+		"producers": [{ "queue": "ntfy", "binding": "ntfy" }],
+		"consumers": [{ "queue": "ntfy" }],
 	},
 	// "compatibility_flags": [
 	//   "nodejs_compat"

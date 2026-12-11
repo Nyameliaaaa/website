@@ -1,4 +1,4 @@
-import { sendDiscordPacket } from '$/lib/helpers';
+import { sendNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { MessagePacket, PacketType } from '$/types/packets';
@@ -22,7 +22,7 @@ message.post('/', async c => {
 		return c.json({ code: 'DISABLED_FORM', error: 'form is currently disabled!' }, 403);
 	}
 
-	await sendDiscordPacket<MessagePacket>(c, { type: PacketType.Message, data });
+	await sendNtfy<MessagePacket>(c, { type: PacketType.Message, data });
 	return c.json({ success: true }, 201);
 });
 

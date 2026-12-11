@@ -1,5 +1,5 @@
 import { createDb, schema } from '$/db';
-import { sendDiscordPacket } from '$/lib/helpers';
+import { sendNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { PacketType } from '$/types/packets';
@@ -53,7 +53,7 @@ asks.post('/', async c => {
 		})
 		.returning();
 
-	await sendDiscordPacket(c, { type: PacketType.Ask, data: entry });
+	await sendNtfy(c, { type: PacketType.Ask, data: entry });
 
 	return c.json({ success: true, id: entry.id }, 201);
 });

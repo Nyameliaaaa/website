@@ -1,5 +1,5 @@
 import { createDb, schema } from '$/db';
-import { sendDiscordPacket } from '$/lib/helpers';
+import { sendNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '$/types/packets';
@@ -58,7 +58,7 @@ guestbook.post('/', async c => {
 		})
 		.returning();
 
-	await sendDiscordPacket<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
+	await sendNtfy<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
 
 	return c.json({ success: true, id: entry.id }, 201);
 });
@@ -134,7 +134,7 @@ guestbook.post('/:id/report', async c => {
 		);
 	}
 
-	await sendDiscordPacket<ReportPacket>(c, {
+	await sendNtfy<ReportPacket>(c, {
 		type: PacketType.Report,
 		data: {
 			offendingEntry: entry,
