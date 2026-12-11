@@ -33,7 +33,7 @@ guestbook.post('/', async c => {
 	const data = await c.req.json<POSTGuestbook>();
 	const body = postGuestbookSchema.parse(data);
 
-	// const [entry] = await db
+	/* const [entry] = await db
 		.insert(guestbookEntries)
 		.values({
 			name: body.name ?? 'anonymous',
@@ -42,7 +42,7 @@ guestbook.post('/', async c => {
 			borderColor: body.borderColor ?? 'pink',
 			...(body.url && { url: body.url }),
 		})
-		.returning();
+		.returning(); */
 
 	// await sendDiscordPacket<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
 
