@@ -33,7 +33,7 @@ guestbook.post('/', async c => {
 	const data = await c.req.json<POSTGuestbook>();
 	const body = postGuestbookSchema.parse(data);
 
-	const [entry] = await db
+	// const [entry] = await db
 		.insert(guestbookEntries)
 		.values({
 			name: body.name ?? 'anonymous',
@@ -44,9 +44,9 @@ guestbook.post('/', async c => {
 		})
 		.returning();
 
-	await sendDiscordPacket<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
+	// await sendDiscordPacket<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
 
-	return c.json({ success: true, id: entry.id }, 201);
+	return c.json({ success: true, id: /* entry.id */ 0 }, 201);
 });
 
 guestbook.get('/:id', async c => {
