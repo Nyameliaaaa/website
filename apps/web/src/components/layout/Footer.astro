@@ -1,10 +1,8 @@
 ---
 import IconLink from '$components/link/IconLink.astro';
 import WrapLink from '$components/link/WrapLink.astro';
-import PixelieImg from '$components/pixelies/PixelieImg.astro';
 import FormattedDate from '$components/ui/FormattedDate.astro';
 import { footerLinks } from '$data/links/navigation';
-import { footerPixelies } from '$data/pixelies';
 import { caption } from '$lib/classes';
 import { version } from 'vue';
 ---
@@ -59,8 +57,4 @@ import { version } from 'vue';
 			</ul>
 		</nav>
 	</div>
-
-	<ul class="mt-3 flex flex-row justify-around gap-2">
-		{footerPixelies.map(pixelie => <PixelieImg pixelie={pixelie} />)}
-	</ul>
 </footer>

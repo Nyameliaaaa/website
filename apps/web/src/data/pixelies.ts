@@ -2,17 +2,8 @@ import type { PixelieEntry, PixelieSection } from '$types/pixelies';
 
 // https://gayspace.fr/images/buttons/button.gif
 
-export const footerPixelies: PixelieEntry[] = [
-	{ img: '/88x31/button.png', alt: 'nyamelia (me)' },
-	{ img: '/88x31/lori_button.gif', alt: 'lori <3 (gf)' },
-];
-
 export const pixelies = (generator: string): PixelieSection[] => {
 	return [
-		{
-			name: 'gf <3',
-			pixelies: [{ img: '/88x31/lori_button.gif', alt: 'lori <3' }],
-		},
 		{
 			name: 'friends',
 			pixelies: [
