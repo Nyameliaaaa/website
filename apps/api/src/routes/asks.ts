@@ -1,5 +1,6 @@
 import { createDb, schema } from '$/db';
 import { sendDiscordPacket } from '$/lib/helpers';
+import { verifyTurnstile } from '$/lib/turnstile';
 import { PacketType } from '$/types/packets';
 import { askSchema, type GETAsk, POSTAsk } from '@website/contracts';
 import { env } from 'cloudflare:workers';
@@ -30,7 +31,13 @@ asks.get('/', async c => {
 
 asks.post('/', async c => {
 	const data = await c.req.json<POSTAsk>();
-	const body = askSchema.parse(data);
+	const { turnstileToken, ...body } = askSchema.parse(data);
+
+	const passed = await verifyTurnstile(turnstileToken, c.env.TURNSTILE_SECRET_KEY, c.req.header('CF-Connecting-IP'));
+
+	if (!passed) {
+		return new Response('turnstile failed', { status: 403 });
+	}
 
 	const [entry] = await db
 		.insert(table)

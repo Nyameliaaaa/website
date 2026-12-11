@@ -6,12 +6,14 @@ import z from 'zod';
 export const askSchema = createInsertSchema(asks, {
 	name: z.string().or(z.literal('')),
 	message: z.string().min(1, 'say something :p').max(500, 'is this a question or an interrogation'),
-}).omit({
-	id: true,
-	createdAt: true,
-	answer: true,
-	answeredAt: true,
-});
+})
+	.omit({
+		id: true,
+		createdAt: true,
+		answer: true,
+		answeredAt: true,
+	})
+	.extend({ turnstileToken: z.string().min(1, 'please complete the challenge') });
 
 export type POSTAsk = z.infer<typeof askSchema>;
 

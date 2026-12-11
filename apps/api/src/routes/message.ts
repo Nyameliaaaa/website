@@ -1,4 +1,5 @@
 import { sendDiscordPacket } from '$/lib/helpers';
+import { verifyTurnstile } from '$/lib/turnstile';
 import { MessagePacket, PacketType } from '$/types/packets';
 import { mailToSchema, messageSchema, POSTMessage } from '@website/contracts';
 import { Hono } from 'hono';
@@ -7,7 +8,13 @@ const message = new Hono<{ Bindings: Cloudflare.Env }>();
 
 message.post('/', async c => {
 	const body = await c.req.json<POSTMessage>();
-	const data = messageSchema.parse(body);
+	const { turnstileToken, ...data } = messageSchema.parse(body);
+
+	const passed = await verifyTurnstile(turnstileToken, c.env.TURNSTILE_SECRET_KEY, c.req.header('CF-Connecting-IP'));
+
+	if (!passed) {
+		return new Response('turnstile failed', { status: 403 });
+	}
 
 	await sendDiscordPacket<MessagePacket>(c, { type: PacketType.Message, data });
 	return c.json({ success: true }, 201);

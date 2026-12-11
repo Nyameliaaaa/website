@@ -49,6 +49,8 @@
 			<p>{{ length }}/500</p>
 		</div>
 
+		<Turnstile ref="turnstileRef" name="turnstileToken" />
+
 		<SubmitButton
 			:mutation-status="mutationStatus"
 			action-text="sign :3"
@@ -64,21 +66,23 @@
 </template>
 
 <script setup lang="ts">
-import SubmitButton from '$components/ui/forms/SubmitButton.vue';
+import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
 import Field from '$components/ui/forms/Field.vue';
 import SelectMenu from '$components/ui/forms/SelectMenu.vue';
-import { useMutation } from '$composables/useMutation';
-import { postGuestbookSchema, type POSTGuestbook } from '@website/contracts';
-import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
-import { CATPPUCCIN_MACCHIATO_COLORS } from '@website/lib';
-import { useForm } from 'vee-validate';
-import { toTypedSchema } from '@vee-validate/zod';
+import SubmitButton from '$components/ui/forms/SubmitButton.vue';
+import Turnstile from '$components/ui/forms/Turnstile.vue';
 import { useFormSubmit } from '$composables/useFormSubmit';
-import { computed } from 'vue';
+import { useMutation } from '$composables/useMutation';
 import { subHeading } from '$lib/classes';
+import { toTypedSchema } from '@vee-validate/zod';
+import { postGuestbookSchema, type POSTGuestbook } from '@website/contracts';
+import { CATPPUCCIN_MACCHIATO_COLORS } from '@website/lib';
 import { navigate } from 'astro:transitions/client';
+import { useForm } from 'vee-validate';
+import { computed, ref } from 'vue';
 
 const { mutate } = useMutation<POSTGuestbook>('guestbook');
+
 const date = computed(() => new Date().toISOString());
 const note = computed(() => {
 	return {
@@ -105,12 +109,15 @@ const { handleSubmit, values } = useForm({
 
 const length = computed(() => values.message?.length);
 
+const turnstileRef = ref<InstanceType<typeof Turnstile>>();
+
 const { status: mutationStatus, execute } = useFormSubmit<POSTGuestbook>(values => mutate(values), {
 	onSuccess: () => {
 		setTimeout(() => {
 			navigate('/guestbook');
 		}, 3000);
 	},
+	onError: () => turnstileRef.value?.reset(),
 });
 
 const submit = handleSubmit(async values => {

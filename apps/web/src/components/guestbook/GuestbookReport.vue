@@ -5,6 +5,8 @@
 
 	<hr class="my-2 border border-dashed border-ctp-crust" />
 
+	<Turnstile ref="turnstileRef" name="turnstileToken" />
+
 	<form novalidate @submit.prevent="submit">
 		<div class="mb-4 w-full">
 			<Field label="message" id="message" name="message" placeholder="what's wrong w this note" is-text-area required />
@@ -25,6 +27,7 @@ import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
 import AsyncState from '$components/ui/AsyncState.vue';
 import Field from '$components/ui/forms/Field.vue';
 import SubmitButton from '$components/ui/forms/SubmitButton.vue';
+import Turnstile from '$components/ui/forms/Turnstile.vue';
 import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { useWorker } from '$composables/useWorker';
@@ -32,7 +35,7 @@ import { toTypedSchema } from '@vee-validate/zod';
 import { postGuestbookReportSchema, type GETGuestbookID, type POSTGuestbookIDReport } from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 import { useForm } from 'vee-validate';
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 
 const id = new URLSearchParams(window.location.search).get('id');
 const { loading, error, data, useFetch } = useWorker<GETGuestbookID>(`guestbook/${id}`);
@@ -45,6 +48,8 @@ const { handleSubmit } = useForm({
 		message: '',
 	},
 });
+
+const turnstileRef = ref<InstanceType<typeof Turnstile>>();
 
 const { status: mutationStatus, execute } = useFormSubmit<POSTGuestbookIDReport>(values => mutate(values), {
 	onSuccess: () => {

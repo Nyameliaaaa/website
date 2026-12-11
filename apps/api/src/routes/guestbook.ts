@@ -1,5 +1,6 @@
 import { createDb, schema } from '$/db';
 import { sendDiscordPacket } from '$/lib/helpers';
+import { verifyTurnstile } from '$/lib/turnstile';
 import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '$/types/packets';
 import {
 	type GETGuestbook,
@@ -19,6 +20,7 @@ const guestbookEntries = schema.guestbookEntries;
 guestbook.get('/', async c => {
 	const { email, ...publicFields } = getTableColumns(guestbookEntries);
 	const entries = await db.select(publicFields).from(guestbookEntries).orderBy(desc(guestbookEntries.createdAt));
+
 	const results: GETGuestbook = {
 		data: entries.map(e => ({
 			...e,
@@ -31,9 +33,16 @@ guestbook.get('/', async c => {
 
 guestbook.post('/', async c => {
 	const data = await c.req.json<POSTGuestbook>();
-	const body = postGuestbookSchema.parse(data);
+	console.log(data);
+	const { turnstileToken, ...body } = postGuestbookSchema.parse(data);
 
-	/* const [entry] = await db
+	const passed = await verifyTurnstile(turnstileToken, c.env.TURNSTILE_SECRET_KEY, c.req.header('CF-Connecting-IP'));
+
+	if (!passed) {
+		return new Response('turnstile failed', { status: 403 });
+	}
+
+	const [entry] = await db
 		.insert(guestbookEntries)
 		.values({
 			name: body.name ?? 'anonymous',
@@ -42,11 +51,11 @@ guestbook.post('/', async c => {
 			borderColor: body.borderColor ?? 'pink',
 			...(body.url && { url: body.url }),
 		})
-		.returning(); */
+		.returning();
 
-	// await sendDiscordPacket<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
+	await sendDiscordPacket<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
 
-	return c.json({ success: true, id: /* entry.id */ 0 }, 201);
+	return c.json({ success: true, id: entry.id }, 201);
 });
 
 guestbook.get('/:id', async c => {

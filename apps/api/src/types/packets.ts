@@ -23,6 +23,6 @@ export type ReportPacket = PacketBase<
 	}
 >;
 
-export type MessagePacket = PacketBase<PacketType.Message, POSTMessage>;
+export type MessagePacket = PacketBase<PacketType.Message, Omit<POSTMessage, 'turnstileToken'>>;
 
 export type Packet = GuestbookEntryPacket | ReportPacket | MessagePacket | AskPacket;

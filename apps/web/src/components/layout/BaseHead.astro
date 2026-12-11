@@ -59,3 +59,8 @@ const canonicalTitle = `${title ?? 'a page'} | amelia :3`;
 <meta property="twitter:image" content={new URL('/about/pfp.jpg', Astro.url)} />
 
 <ClientRouter />
+
+<link rel="preconnect" href="https://challenges.cloudflare.com" />
+<link rel="preconnect" href="https://services.nyamelia.workers.dev" />
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

@@ -73,7 +73,7 @@ discord.post('/', discordVerify(env.DISCORD_PUBLIC_KEY), async c => {
 
 					case 'delete': {
 						try {
-							db.delete(guestbookEntries).where(eq(guestbookEntries.id, Number(id)));
+							await db.delete(guestbookEntries).where(eq(guestbookEntries.id, Number(id)));
 
 							c.executionCtx.waitUntil(
 								Promise.all([
@@ -134,7 +134,7 @@ discord.post('/', discordVerify(env.DISCORD_PUBLIC_KEY), async c => {
 
 					case 'delete': {
 						try {
-							db.delete(asks).where(eq(asks.id, Number(id)));
+							await db.delete(asks).where(eq(asks.id, Number(id)));
 
 							c.executionCtx.waitUntil(
 								Promise.all([
