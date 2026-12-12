@@ -1,5 +1,5 @@
 import { createDb, schema } from '$/db';
-import { sendNtfy } from '$/lib/ntfy';
+import { queueNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { MessagePacket, PacketType } from '$/types/packets';
@@ -26,7 +26,7 @@ message.post('/', async c => {
 	}
 
 	await db.insert(schema.messages).values(data);
-	await sendNtfy<MessagePacket>(c, { type: PacketType.Message, data });
+	await queueNtfy<MessagePacket>(c, { type: PacketType.Message, data });
 	return c.json({ success: true }, 201);
 });
 

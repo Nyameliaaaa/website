@@ -1,5 +1,5 @@
 import { createDb, schema } from '$/db';
-import { sendNtfy } from '$/lib/ntfy';
+import { queueNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '$/types/packets';
@@ -58,7 +58,7 @@ guestbook.post('/', async c => {
 		})
 		.returning();
 
-	await sendNtfy<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
+	await queueNtfy<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
 	return c.json({ success: true, id: entry.id }, 201);
 });
 
@@ -140,7 +140,7 @@ guestbook.post('/:id/report', async c => {
 		})
 		.returning();
 
-	await sendNtfy<ReportPacket>(c, {
+	await queueNtfy<ReportPacket>(c, {
 		type: PacketType.Report,
 		data: {
 			offendingEntry: entry,
