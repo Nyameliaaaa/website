@@ -27,7 +27,7 @@
 
 	<p
 		v-if="!filteredAsks.length"
-		class="rounded-lg border-2 border-ctp-surface0 bg-ctp-base p-4 text-sm text-ctp-subtext0"
+		class="rounded-lg border border-ctp-surface0 bg-ctp-base p-4 text-sm text-ctp-subtext0"
 	>
 		{{ unansweredOnly ? 'all caught up on asks!' : 'no asks yet!' }}
 	</p>
@@ -36,7 +36,7 @@
 		<li
 			v-for="ask in filteredAsks"
 			:key="ask.id"
-			class="w-full rounded-lg border-2 bg-ctp-base p-3"
+			class="w-full rounded-lg border bg-ctp-base p-3"
 			:class="ask.answer ? 'border-ctp-surface0' : 'border-ctp-pink/60'"
 		>
 			<div class="flex flex-row items-center justify-between gap-2">

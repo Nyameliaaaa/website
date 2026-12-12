@@ -1,6 +1,6 @@
 <template>
 	<div class="flex h-dvh flex-col xl:h-screen">
-		<div class="top-0 z-10 bg-ctp-mantle max-xl:sticky xl:bg-ctp-crust">
+		<div class="top-0 z-10 bg-ctp-mantle max-xl:sticky xl:hidden">
 			<header class="grid grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
 				<nav class="flex flex-row items-center justify-between px-2 py-4 lg:col-start-2">
 					<div class="flex place-items-center items-center gap-3">
@@ -25,7 +25,7 @@
 			>
 				<AdminNav v-model:open="navOpen" />
 
-				<main class="h-full p-4 pb-24 xl:overflow-y-scroll">
+				<main class="h-full p-4 xl:overflow-y-scroll">
 					<slot />
 				</main>
 
@@ -42,9 +42,5 @@ const navOpen = ref(false);
 const logout = async () => {
 	await clear();
 	await navigateTo('/');
-};
-
-const openModal = () => {
-	navOpen.value = true;
 };
 </script>

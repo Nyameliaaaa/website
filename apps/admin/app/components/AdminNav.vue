@@ -1,5 +1,9 @@
 <template>
 	<nav class="hidden h-full bg-ctp-mantle lg:flex lg:flex-col lg:gap-1 lg:px-4 lg:py-4">
+		<a href="/app"><span class="text-2xl font-bold text-ctp-pink">nyamelia admin</span></a>
+
+		<hr class="my-2 border border-ctp-surface0" />
+
 		<NuxtLink
 			v-for="link in links"
 			:key="link.to"
@@ -11,6 +15,14 @@
 			<Icon :name="link.icon" />
 			{{ link.label }}
 		</NuxtLink>
+		<hr class="my-2 border border-ctp-surface0" />
+		<button
+			class="flex items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-red"
+			@click="logout"
+		>
+			<Icon name="mdi:logout" size="20" />
+			log out
+		</button>
 	</nav>
 
 	<TransitionRoot :show="open" as="template">
@@ -41,6 +53,8 @@
 						<Icon name="mdi:close" size="24" />
 					</button>
 
+					<hr class="my-2 border border-ctp-surface0" />
+
 					<NuxtLink
 						v-for="link in links"
 						:key="link.to"
@@ -53,6 +67,18 @@
 						<Icon :name="link.icon" />
 						{{ link.label }}
 					</NuxtLink>
+
+					<hr class="my-2 border border-ctp-surface0" />
+
+					<a
+						v-for="link in mobile"
+						:key="link.href"
+						:to="link.href"
+						class="flex cursor-pointer items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-pink"
+					>
+						<Icon :name="link.icon" />
+						{{ link.label }}
+					</a>
 				</DialogPanel>
 			</TransitionChild>
 		</Dialog>
@@ -72,7 +98,27 @@ const links = [
 	{ to: '/app/settings', label: 'settings', icon: 'mdi:settings-outline' },
 ];
 
+const mobile = [
+	{
+		href: 'https://dash.cloudflare.com/e30baf5265443619c272a798e4c4240e/workers/d1/databases/58e824e7-896f-4f92-b910-9cfedf7c364b/console',
+		label: 'd1 access',
+		icon: 'mdi:database-outline',
+	},
+	{
+		href: 'https://nyamelia.is-immensely.gay',
+		label: 'website',
+		icon: 'mdi:web',
+	},
+];
+
 const close = () => {
 	open.value = false;
+};
+
+const { clear } = useUserSession();
+
+const logout = async () => {
+	await clear();
+	await navigateTo('/');
 };
 </script>

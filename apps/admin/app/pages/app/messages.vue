@@ -6,13 +6,15 @@
 		</span>
 	</div>
 
-	<p v-if="!data?.data?.length" class="rounded-md bg-ctp-mantle p-2 text-sm text-ctp-subtext0">no messages yet!</p>
+	<p v-if="!data?.data?.length" class="rounded-md border border-ctp-surface0 p-4 text-sm text-ctp-subtext0">
+		no messages yet!
+	</p>
 
 	<ul v-else class="flex flex-col gap-3">
 		<li
 			v-for="message in data.data"
 			:key="message.id"
-			class="flex flex-col gap-2 rounded-md border border-ctp-surface0 p-2"
+			class="flex flex-col gap-2 rounded-md border border-ctp-surface0 p-4"
 		>
 			<div class="flex flex-wrap items-baseline justify-between gap-2">
 				<div class="flex flex-wrap items-baseline gap-2">
