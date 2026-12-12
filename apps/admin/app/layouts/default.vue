@@ -26,7 +26,7 @@
 				<main class="h-dvh overflow-y-scroll p-4">
 					<slot />
 
-					<footer class="mt-3 max-xl:hidden">
+					<footer class="mt-3">
 						<nav class="flex flex-row justify-around border-t-2 border-ctp-surface0 px-2 py-4">
 							<a
 								target="_blank"
