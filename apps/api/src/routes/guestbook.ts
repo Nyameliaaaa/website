@@ -16,7 +16,7 @@ import { Hono } from 'hono';
 
 const guestbook = new Hono<{ Bindings: Cloudflare.Env }>();
 const db = createDb(env.NYAMELIA_SERVICES);
-const guestbookEntries = schema.guestbookEntries;
+const { guestbookReports, guestbookEntries } = schema;
 
 guestbook.get('/', async c => {
 	const { email, ...publicFields } = getTableColumns(guestbookEntries);
@@ -59,7 +59,6 @@ guestbook.post('/', async c => {
 		.returning();
 
 	await sendNtfy<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
-
 	return c.json({ success: true, id: entry.id }, 201);
 });
 
@@ -77,7 +76,6 @@ guestbook.get('/:id', async c => {
 
 	const id = Number(_id);
 	const { email, ...publicFields } = getTableColumns(guestbookEntries);
-
 	const [entry] = await db.selectDistinct(publicFields).from(guestbookEntries).where(eq(guestbookEntries.id, id));
 
 	if (!entry) {
@@ -133,6 +131,14 @@ guestbook.post('/:id/report', async c => {
 			404
 		);
 	}
+
+	const [report] = await db
+		.insert(guestbookReports)
+		.values({
+			entryId: entry.id,
+			body: body.message,
+		})
+		.returning();
 
 	await sendNtfy<ReportPacket>(c, {
 		type: PacketType.Report,

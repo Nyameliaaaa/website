@@ -1,11 +1,14 @@
+import { createDb, schema } from '$/db';
 import { sendNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { MessagePacket, PacketType } from '$/types/packets';
 import { mailToSchema, messageSchema, POSTMessage } from '@website/contracts';
+import { env } from 'cloudflare:workers';
 import { Hono } from 'hono';
 
 const message = new Hono<{ Bindings: Cloudflare.Env }>();
+const db = createDb(env.NYAMELIA_SERVICES);
 
 message.post('/', async c => {
 	const body = await c.req.json<POSTMessage>();
@@ -22,6 +25,7 @@ message.post('/', async c => {
 		return c.json({ code: 'DISABLED_FORM', error: 'form is currently disabled!' }, 403);
 	}
 
+	await db.insert(schema.messages).values(data);
 	await sendNtfy<MessagePacket>(c, { type: PacketType.Message, data });
 	return c.json({ success: true }, 201);
 });

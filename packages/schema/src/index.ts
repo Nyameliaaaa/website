@@ -14,6 +14,28 @@ export const guestbookEntries = sqliteTable('guestbook_entries', {
 	ameliaReply: text('amelia_reply'),
 });
 
+export const guestbookReports = sqliteTable('guestbook_reports', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	entryId: integer('entry_id')
+		.notNull()
+		.references(() => guestbookEntries.id, { onDelete: 'cascade' }),
+	body: text('body').notNull(),
+	createdAt: integer('created_at', { mode: 'timestamp' })
+		.notNull()
+		.default(sql`(unixepoch())`),
+});
+
+export const messages = sqliteTable('message', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	name: text('name'),
+	email: text('email'),
+	subject: text('subject'),
+	message: text('message'),
+	createdAt: integer('created_at', { mode: 'timestamp' })
+		.notNull()
+		.default(sql`(unixepoch())`),
+});
+
 export const statuses = sqliteTable('statuses', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
 	text: text('text').notNull(),
