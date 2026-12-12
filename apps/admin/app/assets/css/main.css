@@ -1,1 +1,45 @@
 @import 'tailwindcss';
+@import '@catppuccin/tailwindcss/macchiato.css';
+
+@theme {
+	--font-display: 'IBM Plex Mono', monospace;
+	--font-sans: 'IBM Plex Sans', sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-ctp-pink) var(--color-ctp-mantle);
+}
+
+:root {
+	interpolate-size: allow-keywords;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-ctp-mantle);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-ctp-pink);
+	border-radius: 4px;
+
+	&:hover {
+		background: var(--color-ctp-mauve);
+	}
+}
+
+html {
+	@apply bg-ctp-crust text-ctp-text;
+}
+
+button,
+a,
+input,
+textarea {
+	@apply rounded-md focus-visible:ring-2 focus-visible:ring-ctp-pink focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base focus-visible:outline-none;
+}

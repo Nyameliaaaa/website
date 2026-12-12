@@ -2,5 +2,5 @@
 	<div>
 		<NuxtRouteAnnouncer />
 	</div>
-	<p class="text-pink-500">hi</p>
+	<div><NuxtPage /></div>
 </template>

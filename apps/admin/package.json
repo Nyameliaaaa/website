@@ -13,6 +13,7 @@
 	},
 	"dependencies": {
 		"@nuxt/devtools": "4.3.0",
+		"@nuxt/fonts": "1.2.2",
 		"@nuxt/kit": "^4.7.1",
 		"@tailwindcss/vite": "^4.3.5",
 		"@vee-validate/nuxt": "4.15.1",
@@ -26,6 +27,7 @@
 		"vue-router": "^5.5.3"
 	},
 	"devDependencies": {
+		"@catppuccin/tailwindcss": "^1.0.0",
 		"@cloudflare/workers-types": "^5.20261209.1",
 		"nitro-cloudflare-dev": "^0.2.2",
 		"wrangler": "^4.173.1"
