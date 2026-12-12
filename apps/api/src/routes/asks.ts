@@ -17,7 +17,7 @@ asks.get('/', async c => {
 		.select(getTableColumns(table))
 		.from(table)
 		.where(isNotNull(table.answer))
-		.orderBy(desc(table.createdAt));
+		.orderBy(desc(table.answeredAt));
 
 	const results: GETAsk = {
 		data: entries.map(e => ({

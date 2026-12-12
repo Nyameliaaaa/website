@@ -119,7 +119,6 @@ guestbook.post('/:id/report', async c => {
 	}
 
 	const id = Number(_id);
-
 	const [entry] = await db.selectDistinct().from(guestbookEntries).where(eq(guestbookEntries.id, id));
 
 	if (!entry) {

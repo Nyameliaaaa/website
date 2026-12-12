@@ -51,7 +51,7 @@ export const queue: ExportedHandlerQueueHandler<Cloudflare.Env, Packet> = async 
 			case PacketType.Ask: {
 				const { data } = body;
 				await sendNtfy(env, {
-					title: 'new ask',
+					title: 'new question',
 					message: `${data.name}: ${data.message}`,
 					priority: 'default',
 					tags: ['question'],

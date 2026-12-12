@@ -30,13 +30,4 @@ message.post('/', async c => {
 	return c.json({ success: true }, 201);
 });
 
-message.get('/mail', async c => {
-	const data = mailToSchema.parse({
-		to: c.req.query('to'),
-		subject: c.req.query('subject'),
-	});
-
-	return c.redirect(`mailto:${data.to}?subject=${encodeURIComponent(`RE: ${data.subject ?? 'N/A'}`)}`);
-});
-
 export default message;
