@@ -73,7 +73,9 @@
 					<a
 						v-for="link in mobile"
 						:key="link.href"
-						:to="link.href"
+						:href="link.href"
+						rel="noopener noreferrer"
+						target="_blank"
 						class="flex cursor-pointer items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-pink"
 					>
 						<Icon :name="link.icon" />
