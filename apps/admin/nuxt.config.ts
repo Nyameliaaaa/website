@@ -37,4 +37,10 @@ export default defineNuxtConfig({
 			},
 		],
 	},
+	app: {
+		head: {
+			link: [{ rel: 'icon', href: '/favicon.png' }],
+			title: 'amelia winters | admin',
+		},
+	},
 });

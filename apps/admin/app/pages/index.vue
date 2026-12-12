@@ -1,6 +1,6 @@
 <template>
 	<div class="flex h-screen w-full items-center justify-center">
-		<div class="min-w-86 rounded-md border-2 border-ctp-surface0 bg-ctp-base p-4">
+		<div class="min-w-86 rounded-md border-2 border-ctp-surface0 bg-ctp-mantle p-4">
 			<div class="mb-6">
 				<h1 class="text-2xl font-bold text-ctp-pink">nyamelia admin</h1>
 				<p class="mt-2 font-medium">you are currently not signed in!</p>
@@ -22,5 +22,9 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({
+	layout: false,
+});
+
 const error = useRoute().query.error;
 </script>
