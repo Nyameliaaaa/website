@@ -27,10 +27,10 @@ export const guestbookReports = sqliteTable('guestbook_reports', {
 
 export const messages = sqliteTable('message', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
-	name: text('name'),
-	email: text('email'),
-	subject: text('subject'),
-	message: text('message'),
+	name: text('name').notNull(),
+	email: text('email').notNull(),
+	subject: text('subject').notNull(),
+	message: text('message').notNull(),
 	createdAt: integer('created_at', { mode: 'timestamp' })
 		.notNull()
 		.default(sql`(unixepoch())`),

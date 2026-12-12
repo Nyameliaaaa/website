@@ -47,3 +47,7 @@ input,
 textarea {
 	@apply rounded-md focus-visible:ring-2 focus-visible:ring-ctp-pink focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base focus-visible:outline-none;
 }
+
+button {
+	@apply cursor-pointer
+}
