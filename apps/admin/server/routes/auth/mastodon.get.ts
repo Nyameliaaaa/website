@@ -3,7 +3,7 @@ import { createError, sendRedirect } from 'nuxt/server';
 export default defineOAuthMastodonEventHandler({
 	config: {
 		instance: process.env.NUXT_OAUTH_MASTODON_INSTANCE,
-		clientName: 'nyamelia admin',
+		clientName: `nyamelia admin [${import.meta.dev ? 'development' : 'by amelia winters'}]`,
 	},
 	async onSuccess(event, { user }) {
 		if (String(user.id) !== process.env.MASTODON_ACCOUNT_ID) {
