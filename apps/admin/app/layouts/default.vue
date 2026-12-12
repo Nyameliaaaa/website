@@ -1,6 +1,6 @@
 <template>
-	<div class="flex h-screen flex-col">
-		<div class="bg-ctp-mantle xl:bg-ctp-crust">
+	<div class="flex flex-col xl:h-screen">
+		<div class="top-0 z-10 bg-ctp-mantle max-xl:sticky xl:bg-ctp-crust">
 			<header class="grid grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
 				<nav class="flex flex-row items-center justify-between px-2 py-4 lg:col-start-2">
 					<div class="flex place-items-center items-center gap-3">
@@ -20,10 +20,10 @@
 			</header>
 		</div>
 		<div class="h-dvh flex-1 bg-ctp-base">
-			<div class="grid h-dvh grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
+			<div class="grid h-full grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
 				<AdminNav v-model:open="navOpen" />
 
-				<main class="h-dvh overflow-y-scroll p-4">
+				<main class="h-full p-4 xl:overflow-y-scroll">
 					<slot />
 
 					<footer class="mt-3">
