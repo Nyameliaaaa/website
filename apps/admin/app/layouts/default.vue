@@ -1,8 +1,9 @@
 <template>
 	<div>
 		<div class="bg-ctp-mantle">
-			<header class="mx-auto max-w-6xl px-2 py-4 md:px-0">
-				<nav class="flex flex-row justify-between">
+			<header class="grid grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
+				<div></div>
+				<nav class="flex flex-row justify-between px-2 py-4">
 					<a href="/app"><span class="text-2xl font-bold text-ctp-pink">nyamelia admin</span></a>
 					<button
 						class="cursor-pointer font-semibold transition-colors duration-300 hover:text-ctp-red"
@@ -14,12 +15,17 @@
 			</header>
 		</div>
 		<div class="bg-ctp-base">
-			<div class="mx-auto max-w-6xl px-2 py-4 md:px-0">
-				<slot />
+			<div class="grid grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
+				<AdminNav />
+				<div class="lg:col-start-2">
+					<slot />
+				</div>
+				<slot name="right" />
 			</div>
 
-			<footer class="mx-auto max-w-6xl border-t-2 border-ctp-surface0 px-2 py-4 md:px-0">
-				<nav class="dividie-ctp-surface0 flex flex-row justify-around">
+			<footer class="mt-2 grid grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
+				<div></div>
+				<nav class="dividie-ctp-surface0 flex flex-row justify-around border-t-2 border-ctp-surface0 px-2 py-4">
 					<a
 						target="_blank"
 						rel="noopener noreferrer"
