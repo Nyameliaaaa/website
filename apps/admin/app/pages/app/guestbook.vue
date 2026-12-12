@@ -43,8 +43,7 @@
 					: 'var(--catppuccin-color-surface0)',
 			}"
 		>
-			<!-- top row: author, email, website link -->
-			<div class="flex flex-row items-center justify-between gap-2">
+			<div class="flex flex-row items-center justify-between gap-2" :id="note.id.toString()">
 				<div class="flex flex-wrap items-baseline gap-2">
 					<p class="text-sm font-medium text-ctp-subtext1">{{ note.name }}</p>
 					<span v-if="note.email" class="font-mono text-xs text-ctp-subtext0"> ({{ note.email }}) </span>

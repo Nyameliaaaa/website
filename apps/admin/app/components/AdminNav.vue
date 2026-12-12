@@ -1,5 +1,5 @@
 <template>
-	<nav class="hidden h-full bg-ctp-mantle lg:flex lg:flex-col lg:gap-1 lg:py-4 lg:pr-4">
+	<nav class="hidden h-full bg-ctp-mantle lg:flex lg:flex-col lg:gap-1 lg:px-4 lg:py-4">
 		<NuxtLink
 			v-for="link in links"
 			:key="link.to"

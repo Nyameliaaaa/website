@@ -1,5 +1,5 @@
 <template>
-	<div class="flex flex-col xl:h-screen">
+	<div class="flex h-dvh flex-col xl:h-screen">
 		<div class="top-0 z-10 bg-ctp-mantle max-xl:sticky xl:bg-ctp-crust">
 			<header class="grid grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
 				<nav class="flex flex-row items-center justify-between px-2 py-4 lg:col-start-2">
@@ -19,37 +19,17 @@
 				</nav>
 			</header>
 		</div>
-		<div class="h-dvh flex-1 bg-ctp-base">
-			<div class="grid h-full grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
+		<div class="h-full bg-ctp-base">
+			<div
+				class="grid h-full grid-cols-1 grid-rows-[1fr] items-stretch px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]"
+			>
 				<AdminNav v-model:open="navOpen" />
 
-				<main class="h-full p-4 xl:overflow-y-scroll">
+				<main class="h-full p-4 pb-24 xl:overflow-y-scroll">
 					<slot />
-
-					<footer class="mt-3">
-						<nav class="flex flex-row justify-around border-t-2 border-ctp-surface0 px-2 py-4">
-							<a
-								target="_blank"
-								rel="noopener noreferrer"
-								href="https://dash.cloudflare.com/..."
-								class="flex items-center gap-2 p-1 transition-colors duration-200 hover:bg-ctp-surface0"
-							>
-								<Icon name="mdi:database-outline" size="18" />
-								d1 access
-							</a>
-
-							<a
-								target="_blank"
-								rel="noopener noreferrer"
-								href="https://nyamelia.is-immensely.gay"
-								class="flex items-center gap-2 p-1 transition-colors duration-200 hover:bg-ctp-surface0"
-							>
-								<Icon name="mdi:web" size="18" />
-								website
-							</a>
-						</nav>
-					</footer>
 				</main>
+
+				<SideNav />
 			</div>
 		</div>
 	</div>
