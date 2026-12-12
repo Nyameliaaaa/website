@@ -34,7 +34,11 @@
 }
 
 html {
-	@apply bg-ctp-base text-ctp-text;
+	@apply h-screen w-screen bg-ctp-base text-ctp-text;
+}
+
+body {
+	@apply h-screen w-screen overflow-x-hidden overflow-y-hidden;
 }
 
 button,
