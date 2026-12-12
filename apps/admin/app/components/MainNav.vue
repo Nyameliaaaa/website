@@ -1,11 +1,11 @@
 <template>
 	<nav class="hidden h-full bg-ctp-mantle lg:flex lg:flex-col lg:gap-1 lg:px-4 lg:py-4">
-		<a href="/app"><span class="text-2xl font-bold text-ctp-pink">nyamelia admin</span></a>
+		<NuxtLink to="/app" class="text-2xl font-bold text-ctp-pink"> nyamelia admin </NuxtLink>
 
 		<hr class="my-2 border border-ctp-surface0" />
 
 		<NuxtLink
-			v-for="link in links"
+			v-for="link in navLinks"
 			:key="link.to"
 			:to="link.to"
 			class="flex items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-pink"
@@ -15,10 +15,13 @@
 			<Icon :name="link.icon" />
 			{{ link.label }}
 		</NuxtLink>
+
 		<hr class="my-2 border border-ctp-surface0" />
+
 		<button
-			class="flex items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-red"
-			@click="logout"
+			type="button"
+			class="flex cursor-pointer items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-red"
+			@click="emit('logout')"
 		>
 			<Icon name="mdi:logout" size="20" />
 			log out
@@ -26,7 +29,7 @@
 	</nav>
 
 	<TransitionRoot :show="open" as="template">
-		<Dialog class="relative z-50 lg:hidden" @close="open = false">
+		<Dialog class="relative z-50 lg:hidden" @close="close">
 			<TransitionChild
 				as="template"
 				enter="transition-opacity ease-linear duration-200"
@@ -49,14 +52,22 @@
 				leave-to="-translate-x-full"
 			>
 				<DialogPanel class="fixed inset-y-0 left-0 flex w-64 flex-col gap-1 bg-ctp-mantle p-4">
-					<button class="mb-2 self-end p-1" @click="close">
-						<Icon name="mdi:close" size="24" />
-					</button>
+					<div class="flex items-center justify-between">
+						<NuxtLink to="/app" class="text-xl font-bold text-ctp-pink" @click="close"> nyamelia admin </NuxtLink>
+						<button
+							type="button"
+							aria-label="close navigation menu"
+							class="cursor-pointer rounded p-1 transition-colors hover:bg-ctp-surface0"
+							@click="close"
+						>
+							<Icon name="mdi:close" size="24" />
+						</button>
+					</div>
 
 					<hr class="my-2 border border-ctp-surface0" />
 
 					<NuxtLink
-						v-for="link in links"
+						v-for="link in navLinks"
 						:key="link.to"
 						:to="link.to"
 						class="flex items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-pink"
@@ -71,16 +82,28 @@
 					<hr class="my-2 border border-ctp-surface0" />
 
 					<a
-						v-for="link in mobile"
+						v-for="link in externalLinks"
 						:key="link.href"
 						:href="link.href"
 						rel="noopener noreferrer"
 						target="_blank"
 						class="flex cursor-pointer items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-pink"
+						@click="close"
 					>
 						<Icon :name="link.icon" />
 						{{ link.label }}
 					</a>
+
+					<hr class="my-2 border border-ctp-surface0" />
+
+					<button
+						type="button"
+						class="flex cursor-pointer items-center gap-2 rounded px-3 py-2 font-medium transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-red"
+						@click="handleLogout"
+					>
+						<Icon name="mdi:logout" size="20" />
+						log out
+					</button>
 				</DialogPanel>
 			</TransitionChild>
 		</Dialog>
@@ -90,9 +113,23 @@
 <script setup lang="ts">
 import { Dialog, DialogPanel, TransitionRoot, TransitionChild } from '@headlessui/vue';
 
+interface ExternalLink {
+	href: string;
+	label: string;
+	icon: string;
+}
+
+defineProps<{
+	externalLinks: ExternalLink[];
+}>();
+
+const emit = defineEmits<{
+	logout: [];
+}>();
+
 const open = defineModel<boolean>('open', { default: false });
 
-const links = [
+const navLinks = [
 	{ to: '/app/guestbook', label: 'guestbook', icon: 'mdi:comment-text-multiple-outline' },
 	{ to: '/app/asks', label: 'asks', icon: 'mdi:message-question-outline' },
 	{ to: '/app/messages', label: 'messages', icon: 'mdi:envelope-outline' },
@@ -100,27 +137,12 @@ const links = [
 	{ to: '/app/settings', label: 'settings', icon: 'mdi:settings-outline' },
 ];
 
-const mobile = [
-	{
-		href: 'https://dash.cloudflare.com/e30baf5265443619c272a798e4c4240e/workers/d1/databases/58e824e7-896f-4f92-b910-9cfedf7c364b/console',
-		label: 'd1 access',
-		icon: 'mdi:database-outline',
-	},
-	{
-		href: 'https://nyamelia.is-immensely.gay',
-		label: 'website',
-		icon: 'mdi:web',
-	},
-];
-
 const close = () => {
 	open.value = false;
 };
 
-const { clear } = useUserSession();
-
-const logout = async () => {
-	await clear();
-	await navigateTo('/');
+const handleLogout = () => {
+	close();
+	emit('logout');
 };
 </script>

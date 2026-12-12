@@ -15,16 +15,13 @@
 </template>
 
 <script setup lang="ts">
-const links = [
-	{
-		href: 'https://dash.cloudflare.com/e30baf5265443619c272a798e4c4240e/workers/d1/databases/58e824e7-896f-4f92-b910-9cfedf7c364b/console',
-		label: 'd1 access',
-		icon: 'mdi:database-outline',
-	},
-	{
-		href: 'https://nyamelia.is-immensely.gay',
-		label: 'website',
-		icon: 'mdi:web',
-	},
-];
+interface ExternalLink {
+	href: string;
+	label: string;
+	icon: string;
+}
+
+defineProps<{
+	links: ExternalLink[];
+}>();
 </script>

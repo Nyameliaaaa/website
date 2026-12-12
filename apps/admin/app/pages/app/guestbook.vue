@@ -27,7 +27,7 @@
 
 	<p
 		v-if="!filteredEntries.length"
-		class="rounded-lg border-2 border-ctp-surface0 bg-ctp-base p-4 text-sm text-ctp-subtext0"
+		class="rounded-lg border border-ctp-surface0 bg-ctp-base p-4 text-sm text-ctp-subtext0"
 	>
 		{{ reportedOnly ? 'no reported entries right now!' : 'no guestbook entries yet!' }}
 	</p>
@@ -36,7 +36,7 @@
 		<li
 			v-for="note in filteredEntries"
 			:key="note.id"
-			class="w-full rounded-lg border-2 bg-ctp-base p-3"
+			class="w-full rounded-lg border	 bg-ctp-base p-3"
 			:style="{
 				borderColor: note.borderColor
 					? `var(--catppuccin-color-${note.borderColor})`
