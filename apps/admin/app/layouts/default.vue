@@ -19,14 +19,14 @@
 				</nav>
 			</header>
 		</div>
-		<div class="h-full flex-1 bg-ctp-base">
-			<div class="grid h-screen grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
+		<div class="h-dvh flex-1 bg-ctp-base">
+			<div class="grid h-dvh grid-cols-1 px-2 md:px-0 lg:grid-cols-[1fr_min(calc(100%-1rem),72rem)_1fr]">
 				<AdminNav v-model:open="navOpen" />
 
 				<main class="h-dvh overflow-y-scroll p-4">
 					<slot />
 
-					<footer class="mt-3">
+					<footer class="mt-3 max-xl:hidden">
 						<nav class="flex flex-row justify-around border-t-2 border-ctp-surface0 px-2 py-4">
 							<a
 								target="_blank"
