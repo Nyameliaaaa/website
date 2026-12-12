@@ -11,33 +11,12 @@
 			"database_id": "58e824e7-896f-4f92-b910-9cfedf7c364b",
 		},
 	],
-	// "kv_namespaces": [
-	// 	{
-	// 		"binding": "REQUEST_CACHE",
-	// 		"id": "6a13a1b9e26044c0a5ce5c1dc4960fad",
-	// 	},
-	// ],
-	// "queues": {
-	// 	"producers": [{ "queue": "ntfy", "binding": "ntfy" }],
-	// 	"consumers": [{ "queue": "ntfy" }],
-	// },
-	// "compatibility_flags": [
-	//   "nodejs_compat"
-	// ],
-	// "vars": {
-	//   "MY_VAR": "my-variable"
-	// },
-	// "r2_buckets": [
-	//   {
-	//     "binding": "MY_BUCKET",
-	//     "bucket_name": "my-bucket"
-	//   }
-	// ],
-	// "ai": {
-	//   "binding": "AI"
-	// },
-	// "observability": {
-	//   "enabled": true,
-	//   "head_sampling_rate": 1
-	// }
+	"previews": {
+		"d1_databases": [
+			{
+				"binding": "NYAMELIA_SERVICES",
+				"database_id": "58e824e7-896f-4f92-b910-9cfedf7c364b",
+			},
+		],
+	},
 }
