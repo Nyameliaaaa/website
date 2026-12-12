@@ -38,6 +38,7 @@
 			:key="ask.id"
 			class="w-full rounded-lg border bg-ctp-base p-3"
 			:class="ask.answer ? 'border-ctp-surface0' : 'border-ctp-pink/60'"
+			:id="ask.id.toString()"
 		>
 			<div class="flex flex-row items-center justify-between gap-2">
 				<p class="text-sm font-medium text-ctp-subtext1">{{ ask.name }} asked</p>

@@ -34,7 +34,6 @@ export const toggleFormEnabled = async (formName: string) => {
 	const db = createDb(env.NYAMELIA_SERVICES);
 	const enabledForms = schema.enabledForms;
 
-	// ensure the row exists first using your schema default
 	await db.insert(enabledForms).values({ form: formName }).onConflictDoNothing();
 
 	const [row] = await db
