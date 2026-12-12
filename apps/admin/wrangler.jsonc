@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "admin",
+	"main": "./.output/server/index.mjs",
+	"compatibility_date": "2026-04-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			"binding": "NYAMELIA_SERVICES",
+			"database_name": "nyamelia-services",
+			"database_id": "58e824e7-896f-4f92-b910-9cfedf7c364b",
+		},
+	],
+	"previews": {
+		"d1_databases": [
+			{
+				"binding": "NYAMELIA_SERVICES",
+				"database_id": "58e824e7-896f-4f92-b910-9cfedf7c364b",
+			},
+		],
+	},
+}

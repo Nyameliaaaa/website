@@ -1,5 +1,5 @@
 import { createDb, schema } from '$/db';
-import { sendDiscordPacket } from '$/lib/helpers';
+import { queueNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '$/types/packets';
@@ -16,7 +16,7 @@ import { Hono } from 'hono';
 
 const guestbook = new Hono<{ Bindings: Cloudflare.Env }>();
 const db = createDb(env.NYAMELIA_SERVICES);
-const guestbookEntries = schema.guestbookEntries;
+const { guestbookReports, guestbookEntries } = schema;
 
 guestbook.get('/', async c => {
 	const { email, ...publicFields } = getTableColumns(guestbookEntries);
@@ -58,8 +58,7 @@ guestbook.post('/', async c => {
 		})
 		.returning();
 
-	await sendDiscordPacket<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
-
+	await queueNtfy<GuestbookEntryPacket>(c, { type: PacketType.GuestbookEntry, data: entry });
 	return c.json({ success: true, id: entry.id }, 201);
 });
 
@@ -77,7 +76,6 @@ guestbook.get('/:id', async c => {
 
 	const id = Number(_id);
 	const { email, ...publicFields } = getTableColumns(guestbookEntries);
-
 	const [entry] = await db.selectDistinct(publicFields).from(guestbookEntries).where(eq(guestbookEntries.id, id));
 
 	if (!entry) {
@@ -121,7 +119,6 @@ guestbook.post('/:id/report', async c => {
 	}
 
 	const id = Number(_id);
-
 	const [entry] = await db.selectDistinct().from(guestbookEntries).where(eq(guestbookEntries.id, id));
 
 	if (!entry) {
@@ -134,7 +131,15 @@ guestbook.post('/:id/report', async c => {
 		);
 	}
 
-	await sendDiscordPacket<ReportPacket>(c, {
+	const [report] = await db
+		.insert(guestbookReports)
+		.values({
+			entryId: entry.id,
+			body: body.message,
+		})
+		.returning();
+
+	await queueNtfy<ReportPacket>(c, {
 		type: PacketType.Report,
 		data: {
 			offendingEntry: entry,

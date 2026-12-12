@@ -1,12 +1,11 @@
 import { getOrigin } from '$/lib/predicates';
 import { queue } from '$/queue';
-import discord from '$/routes/discord';
+import asks from '$/routes/asks';
 import guestbook from '$/routes/guestbook';
-import music from '$/routes/music';
 import message from '$/routes/message';
+import music from '$/routes/music';
 import rss from '$/routes/rss';
 import statuses from '$/routes/statuses';
-import asks from '$/routes/asks';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 
@@ -26,15 +25,14 @@ app.onError((err, c) => {
 
 	return c.json(
 		{
+			code: 'GENERAL_ERROR',
 			name: err.name,
-			msg: err.message,
-			tip: 'try checking for malformed JSON',
+			error: err.message,
 		},
 		500
 	);
 });
 
-app.route('/api/discord', discord);
 app.route('/api/music', music);
 app.route('/api/guestbook', guestbook);
 app.route('/api/message', message);

@@ -42,3 +42,15 @@ lerna-debug.log*
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Logs
+logs
+*.log

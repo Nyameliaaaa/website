@@ -1,4 +1,3 @@
-// src/lib/turnstile.ts
 interface TurnstileResult {
 	success: boolean;
 	'error-codes'?: string[];

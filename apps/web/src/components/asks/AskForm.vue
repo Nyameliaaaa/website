@@ -23,6 +23,7 @@
 			action-text="ask :3"
 			loading-text="asking :3"
 			done-text="asked! sending u back in a bit ^^"
+			:error-text="errorText"
 		/>
 	</form>
 </template>
@@ -53,7 +54,11 @@ const length = computed(() => values.message?.length);
 
 const turnstileRef = ref<InstanceType<typeof Turnstile>>();
 
-const { status: mutationStatus, execute } = useFormSubmit<POSTAsk>(values => mutate(values), {
+const {
+	status: mutationStatus,
+	execute,
+	errorText,
+} = useFormSubmit<POSTAsk>(values => mutate(values), {
 	onSuccess: () => {
 		setTimeout(() => {
 			navigate('/asks');

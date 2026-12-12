@@ -1,0 +1,38 @@
+{
+	"name": "admin",
+	"version": "0.0.1",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"build": "nuxt build",
+		"dev": "nuxt dev",
+		"generate": "nuxt generate",
+		"preview": "nuxt preview",
+		"postinstall": "nuxt prepare",
+		"deploy": "wrangler deploy --minify"
+	},
+	"dependencies": {
+		"@headlessui/vue": "^1.7.23",
+		"@nuxt/devtools": "4.3.0",
+		"@nuxt/fonts": "1.2.2",
+		"@nuxt/icon": "2.6.5",
+		"@nuxt/kit": "^4.7.1",
+		"@tailwindcss/vite": "^4.3.5",
+		"@vee-validate/nuxt": "4.15.1",
+		"@website/schema": "workspace:*",
+		"drizzle-orm": "^0.45.4",
+		"nuxt": "^4.7.1",
+		"nuxt-auth-utils": "0.6.4",
+		"tailwindcss": "^4.3.5",
+		"vite": "^8.4.2",
+		"vue": "^3.5.46",
+		"vue-router": "^5.5.3",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@catppuccin/tailwindcss": "^1.0.0",
+		"@cloudflare/workers-types": "^5.20261209.1",
+		"nitro-cloudflare-dev": "^0.2.2",
+		"wrangler": "^4.173.1"
+	}
+}

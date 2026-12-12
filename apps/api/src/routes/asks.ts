@@ -1,5 +1,5 @@
 import { createDb, schema } from '$/db';
-import { sendDiscordPacket } from '$/lib/helpers';
+import { queueNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { PacketType } from '$/types/packets';
@@ -17,7 +17,7 @@ asks.get('/', async c => {
 		.select(getTableColumns(table))
 		.from(table)
 		.where(isNotNull(table.answer))
-		.orderBy(desc(table.createdAt));
+		.orderBy(desc(table.answeredAt));
 
 	const results: GETAsk = {
 		data: entries.map(e => ({
@@ -53,7 +53,7 @@ asks.post('/', async c => {
 		})
 		.returning();
 
-	await sendDiscordPacket(c, { type: PacketType.Ask, data: entry });
+	await queueNtfy(c, { type: PacketType.Ask, data: entry });
 
 	return c.json({ success: true, id: entry.id }, 201);
 });
