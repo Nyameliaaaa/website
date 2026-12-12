@@ -1,5 +1,5 @@
 <template>
-	<div class="flex h-screen w-full items-center justify-center">
+	<div class="flex h-screen w-screen items-center justify-center bg-ctp-crust">
 		<div class="min-w-86 rounded-md border-2 border-ctp-surface0 bg-ctp-mantle p-4">
 			<div class="mb-6">
 				<h1 class="text-2xl font-bold text-ctp-pink">nyamelia admin</h1>
@@ -12,6 +12,7 @@
 			>
 				something went wrong!
 			</div>
+
 			<a
 				class="rounded-md bg-ctp-crust p-2 font-semibold text-ctp-pink transition-colors duration-300 hover:bg-ctp-surface0"
 				href="/auth/mastodon"
@@ -26,5 +27,10 @@ definePageMeta({
 	layout: false,
 });
 
-const error = useRoute().query.error;
+const route = useRoute();
+const error = route.query.error;
+
+if (route.query.redirect) {
+	useCookie('post-login-redirect', { maxAge: 300 }).value = String(route.query.redirect);
+}
 </script>

@@ -7,10 +7,20 @@ export default defineOAuthMastodonEventHandler({
 	},
 	async onSuccess(event, { user }) {
 		if (String(user.id) !== process.env.MASTODON_ACCOUNT_ID) {
-			throw createError({
-				statusCode: 403,
-				statusMessage: 'you are not amelia',
+			await $fetch('https://services.nyamelia.workers.dev/internal/notify', {
+				method: 'POST',
+				body: {
+					title: 'unauthorized admin login attempt',
+					message: `mastodon user @${user.acct} (id ${user.id}) tried to log in`,
+					priority: 'urgent',
+					tags: ['rotating_light'],
+				},
+				headers: {
+					'x-interop-key': process.env.INTEROP_KEY ?? '',
+				},
 			});
+
+			return sendRedirect(event, '/?error=unauthorized');
 		}
 
 		await setUserSession(event, {
@@ -21,10 +31,15 @@ export default defineOAuthMastodonEventHandler({
 			},
 		});
 
-		return sendRedirect(event, '/app');
+		// @ts-expect-error
+		const redirectCookie = getCookie(event, 'post-login-redirect');
+		// @ts-expect-error
+		deleteCookie(event, 'post-login-redirect');
+
+		return sendRedirect(event, redirectCookie || '/app');
 	},
 	onError(event, error) {
 		console.error('mastodon oauth error:', error);
-		return sendRedirect(event, '/?error=mastodon');
+		return sendRedirect(event, '/?error=oauth_failed');
 	},
 });

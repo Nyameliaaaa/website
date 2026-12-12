@@ -2,6 +2,7 @@ import { getOrigin } from '$/lib/predicates';
 import { queue } from '$/queue';
 import asks from '$/routes/asks';
 import guestbook from '$/routes/guestbook';
+import internal from '$/routes/internal';
 import message from '$/routes/message';
 import music from '$/routes/music';
 import rss from '$/routes/rss';
@@ -38,6 +39,7 @@ app.route('/api/guestbook', guestbook);
 app.route('/api/message', message);
 app.route('/api/statuses', statuses);
 app.route('/api/asks', asks);
+app.route('/internal', internal);
 app.route('/', rss);
 
 export default {

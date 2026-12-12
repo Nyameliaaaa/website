@@ -1,7 +1,7 @@
 import type { Packet } from '$/types/packets';
 import type { Context } from 'hono';
 
-interface NtfyOptions {
+export interface NtfyOptions {
 	title: string;
 	message: string;
 	priority?: 'min' | 'low' | 'default' | 'high' | 'urgent';

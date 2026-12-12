@@ -11,6 +11,6 @@ export default defineNuxtRouteMiddleware(to => {
 	}
 
 	if (!loggedIn.value) {
-		return navigateTo('/');
+		return navigateTo({ path: '/', query: { redirect: to.fullPath } });
 	}
 });

@@ -3,7 +3,7 @@ import { queueNtfy } from '$/lib/ntfy';
 import { isFormEnabled } from '$/lib/predicates';
 import { verifyTurnstile } from '$/lib/turnstile';
 import { MessagePacket, PacketType } from '$/types/packets';
-import { mailToSchema, messageSchema, POSTMessage } from '@website/contracts';
+import { messageSchema, POSTMessage } from '@website/contracts';
 import { env } from 'cloudflare:workers';
 import { Hono } from 'hono';
 
