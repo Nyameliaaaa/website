@@ -1,5 +1,4 @@
 import { createDb, schema } from '@website/db';
-import { env } from 'cloudflare:workers';
 import { eq } from 'drizzle-orm';
 import { Context, Next } from 'hono';
 
@@ -11,7 +10,7 @@ export function requireGuestbookEntry() {
 		c: Context<{ Bindings: Bindings; Variables: { entry: typeof guestbookEntries.$inferSelect } }>,
 		next: Next
 	) => {
-		const db = createDb(env.NYAMELIA_SERVICES);
+		const db = createDb(c.env.NYAMELIA_SERVICES);
 		const _id = c.req.param('id');
 
 		if (!Number.isFinite(Number(_id))) {
