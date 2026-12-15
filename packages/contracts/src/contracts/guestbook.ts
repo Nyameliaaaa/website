@@ -1,5 +1,5 @@
 import { type GETArray, type SerializedDate, CATPPUCCIN_MACCHIATO_COLORS } from '@website/lib';
-import { guestbookEntries } from '@website/schema';
+import { guestbookEntries, guestbookReports } from '@website/schema';
 import { createInsertSchema } from 'drizzle-zod';
 import z from 'zod';
 
@@ -18,9 +18,9 @@ export const postGuestbookSchema = createInsertSchema(guestbookEntries, {
 	createdAt: true,
 });
 
-export const postGuestbookReportSchema = z.object({
+export const postGuestbookReportSchema = createInsertSchema(guestbookReports, {
 	message: z.string().nonempty('a message is required!'),
-});
+}).omit({ entryId: true, createdAt: true, id: true });
 
 export type POSTGuestbook = z.infer<typeof postGuestbookSchema>;
 export type POSTGuestbookIDReport = z.infer<typeof postGuestbookReportSchema>;

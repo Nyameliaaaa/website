@@ -19,7 +19,7 @@ export const guestbookReports = sqliteTable('guestbook_reports', {
 	entryId: integer('entry_id')
 		.notNull()
 		.references(() => guestbookEntries.id, { onDelete: 'cascade' }),
-	body: text('body').notNull(),
+	message: text('message').notNull(),
 	createdAt: integer('created_at', { mode: 'timestamp' })
 		.notNull()
 		.default(sql`(unixepoch())`),

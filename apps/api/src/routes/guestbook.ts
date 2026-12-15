@@ -32,8 +32,8 @@ guestbook.post('/', requireFormEnabled('guestbookSign'), requireTurnstileWithPay
 		.values({
 			name: body.name ?? 'anonymous',
 			message: body.message,
-			email: body.email,
 			borderColor: body.borderColor ?? 'pink',
+			...(body.email && { email: body.email }),
 			...(body.url && { url: body.url }),
 		})
 		.returning();
@@ -55,26 +55,20 @@ guestbook.post(
 	requireTurnstileWithPayload(postGuestbookReportSchema),
 	async c => {
 		const db = createDb(c);
-		const body = c.get('payload');
-		const entry = c.get('entry');
+		const { message } = c.get('payload');
+		const offendingEntry = c.get('entry');
 
-		await db
+		const [report] = await db
 			.insert(schema.guestbookReports)
-			.values({
-				entryId: entry.id,
-				body: body.message,
-			})
+			.values({ entryId: offendingEntry.id, message })
 			.returning();
 
 		await queueNtfy<ReportPacket>({
 			type: PacketType.Report,
-			data: {
-				offendingEntry: entry,
-				report: body,
-			},
+			data: { offendingEntry, report },
 		});
 
-		return c.json({ success: true, id: entry.id });
+		return c.json({ success: true, offendingEntryId: offendingEntry.id, reportId: report.id });
 	}
 );
 
