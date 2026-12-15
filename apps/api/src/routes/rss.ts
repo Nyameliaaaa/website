@@ -6,10 +6,11 @@ import { desc } from 'drizzle-orm';
 import { Hono } from 'hono';
 
 const rss = new Hono<{ Bindings: Cloudflare.Env }>();
-const db = createDb(env.NYAMELIA_SERVICES);
 
 rss.get('/statuses.xml', async c => {
+	const db = createDb(c);
 	const entries = await db.select().from(statuses).orderBy(desc(statuses.createdAt));
+
 	const xml = [
 		'<?xml version="1.0" encoding="UTF-8"?>',
 		'<?xml-stylesheet type="text/xsl" href="https://nyamelia.is-immensely.gay/feed.xsl" ?>',
