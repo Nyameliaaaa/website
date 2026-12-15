@@ -25,7 +25,7 @@ export const guestbookReports = sqliteTable('guestbook_reports', {
 		.default(sql`(unixepoch())`),
 });
 
-export const messages = sqliteTable('message', {
+export const messages = sqliteTable('messages', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
 	name: text('name').notNull(),
 	email: text('email').notNull(),
