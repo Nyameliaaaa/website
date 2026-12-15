@@ -1,3 +1,5 @@
+import type { requireRateLimit } from '$/middleware/rateLimit';
+
 export const LISTENBRAINZ_BASE = 'https://api.listenbrainz.org';
 export const LISTENBRAINZ_USER = 'nyameliaaaa';
 
@@ -10,3 +12,10 @@ export const TTL = {
 	LISTENBRAINZ_TOP_ARTISTS: 30 * 60, // 30 minutes
 	LISTENBRAINZ_TOP_ALBUMS: 24 * 60 * 60, // 1 day
 };
+
+export const RATELIMITS = {
+	GUESTBOOK_SIGN: ['guestbookSign', 5, 60 * 60 * 1000], // 5 req/h
+	GUESTBOOK_REPORT: ['guestbookReport', 4, 60 * 60 * 1000], // 4 req/h
+	MESSAGE: ['message', 2, 60 * 60 * 1000], // 2 req/h
+	ASK_A_QUESTION: ['askAQuestion', 6, 60 * 60 * 1000], // 6 req/h
+} satisfies Record<string, Parameters<typeof requireRateLimit>>;

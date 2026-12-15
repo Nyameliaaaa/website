@@ -62,6 +62,7 @@ const { status: mutationStatus, execute } = useFormSubmit<WithTurnstileReturn<ty
 			setTimeout(() => {
 				resetForm();
 			}, 3000);
+			turnstileRef.value?.reset();
 			mutationStatus.value = 'idle';
 		},
 		onError: () => turnstileRef.value?.reset(),

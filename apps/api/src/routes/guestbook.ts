@@ -1,6 +1,8 @@
+import { RATELIMITS } from '$/lib/consts';
 import { queueNtfy } from '$/lib/ntfy';
 import { requireFormEnabled } from '$/middleware/formEnabled';
 import { requireGuestbookEntry } from '$/middleware/guestbookEntry';
+import { requireRateLimit } from '$/middleware/rateLimit';
 import { requireTurnstileWithPayload } from '$/middleware/turnstile';
 import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '$/types/packets';
 import { postGuestbookReportSchema, postGuestbookSchema } from '@website/contracts';
@@ -23,24 +25,30 @@ guestbook.get('/', async c => {
 	return c.json({ data: entries.map(entry => serializeDates(entry)) });
 });
 
-guestbook.post('/', requireFormEnabled('guestbookSign'), requireTurnstileWithPayload(postGuestbookSchema), async c => {
-	const db = createDb(c);
-	const body = c.get('payload');
+guestbook.post(
+	'/',
+	requireFormEnabled('guestbookSign'),
+	requireRateLimit(...RATELIMITS.GUESTBOOK_SIGN),
+	requireTurnstileWithPayload(postGuestbookSchema),
+	async c => {
+		const db = createDb(c);
+		const body = c.get('payload');
 
-	const [entry] = await db
-		.insert(schema.guestbookEntries)
-		.values({
-			name: body.name ?? 'anonymous',
-			message: body.message,
-			borderColor: body.borderColor ?? 'pink',
-			...(body.email && { email: body.email }),
-			...(body.url && { url: body.url }),
-		})
-		.returning();
+		const [entry] = await db
+			.insert(schema.guestbookEntries)
+			.values({
+				name: body.name ?? 'anonymous',
+				message: body.message,
+				borderColor: body.borderColor ?? 'pink',
+				...(body.email && { email: body.email }),
+				...(body.url && { url: body.url }),
+			})
+			.returning();
 
-	await queueNtfy<GuestbookEntryPacket>({ type: PacketType.GuestbookEntry, data: entry });
-	return c.json({ success: true, id: entry.id }, 201);
-});
+		await queueNtfy<GuestbookEntryPacket>({ type: PacketType.GuestbookEntry, data: entry });
+		return c.json({ success: true, id: entry.id }, 201);
+	}
+);
 
 guestbook.get('/:id', requireGuestbookEntry(), async c => {
 	const entry = c.get('entry');
@@ -52,6 +60,7 @@ guestbook.post(
 	'/:id/report',
 	requireFormEnabled('guestbookReport'),
 	requireGuestbookEntry(),
+	requireRateLimit(...RATELIMITS.GUESTBOOK_REPORT),
 	requireTurnstileWithPayload(postGuestbookReportSchema),
 	async c => {
 		const db = createDb(c);

@@ -1,5 +1,7 @@
+import { RATELIMITS } from '$/lib/consts';
 import { queueNtfy } from '$/lib/ntfy';
 import { requireFormEnabled } from '$/middleware/formEnabled';
+import { requireRateLimit } from '$/middleware/rateLimit';
 import { requireTurnstileWithPayload } from '$/middleware/turnstile';
 import { PacketType } from '$/types/packets';
 import { askSchema } from '@website/contracts';
@@ -21,20 +23,26 @@ asks.get('/', async c => {
 	return c.json({ data: entries.map(entry => serializeDates(entry)) });
 });
 
-asks.post('/', requireFormEnabled('askAQuestion'), requireTurnstileWithPayload(askSchema), async c => {
-	const db = createDb(c);
-	const body = c.get('payload');
+asks.post(
+	'/',
+	requireFormEnabled('askAQuestion'),
+	requireRateLimit(...RATELIMITS.ASK_A_QUESTION),
+	requireTurnstileWithPayload(askSchema),
+	async c => {
+		const db = createDb(c);
+		const body = c.get('payload');
 
-	const [entry] = await db
-		.insert(schema.asks)
-		.values({
-			name: body.name ?? 'anonymous',
-			message: body.message,
-		})
-		.returning();
+		const [entry] = await db
+			.insert(schema.asks)
+			.values({
+				name: body.name ?? 'anonymous',
+				message: body.message,
+			})
+			.returning();
 
-	await queueNtfy({ type: PacketType.Ask, data: entry });
-	return c.json({ success: true, id: entry.id }, 201);
-});
+		await queueNtfy({ type: PacketType.Ask, data: entry });
+		return c.json({ success: true, id: entry.id }, 201);
+	}
+);
 
 export default asks;

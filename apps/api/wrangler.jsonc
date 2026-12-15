@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "services",
 	"main": "src/index.ts",
-	"compatibility_date": "2026-04-24",
+	"compatibility_date": "2026-12-12",
 	"d1_databases": [
 		{
 			"binding": "NYAMELIA_SERVICES",
@@ -21,23 +21,18 @@
 		"producers": [{ "queue": "ntfy", "binding": "ntfy" }],
 		"consumers": [{ "queue": "ntfy" }],
 	},
-	// "compatibility_flags": [
-	//   "nodejs_compat"
-	// ],
-	// "vars": {
-	//   "MY_VAR": "my-variable"
-	// },
-	// "r2_buckets": [
-	//   {
-	//     "binding": "MY_BUCKET",
-	//     "bucket_name": "my-bucket"
-	//   }
-	// ],
-	// "ai": {
-	//   "binding": "AI"
-	// },
-	// "observability": {
-	//   "enabled": true,
-	//   "head_sampling_rate": 1
-	// }
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "RATE_LIMITER",
+				"class_name": "RateLimiter",
+			},
+		],
+	},
+	"exports": {
+		"RateLimiter": {
+			"type": "durable-object",
+			"storage": "sqlite",
+		},
+	},
 }

@@ -42,6 +42,7 @@ app.route('/api/asks', asks);
 app.route('/internal', internal);
 app.route('/', rss);
 
+export { RateLimiter } from '$/lib/rateLimit';
 export default {
 	fetch: app.fetch,
 	queue,
