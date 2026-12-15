@@ -77,5 +77,5 @@ const props = defineProps<{
 	options: { label: string; value: string }[];
 }>();
 
-const { value, errorMessage, handleChange } = useField<string>(() => props.name);
+const { value, errorMessage, handleChange } = useField<string>(() => `payload.${props.name}`);
 </script>

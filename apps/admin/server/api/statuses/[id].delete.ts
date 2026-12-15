@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm';
-import { createDb, schema } from '~~/server/db';
+import { createDb, schema } from '@website/db';
 
 export default defineEventHandler(async event => {
 	const id = Number(getRouterParam(event, 'id'));
@@ -7,7 +7,7 @@ export default defineEventHandler(async event => {
 		throw createError({ statusCode: 400, statusMessage: 'invalid status id' });
 	}
 
-	const db = createDb(event.context.cloudflare.env.NYAMELIA_SERVICES);
+	const db = createDb(event);
 	await db.delete(schema.statuses).where(eq(schema.statuses.id, id));
 
 	return { ok: true };

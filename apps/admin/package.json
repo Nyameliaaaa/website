@@ -19,6 +19,7 @@
 		"@nuxt/kit": "^4.7.1",
 		"@tailwindcss/vite": "^4.3.5",
 		"@vee-validate/nuxt": "4.15.1",
+		"@website/db": "workspace:*",
 		"@website/schema": "workspace:*",
 		"drizzle-orm": "^0.45.4",
 		"nuxt": "^4.7.1",

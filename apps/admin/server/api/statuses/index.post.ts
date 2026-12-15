@@ -1,4 +1,4 @@
-import { createDb, schema } from '~~/server/db';
+import { createDb, schema } from '@website/db';
 
 export default defineEventHandler(async event => {
 	const body = await readBody<{ text?: string }>(event);
@@ -8,7 +8,7 @@ export default defineEventHandler(async event => {
 		throw createError({ statusCode: 400, statusMessage: 'status text is required' });
 	}
 
-	const db = createDb(event.context.cloudflare.env.NYAMELIA_SERVICES);
+	const db = createDb(event);
 	const [created] = await db.insert(schema.statuses).values({ text }).returning();
 
 	return { data: created };

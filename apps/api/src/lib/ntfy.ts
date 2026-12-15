@@ -1,4 +1,5 @@
 import type { Packet } from '$/types/packets';
+import { env } from 'cloudflare:workers';
 import type { Context } from 'hono';
 
 export interface NtfyOptions {
@@ -9,9 +10,8 @@ export interface NtfyOptions {
 	click?: string;
 }
 
-export const queueNtfy = async <T extends Packet>(c: Context<{ Bindings: Cloudflare.Env }>, object: T) => {
-	await c.env.ntfy.send({
-		workerUrl: new URL(c.req.raw.url).origin,
+export const queueNtfy = async <T extends Packet>(object: T) => {
+	await env.ntfy.send({
 		...object,
 	} as T);
 };

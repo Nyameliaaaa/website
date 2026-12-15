@@ -1,9 +1,9 @@
-import { createDb, schema } from '~~/server/db';
+import { createDb, schema } from '@website/db';
 import { z } from 'zod';
 import { eq, not } from 'drizzle-orm';
 
 export default defineEventHandler(async event => {
-	const db = createDb(event.context.cloudflare.env.NYAMELIA_SERVICES);
+	const db = createDb(event);
 	const { name } = await getValidatedRouterParams(
 		event,
 		z.object({

@@ -1,0 +1,16 @@
+{
+	"name": "@website/db",
+	"version": "0.0.1",
+	"type": "module",
+	"dependencies": {
+		"@website/schema": "workspace:*",
+		"drizzle-orm": "^0.45.2"
+	},
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"devDependencies": {
+		"h3": "^2.1.1",
+		"hono": "^4.13.24"
+	}
+}

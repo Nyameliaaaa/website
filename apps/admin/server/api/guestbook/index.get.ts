@@ -1,8 +1,8 @@
-import { createDb, schema } from '~~/server/db';
+import { createDb, schema } from '@website/db';
 import { desc } from 'drizzle-orm';
 
 export default defineEventHandler(async event => {
-	const db = createDb(event.context.cloudflare.env.NYAMELIA_SERVICES);
+	const db = createDb(event);
 
 	const [entries, reports] = await Promise.all([
 		db.select().from(schema.guestbookEntries).orderBy(desc(schema.guestbookEntries.createdAt)),

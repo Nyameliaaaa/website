@@ -12,7 +12,6 @@
 					is-text-area
 					required
 				/>
-				<p>{{ length }}/500</p>
 			</div>
 		</div>
 
@@ -35,22 +34,22 @@ import Turnstile from '$components/forms/Turnstile.vue';
 import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { toTypedSchema } from '@vee-validate/zod';
-import { askSchema, type POSTAsk } from '@website/contracts';
+import { askSchema, withTurnstile, type WithTurnstileReturn } from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 import { useForm } from 'vee-validate';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 
-const { mutate, mutationError } = useMutation<POSTAsk>('asks');
+const { mutate, mutationError } = useMutation<WithTurnstileReturn<typeof askSchema>>('asks');
 
 const { handleSubmit, values } = useForm({
-	validationSchema: toTypedSchema(askSchema),
+	validationSchema: toTypedSchema(withTurnstile(askSchema)),
 	initialValues: {
-		name: '',
-		message: '',
+		payload: {
+			name: '',
+			message: '',
+		},
 	},
 });
-
-const length = computed(() => values.message?.length);
 
 const turnstileRef = ref<InstanceType<typeof Turnstile>>();
 
@@ -58,7 +57,7 @@ const {
 	status: mutationStatus,
 	execute,
 	errorText,
-} = useFormSubmit<POSTAsk>(values => mutate(values), {
+} = useFormSubmit<WithTurnstileReturn<typeof askSchema>>(values => mutate(values), {
 	onSuccess: () => {
 		setTimeout(() => {
 			navigate('/asks');

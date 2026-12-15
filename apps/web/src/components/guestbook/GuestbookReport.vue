@@ -33,7 +33,12 @@ import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { useWorker } from '$composables/useWorker';
 import { toTypedSchema } from '@vee-validate/zod';
-import { postGuestbookReportSchema, type GETGuestbookID, type POSTGuestbookIDReport } from '@website/contracts';
+import {
+	postGuestbookReportSchema,
+	withTurnstile,
+	type GETGuestbookID,
+	type WithTurnstileReturn,
+} from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 import { useForm } from 'vee-validate';
 import { onMounted, ref } from 'vue';
@@ -41,12 +46,14 @@ import { onMounted, ref } from 'vue';
 const id = new URLSearchParams(window.location.search).get('id');
 const { loading, error, data, useFetch } = useWorker<GETGuestbookID>(`guestbook/${id}`);
 
-const { mutate, mutationError } = useMutation<POSTGuestbookIDReport>(`guestbook/${id}/report`);
+const { mutate, mutationError } = useMutation<WithTurnstileReturn<typeof postGuestbookReportSchema>>(
+	`guestbook/${id}/report`
+);
 
 const { handleSubmit } = useForm({
-	validationSchema: toTypedSchema(postGuestbookReportSchema),
+	validationSchema: toTypedSchema(withTurnstile(postGuestbookReportSchema)),
 	initialValues: {
-		message: '',
+		payload: { message: '' },
 	},
 });
 
@@ -56,7 +63,7 @@ const {
 	status: mutationStatus,
 	execute,
 	errorText,
-} = useFormSubmit<POSTGuestbookIDReport>(values => mutate(values), {
+} = useFormSubmit<WithTurnstileReturn<typeof postGuestbookReportSchema>>(values => mutate(values), {
 	onSuccess: () => {
 		setTimeout(() => {
 			navigate('/guestbook');

@@ -46,7 +46,6 @@
 				is-text-area
 				required
 			/>
-			<p>{{ length }}/500</p>
 		</div>
 
 		<Turnstile ref="turnstileRef" name="turnstileToken" />
@@ -76,39 +75,33 @@ import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { subHeading } from '$lib/classes';
 import { toTypedSchema } from '@vee-validate/zod';
-import { postGuestbookSchema, type POSTGuestbook } from '@website/contracts';
+import { postGuestbookSchema, withTurnstile, type WithTurnstileReturn } from '@website/contracts';
 import { CATPPUCCIN_MACCHIATO_COLORS } from '@website/lib';
 import { navigate } from 'astro:transitions/client';
 import { useForm } from 'vee-validate';
 import { computed, ref } from 'vue';
 
-const { mutate, mutationError } = useMutation<POSTGuestbook>('guestbook');
+const { mutate, mutationError } = useMutation<WithTurnstileReturn<typeof postGuestbookSchema>>('guestbook');
 
 const date = computed(() => new Date().toISOString());
 const note = computed(() => {
 	return {
 		id: 0,
-		name: values.name || 'anonymous',
-		message: values.message || 'your message will appear here',
+		name: values.payload?.name || 'anonymous',
+		message: values.payload?.message || 'your message will appear here',
 		createdAt: date.value,
 		ameliaReply: null,
-		url: values.url ?? null,
-		borderColor: values.borderColor ?? 'pink',
+		url: values.payload?.url ?? null,
+		borderColor: values.payload?.borderColor ?? 'pink',
 	};
 });
 
 const { handleSubmit, values } = useForm({
-	validationSchema: toTypedSchema(postGuestbookSchema),
+	validationSchema: toTypedSchema(withTurnstile(postGuestbookSchema)),
 	initialValues: {
-		name: '',
-		email: '',
-		message: '',
-		url: '',
-		borderColor: 'pink',
+		payload: { name: '', email: '', message: '', url: '', borderColor: 'pink' },
 	},
 });
-
-const length = computed(() => values.message?.length);
 
 const turnstileRef = ref<InstanceType<typeof Turnstile>>();
 
@@ -116,7 +109,7 @@ const {
 	status: mutationStatus,
 	execute,
 	errorText,
-} = useFormSubmit<POSTGuestbook>(values => mutate(values), {
+} = useFormSubmit<WithTurnstileReturn<typeof postGuestbookSchema>>(values => mutate(values), {
 	onSuccess: () => {
 		setTimeout(() => {
 			navigate('/guestbook');

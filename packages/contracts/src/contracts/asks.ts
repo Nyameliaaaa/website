@@ -1,4 +1,4 @@
-import { type GETArray, type SerializedDate, CATPPUCCIN_MACCHIATO_COLORS } from '@website/lib';
+import { type GETArray, type SerializedDate } from '@website/lib';
 import { asks } from '@website/schema';
 import { createInsertSchema } from 'drizzle-zod';
 import z from 'zod';
@@ -13,7 +13,6 @@ export const askSchema = createInsertSchema(asks, {
 		answer: true,
 		answeredAt: true,
 	})
-	.extend({ turnstileToken: z.string().min(1, 'please complete the challenge') });
 
 export type POSTAsk = z.infer<typeof askSchema>;
 

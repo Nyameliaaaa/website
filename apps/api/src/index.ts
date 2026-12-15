@@ -1,4 +1,4 @@
-import { getOrigin } from '$/lib/predicates';
+import { getOrigin } from '$/lib/cors';
 import { queue } from '$/queue';
 import asks from '$/routes/asks';
 import guestbook from '$/routes/guestbook';

@@ -7,7 +7,6 @@ export const messageSchema = z
 		subject: z.string().nonempty('a subject is required'),
 		message: z.string().nonempty('a message is required'),
 	})
-	.extend({ turnstileToken: z.string().min(1, 'please complete the challenge') });
 
 export const mailToSchema = z.object({
 	to: z.email("that doesn't look like a valid email"),

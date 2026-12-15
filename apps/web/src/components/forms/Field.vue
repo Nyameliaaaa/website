@@ -30,7 +30,7 @@
 import FieldLabel from '$components/forms/FieldLabel.vue';
 import { outlineMd } from '$lib/classes';
 import { useField } from 'vee-validate';
-import { computed, type InputTypeHTMLAttribute } from 'vue';
+import { type InputTypeHTMLAttribute } from 'vue';
 
 const props = withDefaults(
 	defineProps<{
@@ -41,18 +41,16 @@ const props = withDefaults(
 		type?: InputTypeHTMLAttribute;
 		isTextArea?: boolean;
 		required?: boolean;
+		isPayload?: boolean;
 	}>(),
 	{
 		type: 'text',
 		isTextArea: false,
+		isPayload: true,
 	}
 );
 
-const { value, errorMessage, handleBlur } = useField<string>(() => props.name);
-
-const ariaDescribedBy = computed(() => {
-	return (
-		[props.description && `${name}-description`, errorMessage && `${name}-error`].filter(Boolean).join(' ') || undefined
-	);
-});
+const { value, errorMessage, handleBlur } = useField<string>(() =>
+	props.isPayload ? `payload.${props.name}` : props.name
+);
 </script>

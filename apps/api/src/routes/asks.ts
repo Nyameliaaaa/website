@@ -1,60 +1,39 @@
-import { createDb, schema } from '$/db';
 import { queueNtfy } from '$/lib/ntfy';
-import { isFormEnabled } from '$/lib/predicates';
-import { verifyTurnstile } from '$/lib/turnstile';
+import { requireFormEnabled } from '$/middleware/formEnabled';
+import { requireTurnstileWithPayload } from '$/middleware/turnstile';
 import { PacketType } from '$/types/packets';
-import { askSchema, type GETAsk, POSTAsk } from '@website/contracts';
-import { env } from 'cloudflare:workers';
+import { askSchema } from '@website/contracts';
+import { createDb, schema } from '@website/db';
+import { serializeDates } from '@website/lib';
 import { desc, getTableColumns, isNotNull } from 'drizzle-orm';
 import { Hono } from 'hono';
 
 const asks = new Hono<{ Bindings: Cloudflare.Env }>();
-const db = createDb(env.NYAMELIA_SERVICES);
-const table = schema.asks;
 
 asks.get('/', async c => {
+	const db = createDb(c);
 	const entries = await db
-		.select(getTableColumns(table))
-		.from(table)
-		.where(isNotNull(table.answer))
-		.orderBy(desc(table.answeredAt));
+		.select(getTableColumns(schema.asks))
+		.from(schema.asks)
+		.where(isNotNull(schema.asks.answer))
+		.orderBy(desc(schema.asks.answeredAt));
 
-	const results: GETAsk = {
-		data: entries.map(e => ({
-			...e,
-			createdAt: e.createdAt?.toISOString(),
-			answeredAt: e.answeredAt?.toISOString() ?? null,
-		})),
-	};
-
-	return c.json(results);
+	return c.json({ data: entries.map(entry => serializeDates(entry)) });
 });
 
-asks.post('/', async c => {
-	const data = await c.req.json<POSTAsk>();
-	const { turnstileToken, ...body } = askSchema.parse(data);
-
-	const passed = await verifyTurnstile(turnstileToken, c.env.TURNSTILE_SECRET_KEY, c.req.header('CF-Connecting-IP'));
-	const enabled = await isFormEnabled('askAQuestion');
-
-	if (!passed) {
-		return c.json({ code: 'TURNSTILE_FAILED', error: 'turnstile failed' }, 400);
-	}
-
-	if (!enabled) {
-		return c.json({ code: 'DISABLED_FORM', error: 'form is currently disabled!' }, 403);
-	}
+asks.post('/', requireFormEnabled('askAQuestion'), requireTurnstileWithPayload(askSchema), async c => {
+	const db = createDb(c);
+	const body = c.get('payload');
 
 	const [entry] = await db
-		.insert(table)
+		.insert(schema.asks)
 		.values({
 			name: body.name ?? 'anonymous',
 			message: body.message,
 		})
 		.returning();
 
-	await queueNtfy(c, { type: PacketType.Ask, data: entry });
-
+	await queueNtfy({ type: PacketType.Ask, data: entry });
 	return c.json({ success: true, id: entry.id }, 201);
 });
 

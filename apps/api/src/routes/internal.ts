@@ -1,15 +1,10 @@
 import { NtfyOptions, sendNtfy } from '$/lib/ntfy';
+import { requireInteropKey } from '$/middleware/withInteropKey';
 import { Hono } from 'hono';
 
 const internal = new Hono<{ Bindings: Cloudflare.Env }>();
 
-internal.post('/notify', async c => {
-	const key = c.req.header('x-interop-key');
-
-	if (key !== c.env.INTEROP_KEY) {
-		return c.json({ success: false }, 401);
-	}
-
+internal.post('/notify', requireInteropKey(), async c => {
 	const body = await c.req.json<NtfyOptions>();
 	await sendNtfy(c.env, body);
 

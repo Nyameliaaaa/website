@@ -40,40 +40,40 @@ import Turnstile from '$components/forms/Turnstile.vue';
 import { useFormSubmit } from '$composables/useFormSubmit';
 import { useMutation } from '$composables/useMutation';
 import { toTypedSchema } from '@vee-validate/zod';
-import { messageSchema, type POSTMessage } from '@website/contracts';
+import { messageSchema, withTurnstile, type WithTurnstileReturn } from '@website/contracts';
 import { useForm } from 'vee-validate';
 import { ref } from 'vue';
 
-const { mutate, mutationError } = useMutation<POSTMessage>('message');
+const { mutate, mutationError } = useMutation<WithTurnstileReturn<typeof messageSchema>>('message');
 
 const { handleSubmit, resetForm } = useForm({
-	validationSchema: toTypedSchema(messageSchema),
+	validationSchema: toTypedSchema(withTurnstile(messageSchema)),
 	initialValues: {
-		name: '',
-		email: '',
-		subject: '',
-		message: '',
+		payload: { name: '', email: '', subject: '', message: '' },
 	},
 });
 
 const turnstileRef = ref<InstanceType<typeof Turnstile>>();
 
-const { status: mutationStatus, execute } = useFormSubmit<POSTMessage>(values => mutate(values), {
-	onSuccess: () => {
-		setTimeout(() => {
-			resetForm();
-		}, 3000);
-		mutationStatus.value = 'idle';
-	},
-	onError: () => turnstileRef.value?.reset(),
-	getErrorText: () => {
-		if (mutationError.value === 'TURNSTILE_FAILED') {
-			return "something's fishy about this, are you a fishmonger?";
-		} else if (mutationError.value === 'DISABLED_FORM') {
-			return 'amelia may not be messaged at the moment';
-		}
-	},
-});
+const { status: mutationStatus, execute } = useFormSubmit<WithTurnstileReturn<typeof messageSchema>>(
+	values => mutate(values),
+	{
+		onSuccess: () => {
+			setTimeout(() => {
+				resetForm();
+			}, 3000);
+			mutationStatus.value = 'idle';
+		},
+		onError: () => turnstileRef.value?.reset(),
+		getErrorText: () => {
+			if (mutationError.value === 'TURNSTILE_FAILED') {
+				return "something's fishy about this, are you a fishmonger?";
+			} else if (mutationError.value === 'DISABLED_FORM') {
+				return 'amelia may not be messaged at the moment';
+			}
+		},
+	}
+);
 
 const submit = handleSubmit(async values => {
 	await execute(values);

@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm';
-import { createDb, schema } from '~~/server/db';
+import { createDb, schema } from '@website/db';
 
 export default defineEventHandler(async event => {
 	const id = Number(getRouterParam(event, 'id'));
@@ -10,7 +10,7 @@ export default defineEventHandler(async event => {
 	const body = await readBody<{ answer?: string | null }>(event);
 	const trimmed = body?.answer?.trim() || null;
 
-	const db = createDb(event.context.cloudflare.env.NYAMELIA_SERVICES);
+	const db = createDb(event);
 	const [updated] = await db
 		.update(schema.asks)
 		.set({
