@@ -15,7 +15,7 @@ statuses.get('/', async c => {
 
 statuses.get('/latest', async c => {
 	const db = createDb(c);
-	const [entry] = await db.select().from(schema.statuses.createdAt).orderBy(desc(schema.statuses)).limit(1);
+	const [entry] = await db.select().from(schema.statuses).orderBy(desc(schema.statuses.createdAt)).limit(1);
 	return c.json(serializeDates(entry), 200, { 'Cache-Control': 'public, max-age=120' });
 });
 
