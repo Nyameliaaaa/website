@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="mb-2 w-full rounded-lg border-2 bg-ctp-base p-3"
+		class="mb-2 w-full rounded-lg border-2 bg-ctp-mantle p-3"
 		:style="{ borderColor: `var(--catppuccin-color-${note.borderColor})` }"
 	>
 		<div class="flex flex-row items-center justify-between">
@@ -27,7 +27,7 @@
 				{{ note.message }}
 			</p>
 
-			<div v-if="note.ameliaReply" class="mt-1 rounded-lg bg-ctp-mantle p-2">
+			<div v-if="note.ameliaReply" class="mt-1 rounded-lg bg-ctp-crust p-2">
 				<div class="flex flex-row items-center gap-2">
 					<Icon icon="mdi:reply" :class="[caption, 'text-lg']" />
 					<p :class="caption">amelia replied</p>

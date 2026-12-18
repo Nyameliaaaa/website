@@ -59,6 +59,9 @@
 
 img {
 	@apply flex items-center justify-center text-ctp-text;
+	&:not([data-transparent]) {
+		@apply bg-ctp-mantle;
+	}
 }
 
 .formField {

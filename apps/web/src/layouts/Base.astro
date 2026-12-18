@@ -61,9 +61,7 @@ const backwards: TransitionAnimationPair = {
 		<BaseHead {...Astro.props} />
 		<slot name="head" />
 	</head>
-	<body
-		class="min-h-dvh w-screen bg-ctp-crust dark:bg-linear-to-br from-[#11111b] via-[#181825] to-[#11111b] overflow-x-hidden scroll-smooth"
-	>
+	<body class="flex min-h-screen flex-col w-screen bg-ctp-base overflow-x-hidden scroll-smooth">
 		<div class="pointer-events-none fixed inset-x-4 bottom-6 z-40 flex items-end gap-3 xl:hidden">
 			<div class="pointer-events-auto min-w-0 flex-1">
 				<slot name="toc" />
@@ -77,7 +75,7 @@ const backwards: TransitionAnimationPair = {
 			<BackgroundMusic client:only />
 		</div>
 
-		<Container class="my-3">
+		<Container class="py-4">
 			<Header />
 		</Container>
 
@@ -85,11 +83,11 @@ const backwards: TransitionAnimationPair = {
 			<LatestStatus client:load />
 		</Container>
 
-		<div transition:animate={{ forwards, backwards }}>
+		<div class="bg-ctp-base border-b-2 border-ctp-surface0 grow" transition:animate={{ forwards, backwards }}>
 			<Container class="mt-3 mb-5">
 				<slot name="left" slot="left" />
 
-				<main class:list={['bg-ctp-mantle px-3 py-2 rounded-lg border-2 border-dashed border-ctp-pink', body]}>
+				<main class:list={[body]}>
 					<GoBack />
 
 					<slot />
@@ -99,11 +97,12 @@ const backwards: TransitionAnimationPair = {
 			</Container>
 		</div>
 
-		<Container>
-			<Footer />
-		</Container>
-
-		<LesbianFlag />
+		<div class="bg-ctp-crust">
+			<Container>
+				<Footer />
+				<LesbianFlag />
+			</Container>
+		</div>
 
 		<a class="hidden" rel="me" href="https://en.pronouns.page/@Nyameliaaaa"></a>
 	</body>

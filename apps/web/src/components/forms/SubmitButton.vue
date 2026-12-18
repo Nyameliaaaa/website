@@ -5,7 +5,8 @@
 			:class="[
 				'accentedOutline rounded-md border-2 px-5 py-1 font-medium transition-all duration-300',
 				{
-					'cursor-pointer border-ctp-pink bg-ctp-base text-ctp-pink hover:bg-ctp-surface0': !isSubmitting && meta.valid,
+					'cursor-pointer border-ctp-pink bg-ctp-mantle text-ctp-pink hover:bg-ctp-surface0':
+						!isSubmitting && meta.valid,
 					'cursor-not-allowed! border-ctp-surface0 bg-ctp-crust': isSubmitting || !meta.valid,
 				},
 			]"
@@ -51,7 +52,8 @@ const props = defineProps<{
 const { isSubmitting, errors, submitCount, meta } = useFormContext();
 
 const statusMessage = computed(() => {
-	const isMissingTurnstile = submitCount.value > 0 && Object.keys(errors.value).length === 1 && errors.value.turnstileToken;
+	const isMissingTurnstile =
+		submitCount.value > 0 && Object.keys(errors.value).length === 1 && errors.value.turnstileToken;
 	const hasErrors = submitCount.value > 0 && Object.keys(errors.value).length;
 
 	if (props.status === 'success') {
