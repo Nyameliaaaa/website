@@ -1,6 +1,5 @@
 ---
 import WrapLink from '$components/link/WrapLink.astro';
-import { outlineLg } from '$lib/classes';
 import { Icon } from 'astro-icon/components';
 
 interface Props {
@@ -15,9 +14,8 @@ const { text, icon, url } = Astro.props;
 <WrapLink
 	class:list={[
 		'transition-colors duration-300',
-		'block bg-ctp-base py-2 px-5 rounded-lg text-ctp-subtext0 w-fit',
-		outlineLg,
-		'hover:bg-ctp-pink hover:text-ctp-crust cursor-pointer',
+		'block border-2 border-ctp-surface0 font-medium py-1 px-5 rounded-md accentedOutline w-fit',
+		'hover:bg-ctp-surface0 hover:text-ctp-pink hover:border-ctp-pink cursor-pointer',
 	]}
 	href={url}
 >

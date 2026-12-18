@@ -1,73 +1,75 @@
 <template>
 	<div>
-		<div v-for="(item, i) in paginated" :key="i">
-			<slot :item="item" />
-		</div>
+		<ul>
+			<li v-for="(item, i) in paginated" :key="`${'id' in item ? item.id : i}`">
+				<slot :item="item" />
+			</li>
+		</ul>
 
-		<div v-if="totalPages > 1" class="mt-2 flex justify-center">
-			<div
-				class="flex w-fit flex-row items-center divide-x-2 divide-ctp-mantle overflow-hidden rounded-lg border-2 border-ctp-crust"
+		<div v-if="totalPages > 1" class="mt-4 mb-2 flex items-center justify-between">
+			<button
+				aria-label="previous page"
+				:class="[
+					'accentedOutline h-full rounded-md border-2 p-2',
+					{
+						'cursor-pointer border-ctp-surface1 bg-ctp-base transition-all duration-300 hover:border-ctp-pink hover:bg-ctp-surface0 hover:text-ctp-pink':
+							!isFirstPage,
+						'cursor-not-allowed border-ctp-surface0 bg-ctp-crust': isFirstPage,
+					},
+				]"
+				:disabled="isFirstPage"
+				@click="currentPage--"
 			>
-				<button
-					:class="[
-						'h-full p-2 text-ctp-subtext0',
-						{
-							'cursor-pointer bg-ctp-base transition-all duration-300 hover:bg-ctp-surface0 hover:text-ctp-subtext1':
-								currentPage !== 1,
-							[outline]: currentPage !== 1,
+				<Icon icon="mdi:arrow-left" size="24" />
+			</button>
 
-							'cursor-not-allowed bg-ctp-crust': currentPage === 1,
-						},
-					]"
-					:disabled="currentPage === 1"
-					@click="currentPage--"
-				>
-					<Icon icon="mdi:chevron-left" size="24" />
-				</button>
-				<span class="bg-ctp-mantle p-2 font-semibold text-ctp-subtext0">{{ currentPage }} / {{ totalPages }}</span>
-				<span class="bg-ctp-mantle p-2 text-ctp-subtext1">{{ startItems }}–{{ endItems }} of {{ items.length }}</span>
-				<button
-					:class="[
-						'h-full p-2 text-ctp-subtext0',
-						{
-							'cursor-pointer bg-ctp-base transition-all duration-300 hover:bg-ctp-surface0 hover:text-ctp-subtext1':
-								currentPage !== totalPages,
-							[outline]: currentPage !== totalPages,
-							'cursor-not-allowed bg-ctp-crust': currentPage === totalPages,
-						},
-					]"
-					:disabled="currentPage === totalPages"
-					@click="currentPage++"
-				>
-					<Icon icon="mdi:chevron-right" size="24" />
-				</button>
-			</div>
+			<flex class="flex flex-row gap-6">
+				<span class="font-semibold text-ctp-subtext0">{{ currentPage }} / {{ totalPages }}</span>
+				<span class="text-ctp-subtext1">{{ startItems }}–{{ endItems }} of {{ items.length }}</span>
+			</flex>
+
+			<button
+				aria-label="next page"
+				:class="[
+					'accentedOutline h-full rounded-md border-2 p-2',
+					{
+						'cursor-pointer border-ctp-surface1 bg-ctp-base transition-all duration-300 hover:border-ctp-pink hover:bg-ctp-surface0 hover:text-ctp-pink':
+							!isLastPage,
+						'cursor-not-allowed border-ctp-surface0 bg-ctp-crust': isLastPage,
+					},
+				]"
+				:disabled="isLastPage"
+				@click="currentPage++"
+			>
+				<Icon icon="mdi:arrow-right" size="24" />
+			</button>
 		</div>
 	</div>
 </template>
 
-<script setup lang="ts" generic="T">
+<script setup lang="ts" generic="T extends Record<string, unknown>">
 import { ref, computed } from 'vue';
 import { Icon } from '@iconify/vue';
-const outline = 'focus-visible:outline-none focus-visible:bg-ctp-surface0';
 
-const props = defineProps<{
-	items: T[];
-	perPage?: number;
-}>();
+const props = withDefaults(
+	defineProps<{
+		items: T[];
+		amount?: number;
+	}>(),
+	{ amount: 8 }
+);
 
 const currentPage = ref(1);
-const amount = props.perPage ?? 8;
-
-const totalPages = computed(() => Math.ceil(props.items.length / amount));
+const totalPages = computed(() => Math.ceil(props.items.length / props.amount));
 
 const paginated = computed(() => {
-	const start = (currentPage.value - 1) * amount;
-	return props.items.slice(start, start + amount);
+	const start = (currentPage.value - 1) * props.amount;
+	return props.items.slice(start, start + props.amount);
 });
 
-const startItems = computed(() => amount * (currentPage.value - 1) + 1);
-const endItems = computed(() =>
-	props.items.length > amount * currentPage.value ? amount * currentPage.value : props.items.length
-);
+const startItems = computed(() => props.amount * (currentPage.value - 1) + 1);
+const endItems = computed(() => Math.min(props.amount * currentPage.value, props.items.length));
+
+const isFirstPage = computed(() => currentPage.value === 1);
+const isLastPage = computed(() => currentPage.value === totalPages.value);
 </script>

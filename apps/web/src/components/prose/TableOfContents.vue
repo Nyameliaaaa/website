@@ -3,7 +3,7 @@
 		<div class="mx-auto w-full max-w-md rounded-lg border-2 border-ctp-pink bg-ctp-mantle">
 			<Disclosure v-slot="{ open }">
 				<DisclosureButton
-					class="baseAccentOutline flex w-full cursor-pointer items-center justify-between bg-ctp-pink px-2 py-2 text-left font-medium text-ctp-crust"
+					class="accentedOutline flex w-full cursor-pointer items-center justify-between bg-ctp-pink px-2 py-2 text-left font-medium text-ctp-crust"
 				>
 					<div class="flex items-center gap-2">
 						<Icon icon="mdi:table-of-contents" class="text-ctp-crust" size="24" />

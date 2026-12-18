@@ -1,7 +1,7 @@
 import { cva } from 'cva';
 
-export const outlineLg = `rounded-lg baseAccentOutline`;
-export const outlineMd = `rounded-md baseAccentOutline`;
+export const outlineLg = `rounded-lg accentedOutline`;
+export const outlineMd = `rounded-md accentedOutline`;
 
 export const text = cva('', {
 	variants: {

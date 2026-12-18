@@ -41,7 +41,7 @@
 						>
 							<li
 								:class="[
-									'relative py-2 pr-10 pl-3 select-none',
+									'relative py-2 pr-10 pl-3 transition-all duration-300 select-none',
 									{
 										'bg-ctp-base text-ctp-pink': selected,
 										'cursor-pointer text-ctp-text hover:bg-ctp-crust': !selected,

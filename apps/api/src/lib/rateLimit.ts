@@ -1,7 +1,10 @@
-export class RateLimiter {
+import { DurableObject } from 'cloudflare:workers';
+
+export class RateLimiter extends DurableObject {
 	state: DurableObjectState;
 
-	constructor(state: DurableObjectState) {
+	constructor(state: DurableObjectState, env: Cloudflare.Env) {
+		super(state, env);
 		this.state = state;
 	}
 

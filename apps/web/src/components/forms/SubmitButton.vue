@@ -3,11 +3,10 @@
 		<button
 			type="submit"
 			:class="[
-				'baseAccentOutline text-md rounded-md px-5 py-1 font-medium transition-all duration-300',
+				'accentedOutline rounded-md border-2 px-5 py-1 font-medium transition-all duration-300',
 				{
-					'cursor-pointer border-2 border-ctp-pink bg-ctp-base text-ctp-pink hover:bg-ctp-surface0':
-						!isSubmitting && meta.valid,
-					'cursor-not-allowed! border-2 border-ctp-surface0 bg-ctp-crust': isSubmitting || !meta.valid,
+					'cursor-pointer border-ctp-pink bg-ctp-base text-ctp-pink hover:bg-ctp-surface0': !isSubmitting && meta.valid,
+					'cursor-not-allowed! border-ctp-surface0 bg-ctp-crust': isSubmitting || !meta.valid,
 				},
 			]"
 			:disabled="isSubmitting || !meta.valid"
@@ -52,6 +51,9 @@ const props = defineProps<{
 const { isSubmitting, errors, submitCount, meta } = useFormContext();
 
 const statusMessage = computed(() => {
+	const isMissingTurnstile = submitCount.value > 0 && Object.keys(errors.value).length === 1 && errors.value.turnstileToken;
+	const hasErrors = submitCount.value > 0 && Object.keys(errors.value).length;
+
 	if (props.status === 'success') {
 		return { text: props.successText, error: false };
 	}
@@ -60,11 +62,11 @@ const statusMessage = computed(() => {
 		return { text: props.errorText || 'something went wrong!', error: true };
 	}
 
-	if (submitCount.value > 0 && Object.keys(errors.value).length === 1 && errors.value.turnstileToken) {
+	if (isMissingTurnstile) {
 		return { text: "something's fishy about this, are you a fishmonger?", error: true };
 	}
 
-	if (submitCount.value > 0 && Object.keys(errors.value).length) {
+	if (hasErrors) {
 		return { text: 'check the fields and try again!', error: true };
 	}
 

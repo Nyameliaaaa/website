@@ -1,5 +1,5 @@
 <template>
-	<form @submit.prevent="submit" novalidate>
+	<form @submit.prevent="submit" class="flex flex-col gap-2" novalidate>
 		<div class="flex flex-col gap-2 lg:flex-row">
 			<Field
 				label="name"
@@ -19,11 +19,11 @@
 			/>
 		</div>
 
-		<div class="my-3 w-full">
+		<div class="w-full">
 			<Field name="subject" label="title" placeholder="what is the general Vibe(TM)" required />
 		</div>
 
-		<div class="my-3 w-full">
+		<div class="w-full">
 			<Field name="message" label="message" placeholder="what do u wanna say" is-text-area required />
 		</div>
 
@@ -34,7 +34,7 @@
 			idle-text="send :3"
 			idle-icon="message-arrow-right"
 			loading-text="sending :3"
-			success-text="sent!"
+			:success-text="isMessagesPage ? 'sent! sending you back in a bit ^^' : `sent!`"
 			:error-text="errorText"
 		/>
 	</form>
@@ -46,18 +46,26 @@ import SubmitButton from '$components/forms/SubmitButton.vue';
 import Turnstile from '$components/forms/Turnstile.vue';
 import { useFormMutation } from '$composables/useFormMutation';
 import { messageSchema } from '@website/contracts';
+import { navigate } from 'astro:transitions/client';
 
-const { submit, status, errorText, turnstileRef, resetForm } = useFormMutation(
+const props = withDefaults(defineProps<{ isMessagesPage?: boolean }>(), { isMessagesPage: false });
+
+const { submit, status, errorText, turnstileRef, resetForm, resetTurnstile } = useFormMutation(
 	messageSchema,
 	'message',
 	{ name: '', email: '', subject: '', message: '' },
 	{
 		onSuccess: () => {
-			setTimeout(() => {
-				resetForm();
-				turnstileRef.value?.reset();
-				status.value = 'idle';
-			}, 3000);
+			if (props.isMessagesPage) {
+				setTimeout(() => navigate('/'), 3000);
+			} else {
+				setTimeout(() => {
+					resetForm();
+					resetTurnstile();
+					turnstileRef.value?.reset();
+					status.value = 'idle';
+				}, 3000);
+			}
 		},
 		getErrorText: code => {
 			if (code === 'TURNSTILE_FAILED') return "something's fishy about this, are you a fishmonger?";

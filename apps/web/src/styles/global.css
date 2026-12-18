@@ -65,7 +65,7 @@ img {
 	@apply block w-full rounded-lg border-2 border-ctp-surface0 bg-ctp-mantle text-ctp-text placeholder-ctp-subtext0;
 }
 
-.baseAccentOutline,
+.accentedOutline,
 .prose a {
 	@apply focus-visible:ring-2 focus-visible:ring-ctp-pink focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base focus-visible:outline-none;
 }
