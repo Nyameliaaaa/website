@@ -16,7 +16,7 @@
 						<Icon
 							icon="mdi:chevron-down"
 							:class="[
-								'motion-safe:duration300 text-ctp-text motion-safe:transition-all',
+								'text-ctp-text motion-safe:transition-all motion-safe:duration-300',
 								open ? 'rotate-180' : 'rotate-0',
 							]"
 							size="28"
@@ -25,10 +25,10 @@
 				</ListboxButton>
 
 				<Transition
-					enter-active-class="transition-opacity motion-safe:duration200"
+					enter-active-class="transition-opacity motion-safe:duration-300"
 					enter-from-class="opacity-0"
 					enter-to-class="opacity-100"
-					leave-active-class="transition-opacity motion-safe:duration200"
+					leave-active-class="transition-opacity motion-safe:duration-300"
 					leave-from-class="opacity-100"
 					leave-to-class="opacity-0"
 				>
@@ -44,7 +44,7 @@
 						>
 							<li
 								:class="[
-									'motion-safe:duration300 relative py-2 pr-10 pl-3 select-none motion-safe:transition-all',
+									'relative py-2 pr-10 pl-3 select-none motion-safe:transition-all motion-safe:duration-300',
 									{
 										'bg-ctp-base text-ctp-pink': selected,
 										'cursor-pointer text-ctp-text hover:bg-ctp-crust': !selected,

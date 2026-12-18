@@ -13,7 +13,7 @@
 					<Icon
 						icon="mdi:chevron-down"
 						:class="[
-							'motion-safe:duration300 text-ctp-crust motion-safe:transition-all',
+							'text-ctp-crust motion-safe:transition-all motion-safe:duration-300',
 							open ? 'rotate-180' : 'rotate-0',
 						]"
 						size="16"
@@ -22,10 +22,10 @@
 				</DisclosureButton>
 				<Transition
 					tag="div"
-					enter-active-class="transition-opacity motion-safe:duration200"
+					enter-active-class="transition-opacity motion-safe:duration-300"
 					enter-from-class="opacity-0"
 					enter-to-class="opacity-100"
-					leave-active-class="transition-opacity motion-safe:duration200"
+					leave-active-class="transition-opacity motion-safe:duration-300"
 					leave-from-class="opacity-100"
 					leave-to-class="opacity-0"
 					mode="out-in"

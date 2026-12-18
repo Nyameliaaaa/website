@@ -41,10 +41,10 @@ defineProps<{
 
 const transitionProps = {
 	mode: 'out-in',
-	enterActiveClass: 'transition-opacity motion-safe:duration200',
+	enterActiveClass: 'transition-opacity motion-safe:duration-300',
 	enterFromClass: 'opacity-0',
 	enterToClass: 'opacity-100',
-	leaveActiveClass: 'transition-opacity motion-safe:duration200',
+	leaveActiveClass: 'transition-opacity motion-safe:duration-300',
 	leaveFromClass: 'opacity-100',
 	leaveToClass: 'opacity-0',
 };
