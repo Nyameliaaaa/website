@@ -1,6 +1,4 @@
-import type { PixelieEntry, PixelieSection } from '$types/pixelies';
-
-// https://gayspace.fr/images/buttons/button.gif
+import type { PixelieSection } from '$types/pixelies';
 
 export const pixelies = (generator: string): PixelieSection[] => {
 	return [
