@@ -17,7 +17,7 @@
 							.toLowerCase()
 					}}
 				</time>
-				<span aria-hidden> • </span>
+				<span aria-hidden="true"> • </span>
 				<a href="/statuses" :class="link">see all statuses</a>
 			</p>
 		</div>

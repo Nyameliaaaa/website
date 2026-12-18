@@ -12,17 +12,20 @@
 
 					<Icon
 						icon="mdi:chevron-down"
-						:class="['text-ctp-crust transition-all duration-300', open ? 'rotate-180' : 'rotate-0']"
+						:class="[
+							'motion-safe:duration300 text-ctp-crust motion-safe:transition-all',
+							open ? 'rotate-180' : 'rotate-0',
+						]"
 						size="16"
 						id="toc-chevron"
 					/>
 				</DisclosureButton>
 				<Transition
 					tag="div"
-					enter-active-class="transition-opacity duration-200"
+					enter-active-class="transition-opacity motion-safe:duration200"
 					enter-from-class="opacity-0"
 					enter-to-class="opacity-100"
-					leave-active-class="transition-opacity duration-200"
+					leave-active-class="transition-opacity motion-safe:duration200"
 					leave-from-class="opacity-100"
 					leave-to-class="opacity-0"
 					mode="out-in"

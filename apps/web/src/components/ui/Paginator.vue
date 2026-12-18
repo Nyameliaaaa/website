@@ -10,7 +10,7 @@
 			<button
 				aria-label="previous page"
 				:class="[
-					'accentedOutline h-full rounded-md border-2 p-2 transition-all duration-300',
+					'accentedOutline motion-safe:duration300 h-full rounded-md border-2 p-2 motion-safe:transition-all',
 					{
 						'cursor-pointer border-ctp-surface1 bg-ctp-mantle hover:border-ctp-pink hover:bg-ctp-surface0 hover:text-ctp-pink':
 							!isFirstPage,
@@ -31,7 +31,7 @@
 			<button
 				aria-label="next page"
 				:class="[
-					'accentedOutline h-full rounded-md border-2 p-2 transition-all duration-300',
+					'accentedOutline motion-safe:duration300 h-full rounded-md border-2 p-2 motion-safe:transition-all',
 					{
 						'cursor-pointer border-ctp-surface1 bg-ctp-mantle hover:border-ctp-pink hover:bg-ctp-surface0 hover:text-ctp-pink':
 							!isLastPage,

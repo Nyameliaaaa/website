@@ -7,7 +7,7 @@
 			:aria-pressed="isPlaying"
 		>
 			<Icon
-				aria-hidden
+				aria-hidden="true"
 				:icon="isPlaying ? 'mdi:pause' : 'mdi:play'"
 				size="48"
 				:title="isPlaying ? 'pause the song' : 'play the song'"

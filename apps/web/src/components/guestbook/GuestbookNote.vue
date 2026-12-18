@@ -16,7 +16,7 @@
 			>
 				<Icon
 					icon="mdi:link-variant"
-					class="text-lg transition-colors duration-300 hover:text-ctp-text!"
+					class="motion-safe:duration300 text-lg hover:text-ctp-text! motion-safe:transition-colors"
 					:style="{ color: `var(--catppuccin-color-${note.borderColor})` }"
 				/>
 			</a>
@@ -57,7 +57,7 @@
 			>
 				<Icon
 					icon="mdi:flag"
-					class="text-lg transition-colors duration-300 hover:text-ctp-text!"
+					class="motion-safe:duration300 text-lg hover:text-ctp-text! motion-safe:transition-colors"
 					:style="{ color: `var(--catppuccin-color-${note.borderColor})` }"
 				/>
 			</a>

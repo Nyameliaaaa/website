@@ -42,7 +42,7 @@ export const text = cva('', {
 			dim: 'hover:text-ctp-subtext1',
 		},
 		transition: {
-			true: 'transition-all duration-300',
+			true: 'motion-safe:transition-all motion-safe:duration300',
 		},
 		tracking: {
 			tightest: 'tracking-tighter',
