@@ -1,7 +1,7 @@
 <template>
 	<div>
 		<ul>
-			<li v-for="(item, i) in paginated" :key="`${'id' in item ? item.id : i}`">
+			<li v-for="(item, i) in itemsInPage" :key="`${'id' in item ? item.id : i}`">
 				<slot :item="item" />
 			</li>
 		</ul>
@@ -10,9 +10,9 @@
 			<button
 				aria-label="previous page"
 				:class="[
-					'accentedOutline h-full rounded-md border-2 p-2',
+					'accentedOutline h-full rounded-md border-2 p-2 transition-all duration-300',
 					{
-						'cursor-pointer border-ctp-surface1 bg-ctp-base transition-all duration-300 hover:border-ctp-pink hover:bg-ctp-surface0 hover:text-ctp-pink':
+						'cursor-pointer border-ctp-surface1 bg-ctp-mantle hover:border-ctp-pink hover:bg-ctp-surface0 hover:text-ctp-pink':
 							!isFirstPage,
 						'cursor-not-allowed border-ctp-surface0 bg-ctp-crust': isFirstPage,
 					},
@@ -31,9 +31,9 @@
 			<button
 				aria-label="next page"
 				:class="[
-					'accentedOutline h-full rounded-md border-2 p-2',
+					'accentedOutline h-full rounded-md border-2 p-2 transition-all duration-300',
 					{
-						'cursor-pointer border-ctp-surface1 bg-ctp-base transition-all duration-300 hover:border-ctp-pink hover:bg-ctp-surface0 hover:text-ctp-pink':
+						'cursor-pointer border-ctp-surface1 bg-ctp-mantle hover:border-ctp-pink hover:bg-ctp-surface0 hover:text-ctp-pink':
 							!isLastPage,
 						'cursor-not-allowed border-ctp-surface0 bg-ctp-crust': isLastPage,
 					},
@@ -62,7 +62,7 @@ const props = withDefaults(
 const currentPage = ref(1);
 const totalPages = computed(() => Math.ceil(props.items.length / props.amount));
 
-const paginated = computed(() => {
+const itemsInPage = computed(() => {
 	const start = (currentPage.value - 1) * props.amount;
 	return props.items.slice(start, start + props.amount);
 });
