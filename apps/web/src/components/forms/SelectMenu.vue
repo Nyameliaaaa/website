@@ -30,7 +30,7 @@
 					leave-to-class="opacity-0"
 				>
 					<ListboxOptions
-						class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-ctp-base py-1 text-base shadow-md ring-1 ring-black/5 focus:outline-none"
+						class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg border-2 border-ctp-surface0 bg-ctp-mantle py-1 text-base shadow-md ring-1 ring-black/5 focus:outline-none"
 					>
 						<ListboxOption
 							v-for="item in options"
@@ -43,8 +43,8 @@
 								:class="[
 									'relative py-2 pr-10 pl-3 select-none',
 									{
-										'bg-ctp-surface0 text-ctp-pink': selected,
-										'cursor-pointer bg-ctp-base text-ctp-text hover:bg-ctp-mantle': !selected,
+										'bg-ctp-base text-ctp-pink': selected,
+										'cursor-pointer text-ctp-text hover:bg-ctp-crust': !selected,
 									},
 								]"
 							>

@@ -1,6 +1,5 @@
-<!-- components/ui/forms/Turnstile.vue -->
 <template>
-	<div class="my-2 w-1/2">
+	<div class="w-1/2">
 		<div :id="elementId"></div>
 	</div>
 </template>

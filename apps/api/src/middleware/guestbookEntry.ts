@@ -14,14 +14,14 @@ export function requireGuestbookEntry() {
 		const _id = c.req.param('id');
 
 		if (!Number.isFinite(Number(_id))) {
-			return c.json({ error: 'INVALID_ID', description: 'the ID is not a number' }, 422);
+			return c.json({ code: 'INVALID_ID', error: 'the ID is not a number' }, 422);
 		}
 
 		const id = Number(_id);
 		const [entry] = await db.selectDistinct().from(guestbookEntries).where(eq(guestbookEntries.id, id));
 
 		if (!entry) {
-			return c.json({ error: 'ENTRY_NOT_FOUND', description: 'that entry does not exist' }, 404);
+			return c.json({ code: 'ENTRY_NOT_FOUND', error: 'that entry does not exist' }, 404);
 		}
 
 		c.set('entry', entry);

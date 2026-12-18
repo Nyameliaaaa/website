@@ -29,7 +29,14 @@
 
 		<Turnstile ref="turnstileRef" name="turnstileToken" />
 
-		<SubmitButton :mutation-status="mutationStatus" action-text="send :3" loading-text="sending :3" done-text="sent!" />
+		<SubmitButton
+			:status="status"
+			idle-text="send :3"
+			idle-icon="message-arrow-right"
+			loading-text="sending :3"
+			success-text="sent!"
+			:error-text="errorText"
+		/>
 	</form>
 </template>
 
@@ -37,46 +44,25 @@
 import Field from '$components/forms/Field.vue';
 import SubmitButton from '$components/forms/SubmitButton.vue';
 import Turnstile from '$components/forms/Turnstile.vue';
-import { useFormSubmit } from '$composables/useFormSubmit';
-import { useMutation } from '$composables/useMutation';
-import { toTypedSchema } from '@vee-validate/zod';
-import { messageSchema, withTurnstile, type WithTurnstileReturn } from '@website/contracts';
-import { useForm } from 'vee-validate';
-import { ref } from 'vue';
+import { useFormMutation } from '$composables/useFormMutation';
+import { messageSchema } from '@website/contracts';
 
-const { mutate, mutationError } = useMutation<WithTurnstileReturn<typeof messageSchema>>('message');
-
-const { handleSubmit, resetForm } = useForm({
-	validationSchema: toTypedSchema(withTurnstile(messageSchema)),
-	initialValues: {
-		payload: { name: '', email: '', subject: '', message: '' },
-	},
-});
-
-const turnstileRef = ref<InstanceType<typeof Turnstile>>();
-
-const { status: mutationStatus, execute } = useFormSubmit<WithTurnstileReturn<typeof messageSchema>>(
-	values => mutate(values),
+const { submit, status, errorText, turnstileRef, resetForm } = useFormMutation(
+	messageSchema,
+	'message',
+	{ name: '', email: '', subject: '', message: '' },
 	{
 		onSuccess: () => {
 			setTimeout(() => {
 				resetForm();
+				turnstileRef.value?.reset();
+				status.value = 'idle';
 			}, 3000);
-			turnstileRef.value?.reset();
-			mutationStatus.value = 'idle';
 		},
-		onError: () => turnstileRef.value?.reset(),
-		getErrorText: () => {
-			if (mutationError.value === 'TURNSTILE_FAILED') {
-				return "something's fishy about this, are you a fishmonger?";
-			} else if (mutationError.value === 'DISABLED_FORM') {
-				return 'amelia may not be messaged at the moment';
-			}
+		getErrorText: code => {
+			if (code === 'TURNSTILE_FAILED') return "something's fishy about this, are you a fishmonger?";
+			if (code === 'DISABLED_FORM') return 'amelia may not be messaged at the moment';
 		},
 	}
 );
-
-const submit = handleSubmit(async values => {
-	await execute(values);
-});
 </script>

@@ -1,44 +1,33 @@
 <template>
-	<div class="flex flex-row gap-2">
+	<div class="flex flex-row items-center gap-2">
 		<button
 			type="submit"
 			:class="[
-				'transition-all duration-300',
-				'rounded-lg px-5 py-1 text-ctp-subtext0',
-				outlineLg,
+				'baseAccentOutline text-md rounded-md px-5 py-1 font-medium transition-all duration-300',
 				{
-					'cursor-pointer bg-ctp-base hover:bg-ctp-pink hover:text-ctp-crust': !isSubmitting,
-					'bg-ctp-crust': isSubmitting,
+					'cursor-pointer border-2 border-ctp-pink bg-ctp-base text-ctp-pink hover:bg-ctp-surface0':
+						!isSubmitting && meta.valid,
+					'cursor-not-allowed! border-2 border-ctp-surface0 bg-ctp-crust': isSubmitting || !meta.valid,
 				},
 			]"
-			:disabled="isSubmitting"
+			:disabled="isSubmitting || !meta.valid"
 			id="submit"
 			aria-describedby="submit-desc"
 		>
-			<Transition mode="out-in">
-				<div v-if="isSubmitting" class="flex flex-row items-center gap-2">
-					<Icon icon="mdi:loading" class="animate-spin" size="20" />
-					<p>{{ loadingText }}</p>
-				</div>
-				<p v-else>{{ actionText }}</p>
-			</Transition>
+			<div class="flex flex-row items-center gap-2">
+				<Icon
+					:icon="`mdi:${isSubmitting ? 'loading' : idleIcon}`"
+					:class="{ 'animate-spin': isSubmitting }"
+					size="20"
+				/>
+				<span>{{ isSubmitting ? loadingText : idleText }}</span>
+			</div>
 		</button>
 
 		<Transition mode="out-in">
-			<p :class="[formFieldDesc, 'mt-1']" id="submit-desc">
-				<span v-if="mutationStatus === 'success'" class="text-ctp-green">
-					{{ doneText }}
-				</span>
-				<span v-else-if="mutationStatus === 'error'" class="text-ctp-maroon">{{
-					errorText ?? 'something went wrong!'
-				}}</span>
-				<span
-					v-else-if="submitCount > 0 && Object.keys(errors).length === 1 && errors.turnstileToken"
-					class="text-ctp-maroon"
-					>something's fishy about this, are you a fishmonger?
-				</span>
-				<span v-else-if="submitCount > 0 && Object.keys(errors).length" class="text-ctp-maroon">
-					check the fields and try again!
+			<p v-if="statusMessage" :class="formFieldDesc" id="submit-desc" aria-live="polite">
+				<span :class="statusMessage.error ? 'text-ctp-maroon' : 'text-ctp-green'">
+					{{ statusMessage.text }}
 				</span>
 			</p>
 		</Transition>
@@ -46,17 +35,42 @@
 </template>
 
 <script setup lang="ts">
-import { formFieldDesc, outlineLg } from '$lib/classes';
+import { formFieldDesc } from '$lib/classes';
 import { Icon } from '@iconify/vue';
 import { useFormContext } from 'vee-validate';
+import { computed } from 'vue';
 
-defineProps<{
+const props = defineProps<{
 	loadingText: string;
-	actionText: string;
-	doneText: string;
-	mutationStatus: 'idle' | 'success' | 'error';
+	idleIcon: string;
+	idleText: string;
+	successText: string;
+	status: 'idle' | 'success' | 'error';
 	errorText?: string;
 }>();
 
-const { isSubmitting, errors, submitCount } = useFormContext();
+const { isSubmitting, errors, submitCount, meta } = useFormContext();
+
+const statusMessage = computed(() => {
+	if (props.status === 'success') {
+		return { text: props.successText, error: false };
+	}
+
+	if (props.status === 'error') {
+		return { text: props.errorText || 'something went wrong!', error: true };
+	}
+
+	if (submitCount.value > 0 && Object.keys(errors.value).length === 1 && errors.value.turnstileToken) {
+		return { text: "something's fishy about this, are you a fishmonger?", error: true };
+	}
+
+	if (submitCount.value > 0 && Object.keys(errors.value).length) {
+		return { text: 'check the fields and try again!', error: true };
+	}
+
+	return null;
+});
+
+const canSubmit = computed(() => !isSubmitting.value && meta.value.valid);
+const isDisabled = computed(() => isSubmitting.value || !meta.value.valid);
 </script>

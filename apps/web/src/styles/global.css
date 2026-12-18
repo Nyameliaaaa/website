@@ -62,7 +62,7 @@ img {
 }
 
 .formField {
-	@apply block w-full rounded-lg border-none bg-ctp-base text-ctp-text placeholder-ctp-subtext0;
+	@apply block w-full rounded-lg border-2 border-ctp-surface0 bg-ctp-mantle text-ctp-text placeholder-ctp-subtext0;
 }
 
 .baseAccentOutline,
