@@ -1,7 +1,13 @@
 <template>
 	<form @submit.prevent="submit" novalidate>
 		<div class="mb-4 flex flex-col gap-3">
-			<Field label="name" name="name" placeholder="your name" />
+			<Field
+				label="name"
+				name="name"
+				placeholder="your name"
+				:required="askInfo.name.required"
+				:max-length="askInfo.name.maxLength"
+			/>
 
 			<div class="w-full">
 				<Field
@@ -10,7 +16,8 @@
 					name="message"
 					placeholder="what do u wanna ask :p"
 					is-text-area
-					required
+					:required="askInfo.message.required"
+					:max-length="askInfo.message.maxLength"
 				/>
 			</div>
 		</div>
@@ -33,7 +40,7 @@ import Field from '$components/forms/Field.vue';
 import SubmitButton from '$components/forms/SubmitButton.vue';
 import Turnstile from '$components/forms/Turnstile.vue';
 import { useFormMutation } from '$composables/useFormMutation';
-import { askSchema } from '@website/contracts';
+import { askInfo, askSchema } from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 
 const { submit, status, errorText, turnstileRef } = useFormMutation(

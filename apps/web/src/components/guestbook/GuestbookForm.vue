@@ -2,13 +2,22 @@
 	<form novalidate @submit.prevent="submit">
 		<div class="flex flex-col gap-2">
 			<div class="flex flex-col gap-2 lg:flex-row">
-				<Field label="name" description="any name u want" name="name" type="text" placeholder="anonymous" required />
+				<Field
+					label="name"
+					description="any name u want"
+					name="name"
+					type="text"
+					placeholder="anonymous"
+					:required="guestbookSignInfo.name.required"
+					:max-length="guestbookSignInfo.name.maxLength"
+				/>
+
 				<SelectMenu
 					label="border color"
 					description="choose your message's color"
 					name="borderColor"
 					:options="CATPPUCCIN_MACCHIATO_COLORS.map(val => ({ label: val, value: val }))"
-					required
+					:required="guestbookSignInfo.borderColor.required"
 				>
 					<template #selected="{ value }">
 						<span :style="{ color: `var(--catppuccin-color-${value})` }">{{ value }}</span>
@@ -28,6 +37,7 @@
 					name="email"
 					type="email"
 					placeholder="hi@example.com"
+					:required="guestbookSignInfo.email.required"
 				/>
 				<Field
 					label="url"
@@ -35,6 +45,8 @@
 					name="url"
 					type="text"
 					placeholder="https://example.com"
+					:required="guestbookSignInfo.url.required"
+					:max-length="guestbookSignInfo.url.maxLength"
 				/>
 			</div>
 
@@ -45,7 +57,8 @@
 					name="message"
 					placeholder="what do u wanna say :p"
 					is-text-area
-					required
+					:required="guestbookSignInfo.message.required"
+					:max-length="guestbookSignInfo.message.maxLength"
 				/>
 			</div>
 
@@ -76,7 +89,7 @@ import Turnstile from '$components/forms/Turnstile.vue';
 import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
 import { useFormMutation } from '$composables/useFormMutation';
 import { subHeading } from '$lib/classes';
-import { postGuestbookSchema } from '@website/contracts';
+import { guestbookSignInfo, guestbookSignSchema } from '@website/contracts';
 import { CATPPUCCIN_MACCHIATO_COLORS } from '@website/lib';
 import { navigate } from 'astro:transitions/client';
 import { computed } from 'vue';
@@ -100,7 +113,7 @@ const {
 	turnstileRef,
 	values,
 } = useFormMutation(
-	postGuestbookSchema,
+	guestbookSignSchema,
 	'guestbook',
 	{ name: '', email: '', message: '', url: '', borderColor: 'pink' },
 	{

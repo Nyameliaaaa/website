@@ -12,7 +12,7 @@
 			</span>
 		</p>
 
-		<slot></slot>
+		<div class="mt-2 mb-1"><slot /></div>
 
 		<p :id="`${name}-error`" :class="formFieldDesc">
 			<span v-if="error" class="text-ctp-maroon">

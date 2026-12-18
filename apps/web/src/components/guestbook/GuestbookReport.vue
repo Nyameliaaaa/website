@@ -9,7 +9,15 @@
 
 	<form novalidate @submit.prevent="submit">
 		<div class="mb-4 w-full">
-			<Field label="message" id="message" name="message" placeholder="what's wrong w this note" is-text-area required />
+			<Field
+				label="message"
+				id="message"
+				name="message"
+				placeholder="what's wrong w this note"
+				is-text-area
+				:required="guestbookReportInfo.message.required"
+				:max-length="guestbookReportInfo.message.maxLength"
+			/>
 		</div>
 
 		<Turnstile ref="turnstileRef" name="turnstileToken" />
@@ -33,7 +41,7 @@ import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
 import AsyncState from '$components/ui/AsyncState.vue';
 import { useWorker } from '$composables/useWorker';
 import { useFormMutation } from '@/composables/useFormMutation';
-import { postGuestbookReportSchema, type GETGuestbookID } from '@website/contracts';
+import { guestbookReportInfo, postGuestbookReportSchema, type GETGuestbookID } from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 import { onMounted } from 'vue';
 

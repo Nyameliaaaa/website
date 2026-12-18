@@ -2,7 +2,7 @@
 	<AsyncState :loading="loading" :error="error" :empty="data?.data.length === 0">
 		<Paginator v-if="data" :items="data.data" :amount="10">
 			<template #default="{ item }">
-				<GuestbookNote :note="item" :clamp="limitItems" />
+				<GuestbookNote :note="item" />
 			</template>
 		</Paginator>
 	</AsyncState>

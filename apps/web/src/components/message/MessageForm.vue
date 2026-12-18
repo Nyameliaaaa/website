@@ -6,7 +6,8 @@
 				description="doesn't have to be your legal name"
 				name="name"
 				placeholder="your name"
-				required
+				:required="messageInfo.name.required"
+				:max-length="messageInfo.name.maxLength"
 			/>
 
 			<Field
@@ -15,16 +16,29 @@
 				name="email"
 				type="email"
 				placeholder="hi@example.com"
-				required
+				:required="messageInfo.email.required"
 			/>
 		</div>
 
 		<div class="w-full">
-			<Field name="subject" label="title" placeholder="what is the general Vibe(TM)" required />
+			<Field
+				name="subject"
+				label="title"
+				placeholder="what is the general Vibe(TM)"
+				:required="messageInfo.subject.required"
+				:max-length="messageInfo.subject.maxLength"
+			/>
 		</div>
 
 		<div class="w-full">
-			<Field name="message" label="message" placeholder="what do u wanna say" is-text-area required />
+			<Field
+				name="message"
+				label="message"
+				placeholder="what do u wanna say"
+				is-text-area
+				:required="messageInfo.message.required"
+				:max-length="messageInfo.message.maxLength"
+			/>
 		</div>
 
 		<Turnstile ref="turnstileRef" name="turnstileToken" />
@@ -45,7 +59,7 @@ import Field from '$components/forms/Field.vue';
 import SubmitButton from '$components/forms/SubmitButton.vue';
 import Turnstile from '$components/forms/Turnstile.vue';
 import { useFormMutation } from '$composables/useFormMutation';
-import { messageSchema } from '@website/contracts';
+import { messageInfo, messageSchema } from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 
 const props = withDefaults(defineProps<{ isMessagesPage?: boolean }>(), { isMessagesPage: false });

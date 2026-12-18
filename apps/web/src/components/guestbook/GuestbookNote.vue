@@ -24,7 +24,7 @@
 
 		<div class="mt-0.5 mb-2">
 			<p :class="[leadText, 'wrap-break-word']">
-				{{ clamp && note.message.length > 250 ? `${note.message.slice(0, 250)}...` : note.message }}
+				{{ note.message }}
 			</p>
 
 			<div v-if="note.ameliaReply" class="mt-1 rounded-lg bg-ctp-mantle p-2">
@@ -72,6 +72,5 @@ import type { GETGuestbookID } from '@website/contracts';
 
 defineProps<{
 	note: GETGuestbookID;
-	clamp?: boolean;
 }>();
 </script>

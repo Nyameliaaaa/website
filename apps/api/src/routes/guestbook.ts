@@ -5,7 +5,7 @@ import { requireGuestbookEntry } from '$/middleware/guestbookEntry';
 import { requireRateLimit } from '$/middleware/rateLimit';
 import { requireTurnstileWithPayload } from '$/middleware/turnstile';
 import { type GuestbookEntryPacket, PacketType, type ReportPacket } from '$/types/packets';
-import { postGuestbookReportSchema, postGuestbookSchema } from '@website/contracts';
+import { postGuestbookReportSchema, guestbookSignSchema } from '@website/contracts';
 import { createDb, schema } from '@website/db';
 import { serializeDates } from '@website/lib';
 import { desc, getTableColumns } from 'drizzle-orm';
@@ -29,7 +29,7 @@ guestbook.post(
 	'/',
 	requireFormEnabled('guestbookSign'),
 	requireRateLimit(...RATELIMITS.GUESTBOOK_SIGN),
-	requireTurnstileWithPayload(postGuestbookSchema),
+	requireTurnstileWithPayload(guestbookSignSchema),
 	async c => {
 		const db = createDb(c);
 		const body = c.get('payload');
