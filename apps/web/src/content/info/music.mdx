@@ -1,0 +1,31 @@
+---
+title: 'music'
+description: 'i listen to music too much i think. I THINK'
+---
+
+import Albums from '$components/music/Albums.vue';
+import Artists from '$components/music/Artists.vue';
+import Playlists from '$components/music/Playlists.vue';
+import Recents from '$components/music/Recents.vue';
+
+check out my [listenbrainz profile](https://listenbrainz.org/user/nyameliaaaa)
+
+## recents
+
+<Recents client:visible />
+
+## top albums
+
+over the last 30 days
+
+<Albums client:visible />
+
+## top artists
+
+over the last 7 days
+
+<Artists client:visible />
+
+## playlists
+
+<Playlists client:visible />

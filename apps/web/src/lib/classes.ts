@@ -121,7 +121,7 @@ export const leadText = text({
 
 // prose
 export const body = text({ font: 'sans', weight: 'normal', size: 'base', leading: 'relaxed', color: 'primary' });
-export const link = text({ color: 'link', hover: 'underline', accentOutline: 'md' });
+export const link = text({ color: 'accent', hover: 'underline', accentOutline: 'md' });
 export const caption = text({ size: 'sm', color: 'tertiary', weight: 'normal' });
 
 // forms

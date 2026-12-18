@@ -50,5 +50,5 @@ const transitionProps = {
 };
 
 const duringBox =
-	'bg-ctp-crust p-2 border-2 border-dashed border-ctp-base rounded-lg flex flex-row items-center justify-center justify-items-center gap-4';
+	'bg-ctp-mantle p-2 border-2 border-ctp-surface0 rounded-md flex flex-row items-center justify-center gap-4';
 </script>

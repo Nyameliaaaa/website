@@ -1,5 +1,5 @@
 <template>
-	<div class="mt-3">
+	<div class="not-prose my-3">
 		<AsyncState :loading="loading" :error="error" :empty="data?.data.length === 0">
 			<MediaGrid v-if="data" :data="migrateDataFormat(data)" />
 		</AsyncState>

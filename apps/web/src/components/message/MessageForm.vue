@@ -1,5 +1,5 @@
 <template>
-	<form @submit.prevent="submit" class="flex flex-col gap-2" novalidate>
+	<form @submit.prevent="submit" :class="`flex flex-col gap-2 ${isMessagesPage ? '' : 'not-prose'}`" novalidate>
 		<div class="flex flex-col gap-2 lg:flex-row">
 			<Field
 				label="name"

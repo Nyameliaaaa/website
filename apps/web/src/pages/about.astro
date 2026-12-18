@@ -73,7 +73,7 @@ const genFlagColors = (colors: string[]) => {
 					<ul class="flex flex-row gap-2 mt-1">
 						{
 							kin.map(kin => (
-								<li class="px-2 py-1 border-2 border-ctp-surface0 rounded-md bg-ctp-crust grow">
+								<li class="px-2 py-1 border-2 border-ctp-surface0 rounded-md bg-ctp-mantle grow">
 									<p class="text-center">{kin}</p>
 								</li>
 							))
@@ -101,8 +101,8 @@ const genFlagColors = (colors: string[]) => {
 									<h4 class={sectionHeading}>{section.label}</h4>
 									<ul class="flex flex-row gap-2 mt-1 flex-wrap">
 										{section.obsessions.map(obsession => (
-											<li class="px-2 py-1 border-2 border-ctp-surface0 rounded-md bg-ctp-crust grow">
-												<p class="text-center">{obsession.name}</p>
+											<li class="px-2 py-1 border-2 border-ctp-surface0 rounded-md bg-ctp-mantle grow">
+												<p class="text-center">{obsession}</p>
 											</li>
 										))}
 									</ul>

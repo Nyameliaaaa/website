@@ -3,13 +3,13 @@ import IconLink from '$components/link/IconLink.astro';
 import WrapLink from '$components/link/WrapLink.astro';
 import FormattedDate from '$components/ui/FormattedDate.astro';
 import { footerLinks } from '$data/links/navigation';
-import { caption } from '$lib/classes';
+import { body } from '$lib/classes';
 import { version } from 'vue';
 ---
 
-<footer class:list={['pt-6 pb-4', caption]}>
+<footer class="pt-6 pb-4">
 	<div class="grid grid-cols-1 md:grid-cols-2 items-start gap-2">
-		<small class="flex flex-col gap-3">
+		<small class:list={['flex flex-col gap-3', 'text-ctp-subtext1!']}>
 			<div>
 				<p>
 					&copy; copyright 2017-{new Date().getFullYear()} amelia cynthia winters

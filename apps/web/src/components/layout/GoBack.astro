@@ -14,7 +14,7 @@ const getBackPath = () => {
 	return '/' + parts.join('/') || '/';
 };
 
-const isPage = pathname !== '/';
+const isPage = pathname !== '/' && Astro.response.status !== 404;
 ---
 
 {

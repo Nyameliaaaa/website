@@ -1,6 +1,6 @@
 <template>
 	<FieldLabel :name="name" :label="label" :description="description" :error="errorMessage" :required="required">
-		<div class="flex flex-col rounded-lg bg-ctp-base">
+		<div class="flex flex-col rounded-lg bg-ctp-mantle">
 			<component
 				:is="isTextArea ? 'textarea' : 'input'"
 				:value="value"

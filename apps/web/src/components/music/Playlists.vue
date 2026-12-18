@@ -1,5 +1,5 @@
 <template>
-	<div class="mt-3">
+	<div class="my-3 not-prose">
 		<MediaGrid v-if="data" :data="migrateDataFormat(data)" :clip-data="false" />
 	</div>
 </template>

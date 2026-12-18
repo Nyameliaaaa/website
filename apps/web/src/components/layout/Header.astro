@@ -26,7 +26,7 @@ const isActiveURL = (href: string) => {
 								href={link.url}
 								aria-current={active ? 'page' : undefined}
 								class:list={[
-									'text-lg accentedOutline hover:underline-offset-2 font-medium',
+									'text-lg accentedOutline rounded-md hover:underline hover:text-ctp-subtext1 underline-offset-2 font-medium',
 									{ 'text-ctp-pink': active, 'text-ctp-text': !active },
 								]}
 							>

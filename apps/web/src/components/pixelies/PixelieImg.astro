@@ -12,7 +12,7 @@ const defaultUrl = pixelie.gif || pixelie.img;
 <li>
 	{
 		pixelie.url ? (
-			<WrapLink href={pixelie.url} title={alt}>
+			<WrapLink href={pixelie.url} class="inline-block" title={alt}>
 				<picture>
 					{hasVariants && <source srcset={pixelie.img} media="(prefers-reduced-motion: reduce)" />}
 					<img src={defaultUrl} width="88" height="31" alt={alt} style="image-rendering: pixelated;" />

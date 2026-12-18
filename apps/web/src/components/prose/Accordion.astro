@@ -8,28 +8,38 @@ interface Props {
 	disableCollapse?: boolean;
 }
 
-const { title, severity = 'info', open = true, disableCollapse = false } = Astro.props;
+const { title, severity = 'none', open = true, disableCollapse = false } = Astro.props;
 
 const severityConfig = {
+	none: {
+		border: 'border-ctp-surface0',
+		background: 'bg-ctp-surface0',
+		icon: 'mdi:note',
+		text: 'text-ctp-text',
+	},
 	info: {
 		border: 'border-ctp-blue',
 		background: 'bg-ctp-blue',
 		icon: 'mdi:information',
+		text: 'text-ctp-base',
 	},
 	warning: {
 		border: 'border-ctp-yellow',
 		background: 'bg-ctp-yellow',
 		icon: 'mdi:alert',
+		text: 'text-ctp-base',
 	},
 	error: {
 		border: 'border-ctp-red',
 		background: 'bg-ctp-red',
 		icon: 'mdi:alert-circle',
+		text: 'text-ctp-base',
 	},
 	success: {
 		border: 'border-ctp-green',
 		background: 'bg-ctp-green',
 		icon: 'mdi:check-circle',
+		text: 'text-ctp-base',
 	},
 };
 
@@ -37,12 +47,13 @@ const config = severityConfig[severity];
 ---
 
 <div class="flex justify-center py-2">
-	<div class:list={['rounded-md border-2 bg-ctp-crust w-7/8', config.border]}>
-		<details class="group" open={disableCollapse || open}>
+	<div class:list={['rounded-md border-2 bg-ctp-mantle w-7/8', config.border]}>
+		<details class="group rounded-md" open={disableCollapse || open}>
 			<summary
 				class:list={[
-					'flex items-center gap-2 p-3 font-semibold text-ctp-base',
+					'flex items-center gap-2 p-3 font-semibold accentedOutline',
 					config.background,
+					config.text,
 					disableCollapse ? 'pointer-events-none' : 'cursor-pointer',
 				]}
 				data-disabled={disableCollapse}
@@ -56,7 +67,10 @@ const config = severityConfig[severity];
 						<Icon
 							name="mdi:chevron-down"
 							size={25}
-							class="ml-auto text-ctp-base! group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200"
+							class:list={[
+								'ml-auto group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200',
+								config.text,
+							]}
 							aria-hidden="true"
 						/>
 					)

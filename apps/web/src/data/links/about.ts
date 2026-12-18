@@ -25,6 +25,4 @@ export const socialLinks: LinkEntry[] = [
 	},
 	{ label: 'instagram', handle: '@Nyameliaaaa', url: 'https://instagram.com/Nyameliaaaa' },
 	{ label: 'steam', handle: '@nyameliaaaa', url: 'https://steamcommunity.com/id/nyameliaaaa' },
-	{ label: 'listenbrainz', handle: '@nyameliaaaa', url: 'https://listenbrainz.org/user/nyameliaaaa' },
-	{ label: 'backloggd', handle: '@nyameliaaaa', url: 'https://backloggd.com/u/nyameliaaaa' },
 ];

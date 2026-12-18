@@ -32,10 +32,12 @@ export default defineConfig({
 				frames: {
 					editorActiveTabBorderColor: '#f5bde6',
 					editorActiveTabForeground: '#f5bde6',
+					editorActiveTabIndicatorTopColor: '#f5bde6',
 
 					tooltipSuccessBackground: '#a6da95',
 					tooltipSuccessForeground: '#181926',
 				},
+				borderColor: '#181926',
 			},
 		}),
 		autoImport({ imports: ['./src/components/prose/Accordion.astro'] }),
