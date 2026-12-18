@@ -1,6 +1,7 @@
 ---
 import { RAMBLINGS_RSS_TITLE } from '$lib/consts';
 import { ClientRouter } from 'astro:transitions';
+import LoadingIndicator from 'astro-loading-indicator/component';
 
 interface Props {
 	title?: string;
@@ -25,22 +26,22 @@ const canonicalTitle = `${title ?? 'a page'} | amelia :3`;
 <link rel="alternate" type="application/atom+xml" title={RAMBLINGS_RSS_TITLE} href={new URL('atom.xml', Astro.site)} />
 <meta name="generator" content={Astro.generator.replace(/^A/, 'a')} />
 
-<!-- Canonical URL -->
+<!-- canonical url -->
 <link rel="canonical" href={canonicalURL} />
 
-<!-- Primary Meta Tags -->
+<!-- primary -->
 <title>{canonicalTitle}</title>
 <meta name="title" content={canonicalTitle} />
 <meta name="description" content={description} />
 
-<!-- URL Verification -->
+<!-- url verification -->
 <link rel="me" href="https://tech.lgbt/@nyameliaaaa" />
 <link rel="me" href="https://git.gay/nyamelia" />
 
-<!-- Fediverse -->
+<!-- fediverse -->
 <meta name="fediverse:creator" content="@nyameliaaaa@tech.lgbt" />
 
-<!-- Open Graph / Facebook -->
+<!-- open graph -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={canonicalTitle} />
@@ -51,16 +52,19 @@ const canonicalTitle = `${title ?? 'a page'} | amelia :3`;
 <meta property="theme-color" content="#f5bde6" />
 <meta property="og:site_name" content="nyamelia.is-immensely.gay" />
 
-<!-- Twitter -->
+<!-- twitter -->
 <meta property="twitter:card" content={largeImage ? 'summary_large_image' : 'summary'} />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={canonicalTitle} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL('/about/pfp.jpg', Astro.url)} />
 
-<ClientRouter />
-
+<!-- preconnect  -->
 <link rel="preconnect" href="https://challenges.cloudflare.com" />
 <link rel="preconnect" href="https://services.nyamelia.workers.dev" />
+<link rel="preconnect" href="https://coverartarchive.org" />
 
+<!-- scripts -->
+<ClientRouter />
+<LoadingIndicator color="#f5bde6" />
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

@@ -1,11 +1,11 @@
 <template>
-	<Listbox v-model="selected" @update:model-value="navigate" v-slot="{ open }">
+	<Listbox v-model="props.current" @update:model-value="navigate" v-slot="{ open }">
 		<div class="relative">
 			<ListboxButton
 				id="tag-select"
 				:class="['formField relative cursor-pointer py-2 pr-10 pl-3 text-left', outlineMd]"
 			>
-				<span class="block truncate text-ctp-text">{{ tags.find(x => x.value === selected)?.label }}</span>
+				<span class="block truncate text-ctp-text">{{ tags.find(x => x.value === props.current)?.label }}</span>
 				<span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
 					<Icon
 						icon="mdi:chevron-down"
@@ -58,6 +58,4 @@ const props = defineProps<{
 	current?: string;
 	tags: { label: string; value: string }[];
 }>();
-
-const selected = ref(props.current ?? '');
 </script>
