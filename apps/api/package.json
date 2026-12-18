@@ -8,8 +8,8 @@
 		"types": "wrangler types --env-interface Bindings",
 		"wrangler": "wrangler",
 		"db:gen": "drizzle-kit generate",
-		"db:apply:local": "npx wrangler d1 migrations apply nyamelia-services --local",
-		"db:apply:remote": "npx wrangler d1 migrations apply nyamelia-services --remote"
+		"db:apply:local": "wrangler d1 migrations apply nyamelia-services --local",
+		"db:apply:remote": "wrangler d1 migrations apply nyamelia-services --remote"
 	},
 	"dependencies": {
 		"@website/contracts": "workspace:*",
