@@ -46,7 +46,7 @@ const togglingForm = ref<string | null>(null);
 const toggleForm = async (form: string) => {
 	togglingForm.value = form;
 	try {
-		await $fetch(`/api/forms/${form}/toggle`);
+		await $fetch(`/api/forms/${form}/toggle`, { method: 'PATCH' });
 		await refresh();
 	} finally {
 		togglingForm.value = null;

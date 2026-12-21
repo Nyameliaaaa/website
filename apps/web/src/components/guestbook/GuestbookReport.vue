@@ -10,7 +10,7 @@
 	<form novalidate @submit.prevent="submit">
 		<div class="mb-4 w-full">
 			<Field
-				label="message"
+				label="reason"
 				id="message"
 				name="message"
 				placeholder="what's wrong w this note"

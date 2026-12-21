@@ -126,7 +126,7 @@
 						class="flex items-start justify-between gap-3 rounded bg-ctp-base/60 p-2 text-xs"
 					>
 						<div class="flex flex-col gap-1">
-							<p class="wrap-break-word whitespace-pre-wrap text-ctp-subtext1">{{ report.body }}</p>
+							<p class="wrap-break-word whitespace-pre-wrap text-ctp-subtext1">{{ report.message }}</p>
 							<time :datetime="String(report.createdAt)" class="font-mono text-[11px] text-ctp-subtext0">
 								#{{ report.id }} · {{ formatDate(report.createdAt) }}
 							</time>

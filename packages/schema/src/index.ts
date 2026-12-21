@@ -34,6 +34,7 @@ export const messages = sqliteTable('messages', {
 	createdAt: integer('created_at', { mode: 'timestamp' })
 		.notNull()
 		.default(sql`(unixepoch())`),
+	read: integer('read', { mode: 'boolean' }).notNull().default(false),
 });
 
 export const statuses = sqliteTable('statuses', {
