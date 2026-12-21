@@ -5,10 +5,10 @@ import Arlecchino from '$components/ui/Arlecchino.astro';
 import Divider from '$components/ui/Divider.astro';
 import LinkSection from '$components/ui/LinkSection.astro';
 import { flags, kin } from '$data/aboutMe';
-import { meLinks, socialLinks } from '@/data/aboutLinks';
 import { musicObsessions } from '$data/obsessions';
 import Page from '$layouts/Page.astro';
 import { heading, leadText, sectionHeading, subHeading } from '$lib/classes';
+import { meLinks, socialLinks } from '@/data/aboutLinks';
 
 const aboutTitle = 'about';
 const aboutSub = 'this page is about me. this site also being about me is your problem';
@@ -162,7 +162,7 @@ const genFlagColors = (colors: string[]) => {
 		</div>
 
 		<aside
-			class="xl:hidden bg-ctp-base p-2 pb-0 inset-shadow-sm inset-shadow-ctp-mantle rounded-b-md"
+			class="xl:hidden bg-ctp-mantle p-2 pb-0 inset-shadow-sm inset-shadow-ctp-crust rounded-b-md"
 			transition:persist
 		>
 			<Arlecchino />

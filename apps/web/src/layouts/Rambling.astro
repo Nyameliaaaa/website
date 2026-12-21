@@ -5,6 +5,7 @@ import RamblingDate from '$components/rambling/RamblingDate.astro';
 import Tag from '$components/rambling/Tag.astro';
 import Base from '$layouts/Base.astro';
 import { pageSubtitle, pageTitle } from '$lib/classes';
+import Accordion from '$components/prose/Accordion.astro';
 import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 
@@ -48,9 +49,9 @@ const { props } = Astro;
 		{
 			props.rambling.data.draft && (
 				<aside class="my-2">
-					<div class="bg-ctp-crust text-center p-2 my-4 rounded-md border-ctp-red border-2 border-dashed">
-						<p>this rambling is a draft!</p>
-					</div>{' '}
+					<Accordion title="heads up!" severity="warning">
+						<p>this rambling is a draft! feel free to give amelia your opinion</p>
+					</Accordion>
 				</aside>
 			)
 		}
