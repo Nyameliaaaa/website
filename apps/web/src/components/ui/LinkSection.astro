@@ -8,25 +8,22 @@ interface Props {
 }
 
 const { links } = Astro.props;
+
+const label = text({
+	color: 'accent',
+	font: 'sans',
+	weight: 'medium',
+	tracking: 'tight',
+});
 ---
 
-<ul class="flex flex-col gap-2 xl:gap-1 mt-2">
+<dl class="flex flex-col gap-2 xl:gap-1 mt-2">
 	{
 		links.map(linkItem => (
-			<li class="flex flex-col xl:grid xl:grid-cols-4">
-				<div class="xl:col-span-1">
-					<p
-						class={text({
-							color: 'accent',
-							font: 'sans',
-							weight: 'medium',
-							tracking: 'tight',
-						})}
-					>
-						{linkItem.label}
-					</p>
-				</div>
-				<div class="xl:col-span-3">
+			<div class="flex flex-col xl:grid xl:grid-cols-4">
+				<dt class={label}>{linkItem.label}</dt>
+
+				<dd class="xl:col-span-3">
 					{linkItem.url ? (
 						<WrapLink href={linkItem.url} class:list={[body, link]}>
 							{linkItem.handle}
@@ -34,8 +31,8 @@ const { links } = Astro.props;
 					) : (
 						<p>{linkItem.handle}</p>
 					)}
-				</div>
-			</li>
+				</dd>
+			</div>
 		))
 	}
-</ul>
+</dl>
