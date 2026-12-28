@@ -31,25 +31,25 @@ import { useStorage } from '@vueuse/core';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 const audioElement = ref<HTMLAudioElement | null>(null);
-const musicPlaying = useStorage('music-playing', true);
-const musicTime = useStorage('music-time', 0, sessionStorage);
-const confirmedPlayState = ref(false);
-const isPlaying = computed(() => musicPlaying.value && confirmedPlayState.value);
+const canPlay = useStorage('music-playing', true);
+const resumeTime = useStorage('music-time', 0, sessionStorage);
+const hasInteracted = ref(false);
+const isPlaying = computed(() => canPlay.value && hasInteracted.value);
 
-const confirmPlaying = () => {
-	if (!confirmedPlayState.value) {
-		confirmedPlayState.value = true;
+const confirmInteraction = () => {
+	if (!hasInteracted.value) {
+		hasInteracted.value = true;
 	}
 };
 
 const saveTime = () => {
 	if (!audioElement.value) return;
-	musicTime.value = audioElement.value.currentTime;
+	resumeTime.value = audioElement.value.currentTime;
 };
 
 const handleEnd = () => {
-	musicPlaying.value = false;
-	musicTime.value = 0;
+	canPlay.value = false;
+	resumeTime.value = 0;
 };
 
 const play = () => {
@@ -58,11 +58,11 @@ const play = () => {
 	audioElement.value
 		.play()
 		.then(() => {
-			musicPlaying.value = true;
+			canPlay.value = true;
 		})
 		.catch(error => {
 			console.warn('no autoplay!', error);
-			musicPlaying.value = false;
+			canPlay.value = false;
 		});
 };
 
@@ -70,17 +70,18 @@ const pause = () => {
 	if (!audioElement.value) return;
 
 	audioElement.value.pause();
-	musicPlaying.value = false;
+	canPlay.value = false;
 };
 
 const toggle = () => {
-	confirmPlaying();
-	musicPlaying.value ? pause() : play();
+	const wasPlaying = isPlaying.value;
+	confirmInteraction();
+	wasPlaying ? pause() : play();
 };
 
 const handleFirstClick = (event: PointerEvent) => {
-	if (musicPlaying.value) {
-		confirmPlaying();
+	if (canPlay.value) {
+		confirmInteraction();
 		play();
 	}
 
@@ -89,7 +90,7 @@ const handleFirstClick = (event: PointerEvent) => {
 
 onMounted(() => {
 	if (audioElement.value) {
-		audioElement.value.currentTime = musicTime.value;
+		audioElement.value.currentTime = resumeTime.value;
 	}
 
 	document.addEventListener('click', handleFirstClick);

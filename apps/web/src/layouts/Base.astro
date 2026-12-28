@@ -1,12 +1,11 @@
 ---
-import BackgroundMusic from '$components/layout/BackgroundMusic.vue';
 import BaseHead from '$components/layout/BaseHead.astro';
 import Container from '$components/layout/Container.astro';
+import FloatingControls from '$components/layout/FloatingControls.astro';
 import Footer from '$components/layout/Footer.astro';
 import GoBack from '$components/layout/GoBack.astro';
 import Header from '$components/layout/Header.astro';
 import LesbianFlag from '$components/layout/LesbianFlag.astro';
-import TransFlag from '$components/layout/TransFlag.astro';
 import LatestStatus from '$components/statuses/LatestStatus.vue';
 import { body } from '$lib/classes';
 import '@/styles/global.css';
@@ -62,18 +61,7 @@ const backwards: TransitionAnimationPair = {
 		<slot name="head" />
 	</head>
 	<body class="flex min-h-screen flex-col w-screen bg-ctp-base overflow-x-hidden scroll-smooth">
-		<div class="pointer-events-none fixed inset-x-4 bottom-6 z-40 flex items-end gap-3 xl:hidden">
-			<div class="pointer-events-auto min-w-0 flex-1">
-				<slot name="toc" />
-			</div>
-			<div class="pointer-events-auto shrink-0">
-				<BackgroundMusic client:only />
-			</div>
-		</div>
-
-		<div class="max-xl:hidden">
-			<BackgroundMusic client:only />
-		</div>
+		<FloatingControls />
 
 		<Container class="py-4">
 			<Header />

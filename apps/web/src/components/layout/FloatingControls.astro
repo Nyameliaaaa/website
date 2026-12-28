@@ -1,0 +1,14 @@
+---
+import BackgroundMusic from '$components/layout/BackgroundMusic.vue';
+---
+
+<div
+	class="max-xl:pointer-events-none max-xl:fixed max-xl:inset-x-4 max-xl:bottom-6 max-xl:z-40 max-xl:flex max-xl:items-end max-xl:gap-3 xl:contents"
+>
+	<div class="pointer-events-auto min-w-0 flex-1 xl:hidden">
+		<slot name="toc" />
+	</div>
+	<div class="max-xl:pointer-events-auto max-xl:shrink-0 xl:contents">
+		<BackgroundMusic client:only />
+	</div>
+</div>
