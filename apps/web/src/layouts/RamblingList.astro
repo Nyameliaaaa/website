@@ -52,7 +52,7 @@ interface Props {
 				}
 			</p>
 		</div>
-		<div class="flex-1 xl:col-span-5">
+		<div class="flex-1 xl:col-span-5 max-xl:mt-2">
 			<RamblingTagSelector current={path} tags={await getTagList()} client:load transition:persist="tag-selection" />
 		</div>
 	</div>
