@@ -13,15 +13,11 @@
 			@input="value = ($event.target as HTMLInputElement).value"
 			:id="name"
 			:type="isTextArea ? undefined : type"
-			:class="['formField', outlineMd, isTextArea ? 'h-32 resize-none' : '']"
+			:class="isTextArea ? 'h-32 resize-none' : undefined"
 			:placeholder="placeholder"
 			:aria-invalid="!!errorMessage"
 			:aria-describedby="
-				[
-					description && `${name}-description`,
-					errorMessage && `${name}-error`,
-					nearLimit && `${name}-char-count`,
-				]
+				[description && `${name}-description`, errorMessage && `${name}-error`, nearLimit && `${name}-char-count`]
 					.filter(Boolean)
 					.join(' ') || undefined
 			"
@@ -35,7 +31,6 @@
 
 <script setup lang="ts">
 import FieldLabel from '$components/forms/FieldLabel.vue';
-import { outlineMd } from '$lib/classes';
 import { useField } from 'vee-validate';
 import { computed, type InputTypeHTMLAttribute } from 'vue';
 

@@ -1,17 +1,17 @@
 ---
 import WrapLink from '$components/link/WrapLink.astro';
-import { iconButton, outlineMd } from '$lib/classes';
 import { Icon } from 'astro-icon/components';
 
 type Props = { url: string; icon: string; text: string };
 
 const { icon, url, text } = Astro.props;
+const iconButton =
+	'text-ctp-subtext0 font-normal motion-safe:transition-all motion-safe:duration-300 group-hover:text-ctp-pink';
 ---
 
 <WrapLink
 	class:list={[
-		'group flex flex-row gap-2 motion-safe:transition-all motion-safe:duration-300 items-center hover:text-ctp-pink',
-		outlineMd,
+		'group flex flex-row gap-2 motion-safe:transition-all motion-safe:grou[duration-300 items-center hover:text-ctp-pink',
 		'w-fit',
 		{ 'flex-row-reverse': icon === 'chevron-right' },
 	]}

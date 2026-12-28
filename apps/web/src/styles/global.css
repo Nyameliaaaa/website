@@ -15,19 +15,29 @@
 	--font-mono: 'JetBrains Mono', monospace;
 }
 
+@layer base {
+	a,
+	button,
+	summary,
+	button[data-select-button],
+	div[data-disclosure],
+	input,
+	textarea {
+		@apply focus-visible:ring-2 focus-visible:ring-ctp-pink focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base focus-visible:outline-none;
+	}
 
-img {
-	@apply flex items-center justify-center text-ctp-text;
-	&:not([data-transparent]) {
-		@apply bg-ctp-mantle;
+	a {
+		@apply rounded-md text-ctp-pink hover:underline hover:underline-offset-2;
+	}
+
+	img {
+		@apply flex items-center justify-center text-ctp-text;
+		&:not([data-transparent]) {
+			@apply bg-ctp-mantle;
+		}
 	}
 }
 
-.accentedOutline,
-.prose a {
+.accentedOutline {
 	@apply focus-visible:ring-2 focus-visible:ring-ctp-pink focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base focus-visible:outline-none;
-}
-
-.prose a {
-	@apply rounded-md;
 }

@@ -1,15 +1,14 @@
 ---
-import { body } from "$lib/classes";
-import { transitionPair } from "$lib/transitions";
-import Container from "$components/layout/Container.astro";
-import GoBack from "$components/layout/GoBack.astro";
-
+import Container from '$components/layout/Container.astro';
+import GoBack from '$components/layout/GoBack.astro';
+import { transitionPair } from '$lib/transitions';
 ---
+
 <div class="bg-ctp-base grow" transition:animate={transitionPair}>
 	<Container class="mt-3 mb-5">
 		<slot name="left" slot="left" />
 
-		<main class={body}>
+		<main>
 			<GoBack />
 
 			<slot />

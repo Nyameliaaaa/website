@@ -3,7 +3,7 @@
 		<div class="mx-auto w-full max-w-md rounded-lg border-2 border-ctp-pink bg-ctp-mantle">
 			<Disclosure v-slot="{ open }">
 				<DisclosureButton
-					class="accentedOutline flex w-full cursor-pointer items-center justify-between bg-ctp-pink px-2 py-2 text-left font-medium text-ctp-crust"
+					class="flex w-full cursor-pointer items-center justify-between bg-ctp-pink px-2 py-2 text-left font-medium text-ctp-crust"
 				>
 					<div class="flex items-center gap-2">
 						<Icon icon="mdi:table-of-contents" class="text-ctp-crust" size="24" />
@@ -30,12 +30,12 @@
 					leave-to-class="opacity-0"
 					mode="out-in"
 				>
-					<DisclosurePanel :class="['max-h-128 overflow-y-scroll bg-ctp-mantle px-4 py-2.5', outlineLg]">
+					<DisclosurePanel class="max-h-128 overflow-y-scroll bg-ctp-mantle px-4 py-2.5" data-disclosure>
 						<ul>
 							<li v-for="(heading, i) in headings" :key="i">
 								<a
 									:href="`#${heading.slug}`"
-									:class="[body, link, 'mb-1.5']"
+									class="mb-1.25 text-ctp-text"
 									:style="{
 										marginLeft: `calc(1.25rem * ${hasH1 ? heading.depth - 1 : heading.depth - 2})`,
 									}"
@@ -52,7 +52,6 @@
 </template>
 
 <script setup lang="ts">
-import { body, link, outlineLg } from '$lib/classes';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
 import { Icon } from '@iconify/vue';
 import type { MarkdownHeading } from 'astro';

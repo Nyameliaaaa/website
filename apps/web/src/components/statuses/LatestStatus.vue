@@ -18,7 +18,7 @@
 					}}
 				</time>
 				<span aria-hidden="true"> • </span>
-				<a href="/statuses" :class="link">see all statuses</a>
+				<a href="/statuses">see all statuses</a>
 			</p>
 		</div>
 	</AsyncState>
@@ -31,7 +31,7 @@ const props = defineProps<{
 
 import AsyncState from '$components/ui/AsyncState.vue';
 import { useWorker } from '$composables/useWorker';
-import { caption, leadText, link } from '$lib/classes';
+import { caption, leadText } from '$lib/classes';
 import type { GETStatusLatest } from '@website/contracts';
 import { onMounted } from 'vue';
 

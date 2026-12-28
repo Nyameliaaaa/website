@@ -62,6 +62,7 @@ export default defineConfig({
 							type: 'text',
 							value: '#',
 						},
+						properties: { ariaLabel: 'link to this section' },
 					},
 				],
 			],

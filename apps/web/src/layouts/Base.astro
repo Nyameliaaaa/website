@@ -6,7 +6,6 @@ import FooterSection from '$components/layout/FooterSection.astro';
 import Header from '$components/layout/Header.astro';
 import Main from '$components/layout/Main.astro';
 import LatestStatus from '$components/statuses/LatestStatus.vue';
-import { body } from '$lib/classes';
 import '@/styles/global.css';
 
 interface Props {
@@ -26,22 +25,22 @@ interface Props {
 		<BaseHead {...Astro.props} />
 		<slot name="head" />
 	</head>
-	<body class="flex min-h-screen flex-col bg-ctp-base">
+	<body class="flex min-h-screen flex-col bg-ctp-base text-ctp-text">
 		<FloatingControls />
 
 		<Container class="py-4">
 			<Header />
 		</Container>
 
-		<Container transition:persist="statuses" class={body}>
+		<Container transition:persist="statuses">
 			<LatestStatus client:load />
 		</Container>
 
 		<Main>
 			<slot name="left" slot="left" />
 			<slot />
-			<slot name="right" slot="right" /></Main
-		>
+			<slot name="right" slot="right" />
+		</Main>
 
 		<FooterSection />
 	</body>

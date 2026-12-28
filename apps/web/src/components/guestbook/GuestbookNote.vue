@@ -9,16 +9,12 @@
 				v-if="note.url"
 				target="_blank"
 				rel="noopener noreferrer"
-				:class="outlineLg"
+				class="text-lg hover:text-ctp-text! motion-safe:transition-colors motion-safe:duration-300 rounded-md"
 				:href="note.url"
 				:aria-label="`${note.name}'s website'`"
 				:title="`${note.name}'s website'`"
 			>
-				<Icon
-					icon="mdi:link-variant"
-					class="text-lg hover:text-ctp-text! motion-safe:transition-colors motion-safe:duration-300"
-					:style="{ color: `var(--catppuccin-color-${note.borderColor})` }"
-				/>
+				<Icon icon="mdi:link-variant" :style="{ color: `var(--catppuccin-color-${note.borderColor})` }" />
 			</a>
 		</div>
 
@@ -50,7 +46,6 @@
 			</time>
 			<a
 				v-if="note.id"
-				:class="outlineLg"
 				:href="`/guestbook/report?id=${note.id}`"
 				aria-label="report this note"
 				title="report this note"
@@ -66,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { caption, leadText, outlineLg } from '$lib/classes';
+import { caption, leadText } from '$lib/classes';
 import { Icon } from '@iconify/vue';
 import type { GETGuestbookID } from '@website/contracts';
 

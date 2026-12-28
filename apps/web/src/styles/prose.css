@@ -2,7 +2,7 @@
 	--tw-prose-body: var(--color-ctp-text);
 	--tw-prose-headings: var(--color-ctp-text);
 	--tw-prose-lead: var(--color-ctp-overlay2);
-	--tw-prose-links: var(--color-ctp-blue);
+	--tw-prose-links: var(--color-ctp-pink);
 	--tw-prose-bold: var(--color-ctp-text);
 	--tw-prose-counters: var(--color-ctp-overlay0);
 	--tw-prose-bullets: var(--color-ctp-surface2);
@@ -29,13 +29,13 @@
 		@apply flex gap-1;
 
 		& a {
-			@apply font-sans text-ctp-pink;
+			@apply ml-1 font-sans text-ctp-pink opacity-0;
 			@apply motion-safe:transition motion-safe:delay-[1ms] motion-safe:ease-in;
-			@apply pl-1 opacity-0;
 
-			&:hover {
+			&:hover,
+			&:focus-visible {
 				@apply font-bold;
-				@apply hover:opacity-100 motion-safe:transition motion-safe:ease-out;
+				@apply opacity-100 motion-safe:transition motion-safe:ease-out;
 			}
 		}
 	}

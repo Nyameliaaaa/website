@@ -2,7 +2,7 @@
 import WrapLink from '$components/link/WrapLink.astro';
 import RamblingDate from '$components/rambling/RamblingDate.astro';
 import Tag from '$components/rambling/Tag.astro';
-import { leadText, link, outlineMd, ramblingHeader } from '$lib/classes';
+import { leadText, ramblingHeader } from '$lib/classes';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 	single?: boolean;
 }
 
-const { rambling, single} = Astro.props;
+const { rambling, single } = Astro.props;
 const headingId = `rambling-${rambling.id}-heading`;
 const descId = `rambling-${rambling.id}-desc`;
 const Element = single ? 'div' : 'li';
@@ -19,8 +19,8 @@ const Element = single ? 'div' : 'li';
 <Element>
 	<article aria-labelledby={headingId} aria-describedby={descId}>
 		<header class="mb-2.5">
-			<h2 id={headingId} class:list={[ramblingHeader, link, 'mb-1.25']}>
-				<WrapLink href={`/ramblings/${rambling.id}`} class={outlineMd}>
+			<h2 id={headingId} class:list={[ramblingHeader, 'mb-1.25']}>
+				<WrapLink href={`/ramblings/${rambling.id}`}>
 					{rambling.data.title}
 				</WrapLink>
 			</h2>

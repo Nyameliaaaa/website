@@ -3,7 +3,7 @@
 		<button
 			type="submit"
 			:class="[
-				'accentedOutline rounded-md border-2 px-5 py-1 font-semibold motion-safe:transition-all motion-safe:duration-300',
+				'rounded-md border-2 px-5 py-1 font-semibold motion-safe:transition-all motion-safe:duration-300',
 				{
 					'cursor-pointer border-ctp-pink bg-ctp-mantle text-ctp-pink hover:bg-ctp-surface0': canSubmit,
 					'cursor-not-allowed! border-ctp-surface0 bg-ctp-crust': isDisabled,

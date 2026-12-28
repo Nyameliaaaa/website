@@ -1,12 +1,12 @@
 <template>
 	<div class="w-full">
-		<label :class="formFieldLabel" :for="name">
-			{{ label }}
-			<span v-if="required" :class="formFieldRequired">*</span>
-			<span v-else :class="formFieldOptional">(optional)</span>
+		<label class="flex flex-row gap-2" :for="name">
+			<span class="font-semibold">{{ label }}</span>
+			<span v-if="required" class="text-ctp-pink">*</span>
+			<span v-else class="text-ctp-subtext1">(optional)</span>
 		</label>
 
-		<p :id="`${name}-description`" :class="formFieldDesc">
+		<p :id="`${name}-description`" class="text-sm font-medium text-ctp-subtext0">
 			<span v-if="description">
 				{{ description }}
 			</span>
@@ -15,6 +15,7 @@
 		<div class="mt-2 mb-1">
 			<div class="flex flex-col rounded-lg bg-ctp-mantle">
 				<slot />
+
 				<div v-if="charCount || error" class="flex flex-row gap-2 rounded-b-lg px-2 py-1 text-xs">
 					<p
 						v-if="charCount"
@@ -44,7 +45,6 @@
 </template>
 
 <script setup lang="ts">
-import { formFieldDesc, formFieldLabel, formFieldOptional, formFieldRequired } from '$lib/classes';
 
 const props = defineProps<{
 	name: string;
