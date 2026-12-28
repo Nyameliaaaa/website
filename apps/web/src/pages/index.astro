@@ -71,12 +71,12 @@ const ramblings = (await getCollection('ramblings'))
 			</div>
 		</section>
 
-		<section>
+		<section class="max-lg:mt-2">
 			<h3 class={subHeading}>latest rambling</h3>
 
-			<ul class="mt-2 bg-ctp-mantle rounded-md p-2 border-2 border-ctp-pink">
-				<RamblingCard rambling={ramblings[0]} />
-			</ul>
+			<div class="mt-2 bg-ctp-mantle rounded-md p-3 border-2 border-ctp-pink">
+				<RamblingCard rambling={ramblings[0]} single />
+			</div>
 		</section>
 	</section>
 

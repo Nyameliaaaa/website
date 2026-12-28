@@ -7,14 +7,16 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
 	rambling: CollectionEntry<'ramblings'>;
+	single?: boolean;
 }
 
-const { rambling } = Astro.props;
+const { rambling, single} = Astro.props;
 const headingId = `rambling-${rambling.id}-heading`;
 const descId = `rambling-${rambling.id}-desc`;
+const Element = single ? 'div' : 'li';
 ---
 
-<li class="rounded-lg py-2" transition:name={`rambling-${rambling.id}`} transition:animate="fade">
+<Element>
 	<article aria-labelledby={headingId} aria-describedby={descId}>
 		<header class="mb-2.5">
 			<h2 id={headingId} class:list={[ramblingHeader, link, 'mb-1.25']}>
@@ -44,4 +46,4 @@ const descId = `rambling-${rambling.id}-desc`;
 			)
 		}
 	</article>
-</li>
+</Element>
