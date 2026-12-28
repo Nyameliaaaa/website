@@ -1,51 +1,35 @@
 <template>
-	<FieldLabel :name="name" :label="label" :description="description" :error="errorMessage" :required="required">
-		<div class="flex flex-col rounded-lg bg-ctp-mantle">
-			<component
-				:is="isTextArea ? 'textarea' : 'input'"
-				:value="value"
-				@input="value = ($event.target as HTMLInputElement).value"
-				:id="name"
-				:type="isTextArea ? undefined : type"
-				:class="[
-					'formField',
-					outlineMd,
-					isTextArea
-						? 'my-1 h-32 resize-none'
-						: {
-								'my-1': errorMessage || description,
-								'mt-1': !(errorMessage && description),
-							},
-				]"
-				:placeholder="placeholder"
-				:aria-invalid="!!errorMessage"
-				:aria-describedby="
-					[description && `${name}-description`, closeToMaxLength && `${name}-char-count`].filter(Boolean).join(' ') ||
-					undefined
-				"
-				:aria-errormessage="errorMessage && `${name}-error`"
-				:maxlength="maxLength"
-				@blur="handleBlur"
-			/>
-			<div v-if="maxLength" class="rounded-b-lg px-2 py-1">
-				<p
-					:aria-live="closeToMaxLength ? 'polite' : 'off'"
-					:id="`${name}-char-count`"
-					role="status"
-					aria-atomic="true"
-					:class="[
-						'text-xs',
-						{
-							'text-ctp-subtext0': !closeToMaxLength,
-							'text-ctp-peach': closeToMaxLength && !overMaxLength,
-							'text-ctp-maroon': overMaxLength,
-						},
-					]"
-				>
-					{{ value?.length ?? 0 }}/{{ maxLength }} characters <span v-if="overMaxLength">- over limit!</span>
-				</p>
-			</div>
-		</div>
+	<FieldLabel
+		:name="name"
+		:label="label"
+		:description="description"
+		:error="errorMessage"
+		:required="required"
+		:charCount="charCount"
+	>
+		<component
+			:is="isTextArea ? 'textarea' : 'input'"
+			:value="value"
+			@input="value = ($event.target as HTMLInputElement).value"
+			:id="name"
+			:type="isTextArea ? undefined : type"
+			:class="['formField', outlineMd, isTextArea ? 'h-32 resize-none' : '']"
+			:placeholder="placeholder"
+			:aria-invalid="!!errorMessage"
+			:aria-describedby="
+				[
+					description && `${name}-description`,
+					errorMessage && `${name}-error`,
+					nearLimit && `${name}-char-count`,
+				]
+					.filter(Boolean)
+					.join(' ') || undefined
+			"
+			:aria-errormessage="errorMessage && `${name}-error`"
+			:maxlength="maxLength"
+			:aria-required="required"
+			@blur="handleBlur"
+		/>
 	</FieldLabel>
 </template>
 
@@ -78,6 +62,17 @@ const { value, errorMessage, handleBlur } = useField<string>(() =>
 	props.isPayload ? `payload.${props.name}` : props.name
 );
 
-const closeToMaxLength = computed(() => !!(props.maxLength && value.value.length >= props.maxLength * 0.7));
-const overMaxLength = computed(() => !!(props.maxLength && value.value.length >= props.maxLength));
+const length = computed(() => value.value?.length ?? 0);
+const nearLimit = computed(() => !!(props.maxLength && length.value >= props.maxLength * 0.7));
+const atLimit = computed(() => !!(props.maxLength && length.value >= props.maxLength));
+const charCount = computed(() =>
+	props.maxLength
+		? {
+				max: props.maxLength,
+				current: length.value,
+				atLimit: atLimit.value,
+				nearLimit: nearLimit.value,
+			}
+		: undefined
+);
 </script>

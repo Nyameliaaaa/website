@@ -1,4 +1,4 @@
-import { LISTENBRAINZ_BASE, LISTENBRAINZ_USER, TTL } from '$/lib/consts';
+import { LISTENBRAINZ_BASE, LISTENBRAINZ_USER, MUSIC_PLACEHOLDERS, TTL } from '$/lib/consts';
 import { getArtistImage, getReleaseCoverUrl } from '$/lib/music';
 import { cachedFetch } from '$/lib/requests';
 import type {
@@ -16,7 +16,7 @@ const music = new Hono<{ Bindings: Cloudflare.Env }>();
 music.get('/recent-songs', async c => {
 	const data = await cachedFetch({
 		key: 'listenbrainz:listens:5',
-		url: `${LISTENBRAINZ_BASE}/1/user/${LISTENBRAINZ_USER}/listens?count=5`,
+		url: `${LISTENBRAINZ_BASE}/user/${LISTENBRAINZ_USER}/listens?count=5`,
 		ttl: TTL.LISTENBRAINZ_RECENT_SONGS,
 	});
 
@@ -32,8 +32,11 @@ music.get('/recent-songs', async c => {
 							caaReleaseMbid: track.track_metadata.mbid_mapping?.caa_release_mbid ?? null,
 							releaseGroupMbid: track.track_metadata.mbid_mapping?.release_group_mbid ?? null,
 							releaseMbid: track.track_metadata.mbid_mapping?.release_mbid ?? null,
+							placeholder: MUSIC_PLACEHOLDERS.TRACK,
 						}),
-						url: `https://musicbrainz.org/recording/${track.track_metadata.mbid_mapping?.recording_mbid}`,
+						url: track.track_metadata.mbid_mapping?.recording_mbid
+							? `https://musicbrainz.org/recording/${track.track_metadata.mbid_mapping?.recording_mbid}`
+							: `https://musicbrainz.org/search?query=${encodeURIComponent(`${track.track_metadata.artist_name} ${track.track_metadata.track_name}`)}&type=track`,
 					}) satisfies MusicRecentSong
 			)
 		),
@@ -45,7 +48,7 @@ music.get('/recent-songs', async c => {
 music.get('/top-artists', async c => {
 	const data = await cachedFetch({
 		key: 'listenbrainz:artists:10',
-		url: `${LISTENBRAINZ_BASE}/1/stats/user/${LISTENBRAINZ_USER}/artists?range=week&count=10`,
+		url: `${LISTENBRAINZ_BASE}/stats/user/${LISTENBRAINZ_USER}/artists?range=week&count=10`,
 		ttl: TTL.LISTENBRAINZ_TOP_ARTISTS,
 	});
 
@@ -71,7 +74,7 @@ music.get('/top-artists', async c => {
 music.get('/top-albums', async c => {
 	const data = await cachedFetch({
 		key: 'listenbrainz:albums:15',
-		url: `${LISTENBRAINZ_BASE}/1/stats/user/${LISTENBRAINZ_USER}/releases?range=month&count=15`,
+		url: `${LISTENBRAINZ_BASE}/stats/user/${LISTENBRAINZ_USER}/releases?range=month&count=15`,
 		ttl: TTL.LISTENBRAINZ_TOP_ALBUMS,
 	});
 
@@ -86,6 +89,7 @@ music.get('/top-albums', async c => {
 						images: getReleaseCoverUrl({
 							caaReleaseMbid: album.caa_release_mbid ?? null,
 							releaseMbid: album.release_mbid ?? null,
+							placeholder: MUSIC_PLACEHOLDERS.ALBUM,
 						}),
 						url: album.release_mbid
 							? `https://musicbrainz.org/release/${album.release_mbid}`

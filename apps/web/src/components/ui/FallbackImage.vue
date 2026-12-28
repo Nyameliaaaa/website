@@ -1,3 +1,7 @@
+<template>
+	<img :src="src" :alt="alt" :class="props.class" @error="onError" />
+</template>
+
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 
@@ -10,13 +14,9 @@ const props = defineProps<{
 const index = ref(0);
 const src = computed(() => props.images[index.value]);
 
-function onError() {
+const onError = () => {
 	if (index.value < props.images.length - 1) {
 		index.value++;
 	}
-}
+};
 </script>
-
-<template>
-	<img :src="src" :alt="alt" :class="props.class" @error="onError" />
-</template>

@@ -1,10 +1,10 @@
+import type Turnstile from '$components/forms/Turnstile.vue';
+import { useFormSubmit } from '$composables/useFormSubmit';
+import { useMutation } from '$composables/useMutation';
 import { toTypedSchema } from '@vee-validate/zod';
 import { withTurnstile, type WithTurnstileReturn } from '@website/contracts';
 import { useForm } from 'vee-validate';
 import { ref } from 'vue';
-import { useMutation } from './useMutation';
-import { useFormSubmit } from './useFormSubmit';
-import Turnstile from '$components/forms/Turnstile.vue';
 import type { z } from 'zod';
 
 export function useFormMutation<T extends z.ZodType>(

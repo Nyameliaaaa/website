@@ -1,7 +1,19 @@
 import type { requireRateLimit } from '$/middleware/rateLimit';
 
-export const LISTENBRAINZ_BASE = 'https://api.listenbrainz.org';
+export const LISTENBRAINZ_BASE = 'https://api.listenbrainz.org/1';
 export const LISTENBRAINZ_USER = 'nyameliaaaa';
+
+export const DEEZER_FALLBACK_ARTIST_IMAGES = [
+	'https://cdn-images.dzcdn.net/images/artist//500x500-000000-80-0-0.jpg',
+	'https://cdn-images.dzcdn.net/images/artist/d41d8cd98f00b204e9800998ecf8427e/500x500-000000-80-0-0.jpg',
+	'https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg',
+];
+
+export const MUSIC_PLACEHOLDERS = {
+	TRACK: '/music/placeholders/track.png',
+	ALBUM: '/music/placeholders/album.png',
+	ARTIST: '/music/placeholders/artist.png',
+};
 
 export const ADMIN_BASE = 'https://admin.nyamelia.workers.dev/app';
 

@@ -1,10 +1,11 @@
-import { TTL } from '$/lib/consts';
+import { DEEZER_FALLBACK_ARTIST_IMAGES, MUSIC_PLACEHOLDERS, TTL } from '$/lib/consts';
 import { cachedFetch, cacheKey } from '$/lib/requests';
 
 export const getReleaseCoverUrl = (params: {
 	caaReleaseMbid?: string;
 	releaseMbid?: string;
 	releaseGroupMbid?: string;
+	placeholder: string;
 }) => {
 	const possibleURLs: string[] = [];
 
@@ -20,11 +21,12 @@ export const getReleaseCoverUrl = (params: {
 		possibleURLs.push(`https://coverartarchive.org/release-group/${params.releaseGroupMbid}/front-500`);
 	}
 
-	if (possibleURLs.length) {
-		return possibleURLs;
-	}
+	possibleURLs.push(params.placeholder);
+	return possibleURLs;
+};
 
-	return ['data:,']; // forces the alt text to show
+const useIfNotDeezerPlaceholder = (image: string) => {
+	return !DEEZER_FALLBACK_ARTIST_IMAGES.includes(image) ? image : undefined;
 };
 
 export const getArtistImage = async (name: string, key: string): Promise<string> => {
@@ -35,8 +37,12 @@ export const getArtistImage = async (name: string, key: string): Promise<string>
 			ttl: TTL.DEEZER_ARTIST_AVATAR,
 		});
 
-		return res.data?.[0]?.picture_big ?? res.data?.[0]?.picture_medium ?? 'data:,';
+		return (
+			useIfNotDeezerPlaceholder(res.data?.[0]?.picture_big) ??
+			useIfNotDeezerPlaceholder(res.data?.[0]?.picture_medium) ??
+			MUSIC_PLACEHOLDERS.ARTIST
+		);
 	} catch {
-		return 'data:,';
+		return MUSIC_PLACEHOLDERS.ARTIST;
 	}
 };

@@ -3,14 +3,13 @@
 		<button
 			type="submit"
 			:class="[
-				'accentedOutline rounded-md border-2 px-5 py-1 font-medium motion-safe:transition-all motion-safe:duration-300',
+				'accentedOutline rounded-md border-2 px-5 py-1 font-semibold motion-safe:transition-all motion-safe:duration-300',
 				{
-					'cursor-pointer border-ctp-pink bg-ctp-mantle text-ctp-pink hover:bg-ctp-surface0':
-						!isSubmitting && meta.valid,
-					'cursor-not-allowed! border-ctp-surface0 bg-ctp-crust': isSubmitting || !meta.valid,
+					'cursor-pointer border-ctp-pink bg-ctp-mantle text-ctp-pink hover:bg-ctp-surface0': canSubmit,
+					'cursor-not-allowed! border-ctp-surface0 bg-ctp-crust': isDisabled,
 				},
 			]"
-			:disabled="isSubmitting || !meta.valid"
+			:disabled="isDisabled"
 			id="submit"
 			aria-describedby="submit-desc"
 		>
@@ -25,7 +24,7 @@
 		</button>
 
 		<Transition mode="out-in">
-			<p v-if="statusMessage" :class="formFieldDesc" id="submit-desc" aria-live="polite">
+			<p v-if="statusMessage" class="text-sm font-medium" id="submit-desc" aria-live="polite">
 				<span :class="statusMessage.error ? 'text-ctp-maroon' : 'text-ctp-green'">
 					{{ statusMessage.text }}
 				</span>
@@ -35,7 +34,6 @@
 </template>
 
 <script setup lang="ts">
-import { formFieldDesc } from '$lib/classes';
 import { Icon } from '@iconify/vue';
 import { useFormContext } from 'vee-validate';
 import { computed } from 'vue';
