@@ -3,6 +3,11 @@
 @plugin '@tailwindcss/typography';
 @plugin '@tailwindcss/forms';
 
+@import './base.css';
+@import './forms.css';
+@import './prose.css';
+@import './transitions.css';
+
 @theme {
 	/* --font-serif: 'IBM Plex Serif', serif; */
 	--font-display: 'IBM Plex Mono', monospace;
@@ -10,62 +15,12 @@
 	--font-mono: 'JetBrains Mono', monospace;
 }
 
-* {
-	scrollbar-width: thin;
-	scrollbar-color: var(--color-ctp-pink) var(--color-ctp-mantle);
-}
-
-:root {
-	interpolate-size: allow-keywords;
-}
-
-::-webkit-scrollbar {
-	width: 8px;
-}
-
-::-webkit-scrollbar-track {
-	background: var(--color-ctp-mantle);
-}
-
-::-webkit-scrollbar-thumb {
-	background: var(--color-ctp-pink);
-	border-radius: 4px;
-
-	&:hover {
-		background: var(--color-ctp-mauve);
-	}
-}
-
-@utility prose-ctp {
-	--tw-prose-body: var(--color-ctp-text);
-	--tw-prose-headings: var(--color-ctp-text);
-	--tw-prose-lead: var(--color-ctp-overlay2);
-	--tw-prose-links: var(--color-ctp-blue);
-	--tw-prose-bold: var(--color-ctp-text);
-	--tw-prose-counters: var(--color-ctp-overlay0);
-	--tw-prose-bullets: var(--color-ctp-surface2);
-	--tw-prose-hr: var(--color-ctp-surface1);
-	--tw-prose-quotes: var(--color-ctp-subtext0);
-	--tw-prose-quote-borders: var(--color-ctp-overlay2);
-	--tw-prose-captions: var(--color-ctp-text);
-	--tw-prose-kbd: var(--color-ctp-overlay2);
-	--tw-prose-kbd-shadows: color-mix(in oklab, var(--color-ctp-overlay2) 50%, transparent);
-	--tw-prose-code: var(--color-ctp-subtext0);
-	--tw-prose-pre-code: var(--color-ctp-subtext1);
-	--tw-prose-pre-bg: var(--color-ctp-mantle);
-	--tw-prose-th-borders: var(--color-ctp-surface2);
-	--tw-prose-td-borders: var(--color-ctp-surface0);
-}
 
 img {
 	@apply flex items-center justify-center text-ctp-text;
 	&:not([data-transparent]) {
 		@apply bg-ctp-mantle;
 	}
-}
-
-.formField {
-	@apply m-0 block w-full rounded-lg border-2 border-ctp-surface0 bg-ctp-base text-ctp-text placeholder-ctp-subtext0;
 }
 
 .accentedOutline,
@@ -75,82 +30,4 @@ img {
 
 .prose a {
 	@apply rounded-md;
-}
-
-.prose {
-	h1,
-	h2,
-	h3,
-	h4,
-	h5,
-	h6 {
-		@apply flex gap-1;
-
-		& a {
-			@apply font-sans text-ctp-pink;
-			@apply motion-safe:transition motion-safe:delay-[1ms] motion-safe:ease-in;
-			@apply pl-1 opacity-0;
-
-			&:hover {
-				@apply font-bold;
-				@apply hover:opacity-100 motion-safe:transition motion-safe:ease-out;
-			}
-		}
-	}
-
-	mark {
-		@apply bg-ctp-crust text-ctp-pink;
-	}
-
-	kbd {
-		@apply border-ctp-surface0;
-	}
-}
-
-@keyframes fadeOutUp {
-	from {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	to {
-		opacity: 0;
-		transform: translateY(-8px);
-	}
-}
-
-@keyframes fadeInUp {
-	from {
-		opacity: 0;
-		transform: translateY(16px);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes fadeOutDown {
-	from {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	to {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-}
-
-@keyframes fadeInDown {
-	from {
-		opacity: 0;
-		transform: translateY(-16px);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
 }

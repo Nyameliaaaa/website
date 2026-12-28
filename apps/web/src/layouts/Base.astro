@@ -2,57 +2,23 @@
 import BaseHead from '$components/layout/BaseHead.astro';
 import Container from '$components/layout/Container.astro';
 import FloatingControls from '$components/layout/FloatingControls.astro';
-import Footer from '$components/layout/Footer.astro';
-import GoBack from '$components/layout/GoBack.astro';
+import FooterSection from '$components/layout/FooterSection.astro';
 import Header from '$components/layout/Header.astro';
-import LesbianFlag from '$components/layout/LesbianFlag.astro';
+import Main from '$components/layout/Main.astro';
 import LatestStatus from '$components/statuses/LatestStatus.vue';
 import { body } from '$lib/classes';
 import '@/styles/global.css';
-import type { TransitionAnimationPair } from 'astro';
 
 interface Props {
 	title?: string;
 	description?: string;
 }
-
-const forwards: TransitionAnimationPair = {
-	old: {
-		name: 'fadeOutUp',
-		duration: '0.2s',
-		easing: 'ease-in',
-		fillMode: 'forwards',
-	},
-	new: {
-		name: 'fadeInUp',
-		duration: '0.3s',
-		delay: '0.2s',
-		easing: 'ease-out',
-		fillMode: 'backwards',
-	},
-};
-
-const backwards: TransitionAnimationPair = {
-	old: {
-		name: 'fadeOutDown',
-		duration: '0.2s',
-		easing: 'ease-in',
-		fillMode: 'forwards',
-	},
-	new: {
-		name: 'fadeInDown',
-		duration: '0.3s',
-		delay: '0.2s',
-		easing: 'ease-out',
-		fillMode: 'backwards',
-	},
-};
 ---
 
 <!doctype html>
 <html
 	lang="en"
-	class="bg-[#11111b] selection:bg-ctp-pink selection:text-ctp-crust"
+	class="selection:bg-ctp-pink selection:text-ctp-crust scroll-smooth"
 	transition:name="root"
 	transition:animate="none"
 >
@@ -60,7 +26,7 @@ const backwards: TransitionAnimationPair = {
 		<BaseHead {...Astro.props} />
 		<slot name="head" />
 	</head>
-	<body class="flex min-h-screen flex-col w-screen bg-ctp-base overflow-x-hidden scroll-smooth">
+	<body class="flex min-h-screen flex-col bg-ctp-base">
 		<FloatingControls />
 
 		<Container class="py-4">
@@ -71,28 +37,12 @@ const backwards: TransitionAnimationPair = {
 			<LatestStatus client:load />
 		</Container>
 
-		<div class="bg-ctp-base grow" transition:animate={{ forwards, backwards }}>
-			<Container class="mt-3 mb-5">
-				<slot name="left" slot="left" />
+		<Main>
+			<slot name="left" slot="left" />
+			<slot />
+			<slot name="right" slot="right" /></Main
+		>
 
-				<main class:list={[body]}>
-					<GoBack />
-
-					<slot />
-				</main>
-
-				<slot name="right" slot="right" />
-			</Container>
-		</div>
-
-		<div class="bg-ctp-crust">
-			<hr class="border border-ctp-surface0" />
-			<Container>
-				<Footer />
-				<LesbianFlag />
-			</Container>
-		</div>
-
-		<a class="hidden" rel="me" href="https://en.pronouns.page/@Nyameliaaaa"></a>
+		<FooterSection />
 	</body>
 </html>

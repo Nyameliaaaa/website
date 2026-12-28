@@ -8,26 +8,24 @@ interface Props {
 }
 
 const { props } = Astro;
-
-const hasInfo = props.title ?? props.description;
+const hasDescription = props.description || Astro.slots.has('description');
 ---
 
 <Base {...props}>
+	<slot name="head" slot="head" />
+
 	<article>
+		{props.title && <h1 class={pageTitle}>{props.title}</h1>}
 		{
-			hasInfo && (
-				<header class="mb-2">
-					<h1 class={pageTitle}>{props.title}</h1>
-					<p class={pageSubtitle}>
-						<slot name="description">{props.description}</slot>
-					</p>
-				</header>
+			hasDescription && (
+				<p class={pageSubtitle}>
+					<slot name="description">{props.description}</slot>
+				</p>
 			)
 		}
 		<slot />
 	</article>
 
 	<slot name="left" slot="left" />
-
 	<slot name="right" slot="right" />
 </Base>
