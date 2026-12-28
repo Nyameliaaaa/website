@@ -9,10 +9,10 @@
 				v-if="note.url"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="text-lg hover:text-ctp-text! motion-safe:transition-colors motion-safe:duration-300 rounded-md"
+				class="rounded-md text-lg hover:text-ctp-text! motion-safe:transition-colors motion-safe:duration-300"
 				:href="note.url"
-				:aria-label="`${note.name}'s website'`"
-				:title="`${note.name}'s website'`"
+				:aria-label="`${note.name}'s website`"
+				:title="`${note.name}'s website`"
 			>
 				<Icon icon="mdi:link-variant" :style="{ color: `var(--catppuccin-color-${note.borderColor})` }" />
 			</a>
@@ -45,7 +45,7 @@
 				}}
 			</time>
 			<a
-				v-if="note.id"
+				v-if="note.id && !noReport"
 				:href="`/guestbook/report?id=${note.id}`"
 				aria-label="report this note"
 				title="report this note"
@@ -67,5 +67,6 @@ import type { GETGuestbookID } from '@website/contracts';
 
 defineProps<{
 	note: GETGuestbookID;
+	noReport?: boolean;
 }>();
 </script>

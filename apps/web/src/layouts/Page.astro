@@ -23,7 +23,8 @@ const hasDescription = props.description || Astro.slots.has('description');
 				</p>
 			)
 		}
-		<slot />
+
+		<div class="mt-2"><slot /></div>
 	</article>
 
 	<slot name="left" slot="left" />

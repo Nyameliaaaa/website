@@ -2,7 +2,7 @@
 	<AsyncState :loading="loading" :error="error" :empty="false">
 		<template #error><GuestbookNote :note="failedFetchNote" /></template>
 
-		<GuestbookNote v-if="data" :note="data" />
+		<GuestbookNote v-if="data" :note="data" :no-report="true" />
 	</AsyncState>
 
 	<hr class="my-2 border border-dashed border-ctp-crust" />

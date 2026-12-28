@@ -93,6 +93,17 @@ import { guestbookSignInfo, guestbookSignSchema } from '@website/contracts';
 import { CATPPUCCIN_MACCHIATO_COLORS } from '@website/lib';
 import { navigate } from 'astro:transitions/client';
 import { computed } from 'vue';
+import z from 'zod';
+
+const validURL = (url?: string) => {
+	const parsed = z.httpUrl().safeParse(values.payload?.url);
+
+	if (parsed.success) {
+		return parsed.data;
+	}
+
+	return null;
+};
 
 const note = computed(() => {
 	return {
@@ -101,7 +112,7 @@ const note = computed(() => {
 		message: values.payload?.message || 'your message will appear here',
 		createdAt: new Date().toISOString(),
 		ameliaReply: null,
-		url: values.payload?.url ?? null,
+		url: validURL(values.payload?.url),
 		borderColor: values.payload?.borderColor ?? 'pink',
 	};
 });
