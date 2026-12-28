@@ -34,11 +34,11 @@ app.onError((err, c) => {
 	);
 });
 
-app.route('/api/music', music);
-app.route('/api/guestbook', guestbook);
-app.route('/api/message', message);
-app.route('/api/statuses', statuses);
-app.route('/api/asks', asks);
+app.route('/music', music);
+app.route('/guestbook', guestbook);
+app.route('/message', message);
+app.route('/statuses', statuses);
+app.route('/asks', asks);
 app.route('/internal', internal);
 app.route('/', rss);
 
