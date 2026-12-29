@@ -30,12 +30,12 @@ const props = defineProps<{
 }>();
 
 import AsyncState from '$components/ui/AsyncState.vue';
-import { useWorker } from '$composables/useWorker';
+import { useAPI } from '@/composables/useAPI';
 import { caption, leadText } from '$lib/classes';
 import type { GETStatusLatest } from '@website/contracts';
 import { onMounted } from 'vue';
 
-const { loading, error, data, useFetch } = useWorker<GETStatusLatest>('statuses/latest');
+const { loading, error, data, useFetch } = useAPI<GETStatusLatest>('statuses/latest');
 
 onMounted(() => useFetch());
 </script>

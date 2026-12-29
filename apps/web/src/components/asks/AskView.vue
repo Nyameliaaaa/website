@@ -12,11 +12,11 @@
 import Ask from '$components/asks/Ask.vue';
 import AsyncState from '$components/ui/AsyncState.vue';
 import Paginator from '$components/ui/Paginator.vue';
-import { useWorker } from '$composables/useWorker';
+import { useAPI } from '@/composables/useAPI';
 import type { GETAsk } from '@website/contracts';
 import { onMounted } from 'vue';
 
-const { loading, error, data, useFetch } = useWorker<GETAsk>('asks');
+const { loading, error, data, useFetch } = useAPI<GETAsk>('asks');
 
 onMounted(() => useFetch());
 </script>

@@ -3,12 +3,12 @@ import IconLink from '$components/link/IconLink.astro';
 import AllStatuses from '$components/statuses/AllStatuses.vue';
 import Divider from '$components/ui/Divider.astro';
 import Page from '$layouts/Page.astro';
-import { WORKERS_URL } from '$lib/consts';
+import { API_URL } from '$lib/consts';
 import { STATUSES_RSS_DESCRIPTION, STATUSES_RSS_TITLE } from '@website/lib';
 ---
 
 <Page title={STATUSES_RSS_TITLE} description={STATUSES_RSS_DESCRIPTION}>
-	<IconLink url={`${WORKERS_URL}/statuses.xml`} icon="rss" text="subscribe via rss" />
+	<IconLink url={`${API_URL}/statuses.xml`} icon="rss" text="subscribe via rss" />
 
 	<Divider />
 

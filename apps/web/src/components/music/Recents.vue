@@ -9,7 +9,7 @@
 <script setup lang="ts">
 import AsyncState from '$components/ui/AsyncState.vue';
 import MediaGrid from '$components/ui/MediaGrid.vue';
-import { useWorker } from '$composables/useWorker';
+import { useAPI } from '@/composables/useAPI';
 import type { MediaGridItem } from '$types/media';
 import type { GETMusicRecentSongs } from '@website/contracts';
 import { onMounted } from 'vue';
@@ -32,7 +32,7 @@ const migrateDataFormat = (data: GETMusicRecentSongs): MediaGridItem[] => {
 	}));
 };
 
-const { loading, error, data, useFetch } = useWorker<GETMusicRecentSongs>('music/recent-songs');
+const { loading, error, data, useFetch } = useAPI<GETMusicRecentSongs>('music/recent-songs');
 
 onMounted(() => useFetch({ handler: data => (props.preview ? { data: data.data.slice(0, 5) } : data) }));
 </script>

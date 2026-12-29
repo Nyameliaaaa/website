@@ -24,13 +24,13 @@ import FormWithTurnstile from '$components/forms/FormWithTurnstile.vue';
 import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
 import AsyncState from '$components/ui/AsyncState.vue';
 import { useFormMutation } from '$composables/useFormMutation';
-import { useWorker } from '$composables/useWorker';
+import { useAPI } from '@/composables/useAPI';
 import { guestbookReportInfo, postGuestbookReportSchema, type GETGuestbookID } from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 import { onMounted } from 'vue';
 
 const id = new URLSearchParams(window.location.search).get('id');
-const { loading, error, data, useFetch } = useWorker<GETGuestbookID>(`guestbook/${id}`);
+const { loading, error, data, useFetch } = useAPI<GETGuestbookID>(`guestbook/${id}`);
 
 const notFound = 'you may not report nothing. literally 1984';
 const failedFetchNote: GETGuestbookID = {
