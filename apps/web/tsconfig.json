@@ -2,7 +2,7 @@
 	"compilerOptions": {
 		"jsx": "preserve",
 		"paths": {
-			"@/*": ["./src/*"],
+			"$styles/*": ["./src/styles/*"],
 			"$assets/*": ["./src/assets/*"],
 			"$components/*": ["./src/components/*"],
 			"$composables/*": ["./src/composables/*"],

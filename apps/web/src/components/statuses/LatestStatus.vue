@@ -30,7 +30,7 @@ const props = defineProps<{
 }>();
 
 import AsyncState from '$components/ui/AsyncState.vue';
-import { useAPI } from '@/composables/useAPI';
+import { useAPI } from '$composables/useAPI';
 import { caption, leadText } from '$lib/classes';
 import type { GETStatusLatest } from '@website/contracts';
 import { onMounted } from 'vue';

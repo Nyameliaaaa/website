@@ -16,7 +16,7 @@ const props = defineProps<{
 import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
 import AsyncState from '$components/ui/AsyncState.vue';
 import Paginator from '$components/ui/Paginator.vue';
-import { useAPI } from '@/composables/useAPI';
+import { useAPI } from '$composables/useAPI';
 import type { GETGuestbook } from '@website/contracts';
 import { onMounted } from 'vue';
 

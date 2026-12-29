@@ -12,7 +12,7 @@
 import Ask from '$components/asks/Ask.vue';
 import AsyncState from '$components/ui/AsyncState.vue';
 import Paginator from '$components/ui/Paginator.vue';
-import { useAPI } from '@/composables/useAPI';
+import { useAPI } from '$composables/useAPI';
 import type { GETAsk } from '@website/contracts';
 import { onMounted } from 'vue';
 
