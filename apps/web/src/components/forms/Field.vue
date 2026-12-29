@@ -24,6 +24,7 @@
 			:aria-errormessage="errorMessage && `${name}-error`"
 			:maxlength="maxLength"
 			:aria-required="required"
+			v-bind="$attrs"
 			@blur="handleBlur"
 		/>
 	</FieldLabel>
@@ -34,6 +35,7 @@ import FieldLabel from '$components/forms/FieldLabel.vue';
 import { useField } from 'vee-validate';
 import { computed, type InputTypeHTMLAttribute } from 'vue';
 
+defineOptions({ inheritAttrs: false });
 const props = withDefaults(
 	defineProps<{
 		name: string;

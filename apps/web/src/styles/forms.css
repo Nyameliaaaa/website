@@ -5,3 +5,43 @@
 		@apply m-0 block w-full rounded-lg border-2 border-ctp-surface0 bg-ctp-base text-ctp-text placeholder-ctp-subtext0;
 	}
 }
+
+:root {
+	/* backgrounds & text */
+	--toastify-font-family: var(--font-sans);
+	--toastify-color-light: var(--color-ctp-base);
+	--toastify-text-color-light: var(--color-ctp-text);
+	--toastify-color-dark: var(--color-ctp-base);
+	--toastify-text-color-dark: var(--color-ctp-text);
+
+	/* semantic accents (same token names, resolved by active flavor) */
+	--toastify-color-info: var(--color-ctp-blue);
+	--toastify-color-success: var(--color-ctp-green);
+	--toastify-color-warning: var(--color-ctp-yellow);
+	--toastify-color-error: var(--color-ctp-red);
+
+	/* progress bars */
+	--toastify-color-progress-light: var(--color-ctp-mauve);
+	--toastify-color-progress-dark: var(--color-ctp-mauve);
+	--toastify-color-progress-info: var(--color-ctp-blue);
+	--toastify-color-progress-success: var(--color-ctp-green);
+	--toastify-color-progress-warning: var(--color-ctp-yellow);
+	--toastify-color-progress-error: var(--color-ctp-red);
+
+	/* icons */
+	--toastify-icon-color-info: var(--color-ctp-blue);
+	--toastify-icon-color-success: var(--color-ctp-green);
+	--toastify-icon-color-warning: var(--color-ctp-yellow);
+	--toastify-icon-color-error: var(--color-ctp-red);
+}
+
+.Toastify__toast-theme--light,
+.Toastify__toast-theme--dark {
+	border: 1px solid var(--color-ctp-surface0);
+	border-radius: 10px;
+}
+
+.Toastify__close-button--light,
+.Toastify__close-button--dark {
+	color: var(--color-ctp-subtext0);
+}

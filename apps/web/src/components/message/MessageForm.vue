@@ -1,6 +1,6 @@
 <template>
-	<form @submit.prevent="submit" :class="`flex flex-col gap-2 ${isMessagesPage ? '' : 'not-prose'}`" novalidate>
-		<div class="flex flex-col gap-2 lg:flex-row">
+	<FormWithTurnstile :class="{ 'not-prose': !isMessagesPage }">
+		<FieldRow>
 			<Field
 				label="name"
 				description="doesn't have to be your legal name"
@@ -18,72 +18,51 @@
 				placeholder="hi@example.com"
 				:required="messageInfo.email.required"
 			/>
-		</div>
+		</FieldRow>
 
-		<div class="w-full">
-			<Field
-				name="subject"
-				label="title"
-				placeholder="what is the general Vibe(TM)"
-				:required="messageInfo.subject.required"
-				:max-length="messageInfo.subject.maxLength"
-			/>
-		</div>
-
-		<div class="w-full">
-			<Field
-				name="message"
-				label="message"
-				placeholder="what do u wanna say"
-				is-text-area
-				:required="messageInfo.message.required"
-				:max-length="messageInfo.message.maxLength"
-			/>
-		</div>
-
-		<Turnstile ref="turnstileRef" name="turnstileToken" />
-
-		<SubmitButton
-			:status="status"
-			idle-text="send :3"
-			idle-icon="message-arrow-right"
-			loading-text="sending :3"
-			:success-text="isMessagesPage ? 'sent! sending you back in a bit ^^' : `sent!`"
-			:error-text="errorText"
+		<Field
+			label="title"
+			name="subject"
+			placeholder="what is the general Vibe(TM)"
+			:required="messageInfo.subject.required"
+			:max-length="messageInfo.subject.maxLength"
 		/>
-	</form>
+
+		<Field
+			label="message"
+			name="message"
+			placeholder="what do u wanna say"
+			is-text-area
+			:required="messageInfo.message.required"
+			:max-length="messageInfo.message.maxLength"
+		/>
+	</FormWithTurnstile>
 </template>
 
 <script setup lang="ts">
 import Field from '$components/forms/Field.vue';
-import SubmitButton from '$components/forms/SubmitButton.vue';
-import Turnstile from '$components/forms/Turnstile.vue';
+import FieldRow from '$components/forms/FieldRow.vue';
+import FormWithTurnstile from '$components/forms/FormWithTurnstile.vue';
 import { useFormMutation } from '$composables/useFormMutation';
 import { messageInfo, messageSchema } from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 
 const props = withDefaults(defineProps<{ isMessagesPage?: boolean }>(), { isMessagesPage: false });
 
-const { submit, status, errorText, turnstileRef, resetForm, resetTurnstile } = useFormMutation(
+const { reset } = useFormMutation(
 	messageSchema,
 	'message',
 	{ name: '', email: '', subject: '', message: '' },
 	{
-		onSuccess: () => {
-			if (props.isMessagesPage) {
-				setTimeout(() => navigate('/'), 3000);
-			} else {
-				setTimeout(() => {
-					resetForm();
-					resetTurnstile();
-					turnstileRef.value?.reset();
-					status.value = 'idle';
-				}, 3000);
-			}
+		button: {
+			idleText: 'send :3',
+			idleIcon: 'message-arrow-right-outline',
+			loadingText: 'sending :3',
+			successText: props.isMessagesPage ? 'sent! sending you back in a bit ^^' : 'sent!',
 		},
-		getErrorText: code => {
-			if (code === 'TURNSTILE_FAILED') return "something's fishy about this, are you a fishmonger?";
-			if (code === 'DISABLED_FORM') return 'amelia may not be messaged at the moment';
+		errorMessages: { DISABLED_FORM: 'amelia may not be messaged at the moment' },
+		onSuccess: () => {
+			setTimeout(() => (props.isMessagesPage ? navigate('/') : reset()), 3000);
 		},
 	}
 );

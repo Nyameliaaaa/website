@@ -1,8 +1,8 @@
 <template>
 	<div class="w-full">
-		<label class="flex flex-row gap-2" :for="name">
+		<label class="flex flex-row gap-1" :for="name">
 			<span class="font-semibold">{{ label }}</span>
-			<span v-if="required" class="text-ctp-pink">*</span>
+			<span v-if="required" class="text-ctp-pink" aria-hidden="true">*</span>
 			<span v-else class="text-ctp-subtext1">(optional)</span>
 		</label>
 
@@ -45,7 +45,6 @@
 </template>
 
 <script setup lang="ts">
-
 const props = defineProps<{
 	name: string;
 	label: string;

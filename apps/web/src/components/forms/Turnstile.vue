@@ -1,23 +1,44 @@
 <template>
-	<div class="w-1/2">
-		<div :id="elementId"></div>
-	</div>
+	<div ref="el" class="w-full md:w-1/2"></div>
 </template>
 
 <script setup lang="ts">
 import { useField } from 'vee-validate';
-import { useTurnstile } from '$composables/useTurnstile';
-import { watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
-const props = defineProps<{ name: string }>();
-
-const elementId = `turnstile-${props.name}`;
+const props = withDefaults(defineProps<{ name?: string }>(), { name: 'turnstileToken' });
 const { value } = useField<string>(() => props.name);
-const { token, reset } = useTurnstile(elementId);
 
-watch(token, val => {
-	value.value = val;
+const el = ref<HTMLElement>();
+let widgetId: string | undefined;
+let interval: ReturnType<typeof setInterval> | undefined;
+
+const render = () => {
+	if (!window.turnstile || !el.value) return;
+	clearInterval(interval);
+
+	widgetId = window.turnstile.render(el.value, {
+		sitekey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
+		size: 'flexible',
+		callback: (token: string) => (value.value = token),
+		'expired-callback': () => (value.value = ''),
+		'error-callback': () => (value.value = ''),
+	});
+};
+
+onMounted(() => {
+	interval = setInterval(render, 50);
 });
 
-defineExpose({ reset });
+onBeforeUnmount(() => {
+	clearInterval(interval);
+	if (widgetId) window.turnstile?.remove(widgetId);
+});
+
+defineExpose({
+	reset: () => {
+		value.value = '';
+		if (widgetId) window.turnstile?.reset(widgetId);
+	},
+});
 </script>

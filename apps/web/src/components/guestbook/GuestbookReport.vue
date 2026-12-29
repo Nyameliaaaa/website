@@ -7,46 +7,32 @@
 
 	<hr class="my-2 border border-dashed border-ctp-crust" />
 
-	<form novalidate @submit.prevent="submit">
-		<div class="mb-4 w-full">
-			<Field
-				label="reason"
-				id="message"
-				name="message"
-				placeholder="what's wrong w this note"
-				is-text-area
-				:required="guestbookReportInfo.message.required"
-				:max-length="guestbookReportInfo.message.maxLength"
-			/>
-		</div>
-
-		<Turnstile ref="turnstileRef" name="turnstileToken" />
-
-		<SubmitButton
-			:status="status"
-			idle-text="report"
-			idle-icon="report"
-			loading-text="reporting :3"
-			successText="reported! sending u back in a bit ^^"
-			:error-text="errorText"
+	<FormWithTurnstile>
+		<Field
+			label="reason"
+			name="message"
+			placeholder="what's wrong w this note"
+			is-text-area
+			v-bind="guestbookReportInfo.message"
 		/>
-	</form>
+	</FormWithTurnstile>
 </template>
 
 <script setup lang="ts">
 import Field from '$components/forms/Field.vue';
-import SubmitButton from '$components/forms/SubmitButton.vue';
-import Turnstile from '$components/forms/Turnstile.vue';
+import FormWithTurnstile from '$components/forms/FormWithTurnstile.vue';
 import GuestbookNote from '$components/guestbook/GuestbookNote.vue';
 import AsyncState from '$components/ui/AsyncState.vue';
+import { useFormMutation } from '$composables/useFormMutation';
 import { useWorker } from '$composables/useWorker';
-import { useFormMutation } from '@/composables/useFormMutation';
 import { guestbookReportInfo, postGuestbookReportSchema, type GETGuestbookID } from '@website/contracts';
 import { navigate } from 'astro:transitions/client';
 import { onMounted } from 'vue';
 
 const id = new URLSearchParams(window.location.search).get('id');
 const { loading, error, data, useFetch } = useWorker<GETGuestbookID>(`guestbook/${id}`);
+
+const notFound = 'you may not report nothing. literally 1984';
 const failedFetchNote: GETGuestbookID = {
 	id: 0,
 	name: 'the guestbook',
@@ -57,18 +43,24 @@ const failedFetchNote: GETGuestbookID = {
 	ameliaReply: null,
 };
 
-const { submit, status, errorText, turnstileRef } = useFormMutation(
+useFormMutation(
 	postGuestbookReportSchema,
 	`guestbook/${id}/report`,
 	{ message: '' },
 	{
+		button: {
+			idleText: 'report',
+			idleIcon: 'report',
+			loadingText: 'reporting :3',
+			successText: 'reported! sending u back in a bit ^^',
+		},
+		errorMessages: {
+			DISABLED_FORM: 'you may not report notes at this time due to Reasons(TM)',
+			ENTRY_NOT_FOUND: notFound,
+			INVALID_ID: notFound,
+		},
 		onSuccess: () => {
 			setTimeout(() => navigate('/guestbook'), 3000);
-		},
-		getErrorText: code => {
-			if (code === 'TURNSTILE_FAILED') return "something's fishy about this, are you a fishmonger?";
-			if (code === 'DISABLED_FORM') return 'you may not report notes at this time due to Reasons(TM)';
-			if (code === 'ENTRY_NOT_FOUND' || code === 'INVALID_ID') return 'you may not report nothing. literally 1984';
 		},
 	}
 );
