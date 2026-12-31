@@ -1,14 +1,5 @@
 <template>
-	<TransitionRoot
-		:show="isOpen"
-		as="template"
-		enter="duration-300 ease-out"
-		enter-from="opacity-0"
-		enter-to="opacity-100"
-		leave="duration-200 ease-in"
-		leave-from="opacity-100"
-		leave-to="opacity-0"
-	>
+	<TransitionRoot :show="isOpen" as="template" :v-bind="transitionRootProps">
 		<Dialog @close="isOpen = false" class="relative z-50">
 			<div class="fixed inset-0 bg-ctp-crust/70" aria-hidden="true" />
 
@@ -67,6 +58,15 @@ import { guestbookReportInfo, type GETGuestbookID } from '@website/contracts';
 
 const props = defineProps<{ note: GETGuestbookID }>();
 const isOpen = defineModel<boolean>('isOpen', { required: true });
+
+const transitionRootProps = {
+	enter: 'transition-opacity motion-safe:duration-300',
+	enterFrom: 'opacity-0',
+	enterTo: 'opacity-100',
+	leave: 'transition-opacity motion-safe:duration-300',
+	leaveFrom: 'opacity-100',
+	leaveTo: 'opacity-0',
+};
 
 const form = useFormProps();
 </script>
