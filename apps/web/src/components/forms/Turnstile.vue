@@ -1,12 +1,15 @@
 <template>
-	<div ref="el" class="w-full md:w-1/2"></div>
+	<div ref="el" :class="maxWidth ? 'w-full' : 'w-full md:w-1/2'"></div>
 </template>
 
 <script setup lang="ts">
 import { useField } from 'vee-validate';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
-const props = withDefaults(defineProps<{ name?: string }>(), { name: 'turnstileToken' });
+const props = withDefaults(defineProps<{ name?: string; maxWidth?: boolean }>(), {
+	name: 'turnstileToken',
+	maxWidth: false,
+});
 const { value } = useField<string>(() => props.name);
 
 const el = ref<HTMLElement>();

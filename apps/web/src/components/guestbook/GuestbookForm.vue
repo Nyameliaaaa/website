@@ -94,8 +94,8 @@ const { values } = useFormMutation(
 			idleText: 'sign :3',
 			idleIcon: 'pencil',
 			loadingText: 'signing :3',
-			successText: 'signed! sending u back in a bit ^^',
 		},
+		successMessage: 'signed! sending u back in a bit ^^',
 		errorMessages: { DISABLED_FORM: "you can't sign the guestbook right now </3" },
 		onSuccess: () => {
 			setTimeout(() => navigate('/guestbook'), 3000);

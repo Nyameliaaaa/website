@@ -13,7 +13,7 @@
 			@input="value = ($event.target as HTMLInputElement).value"
 			:id="name"
 			:type="isTextArea ? undefined : type"
-			:class="isTextArea ? 'h-32 resize-none' : undefined"
+			:class="{ 'h-32 resize-none': isTextArea }"
 			:placeholder="placeholder"
 			:aria-invalid="!!errorMessage"
 			:aria-describedby="

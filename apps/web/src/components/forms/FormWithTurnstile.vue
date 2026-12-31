@@ -13,7 +13,7 @@
 <script setup lang="ts">
 import SubmitButton from '$components/forms/SubmitButton.vue';
 import Turnstile from '$components/forms/Turnstile.vue';
-import { useFormState } from '$composables/useFormMutation';
+import { useFormProps } from '$composables/useFormProps';
 
-const form = useFormState();
+const form = useFormProps();
 </script>

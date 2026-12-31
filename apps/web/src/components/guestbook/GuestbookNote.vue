@@ -3,6 +3,8 @@
 		class="mb-2 w-full rounded-lg border-2 bg-ctp-mantle p-3"
 		:style="{ borderColor: `var(--catppuccin-color-${note.borderColor})` }"
 	>
+		<ReportForm v-if="reportable" :note="note" v-model:is-open="isOpen" />
+
 		<div class="flex flex-row items-center justify-between">
 			<p :class="caption">{{ note.name }}</p>
 			<a
@@ -44,18 +46,16 @@
 						.toLowerCase()
 				}}
 			</time>
-			<a
-				v-if="note.id && !noReport"
-				:href="`/guestbook/report?id=${note.id}`"
+
+			<button
+				v-if="reportable"
+				@click="isOpen = true"
 				aria-label="report this note"
 				title="report this note"
+				class="rounded-full p-1 hover:bg-ctp-surface0 motion-safe:transition-colors motion-safe:duration-300"
 			>
-				<Icon
-					icon="mdi:flag"
-					class="text-lg hover:text-ctp-text! motion-safe:transition-colors motion-safe:duration-300"
-					:style="{ color: `var(--catppuccin-color-${note.borderColor})` }"
-				/>
-			</a>
+				<Icon icon="mdi:flag" :style="{ color: `var(--catppuccin-color-${note.borderColor})` }" />
+			</button>
 		</div>
 	</div>
 </template>
@@ -64,9 +64,14 @@
 import { caption, leadText } from '$lib/classes';
 import { Icon } from '@iconify/vue';
 import type { GETGuestbookID } from '@website/contracts';
+import { computed, ref } from 'vue';
+import ReportForm from '$components/guestbook/ReportForm.vue';
 
-defineProps<{
+const { note, noReport } = defineProps<{
 	note: GETGuestbookID;
 	noReport?: boolean;
 }>();
+
+const isOpen = ref(false);
+const reportable = computed(() => note.id && !noReport);
 </script>

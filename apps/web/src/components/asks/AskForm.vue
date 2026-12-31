@@ -31,8 +31,8 @@ useFormMutation(
 			idleText: 'ask :3',
 			idleIcon: 'message-question',
 			loadingText: 'asking :3',
-			successText: 'asked! sending u back in a bit ^^',
 		},
+		successMessage: 'asked! sending u back in a bit ^^',
 		errorMessages: { DISABLED_FORM: 'interesting question, how about no?' },
 		onSuccess: () => {
 			setTimeout(() => navigate('/asks'), 3000);

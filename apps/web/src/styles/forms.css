@@ -2,7 +2,7 @@
 	button[data-select-button],
 	input,
 	textarea {
-		@apply m-0 block w-full rounded-lg border-2 border-ctp-surface0 bg-ctp-base text-ctp-text placeholder-ctp-subtext0;
+		@apply m-0 block w-full rounded-lg border-2 border-ctp-surface0 bg-ctp-base text-ctp-text placeholder-ctp-subtext0 focus:bg-ctp-mantle not-focus:aria-invalid:border-ctp-red;
 	}
 }
 
@@ -37,11 +37,10 @@
 
 .Toastify__toast-theme--light,
 .Toastify__toast-theme--dark {
-	border: 1px solid var(--color-ctp-surface0);
-	border-radius: 10px;
+	@apply rounded-md border-2 border-ctp-surface0;
 }
 
 .Toastify__close-button--light,
 .Toastify__close-button--dark {
-	color: var(--color-ctp-subtext0);
+	@apply text-ctp-subtext0 hover:text-ctp-overlay0;
 }

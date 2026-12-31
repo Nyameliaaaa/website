@@ -23,11 +23,15 @@
 	div[data-disclosure],
 	input,
 	textarea {
-		@apply focus-visible:ring-2 focus-visible:ring-ctp-pink focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base focus-visible:outline-none;
+		@apply duration-200 focus-visible:ring-2 focus-visible:ring-ctp-pink focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base focus-visible:outline-none motion-safe:transition-all;
 	}
 
 	a {
 		@apply rounded-md text-ctp-pink hover:underline hover:underline-offset-2;
+	}
+
+	button {
+		@apply cursor-pointer;
 	}
 
 	img {

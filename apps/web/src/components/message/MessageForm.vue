@@ -58,8 +58,8 @@ const { reset } = useFormMutation(
 			idleText: 'send :3',
 			idleIcon: 'message-arrow-right-outline',
 			loadingText: 'sending :3',
-			successText: props.isMessagesPage ? 'sent! sending you back in a bit ^^' : 'sent!',
 		},
+		successMessage: props.isMessagesPage ? 'sent! sending you back in a bit ^^' : 'sent!',
 		errorMessages: { DISABLED_FORM: 'amelia may not be messaged at the moment' },
 		onSuccess: () => {
 			setTimeout(() => (props.isMessagesPage ? navigate('/') : reset()), 3000);
