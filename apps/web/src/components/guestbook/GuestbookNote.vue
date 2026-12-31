@@ -11,7 +11,7 @@
 				v-if="note.url"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="rounded-md text-lg hover:text-ctp-text! motion-safe:transition-colors motion-safe:duration-300"
+				class="rounded-full p-1 hover:bg-ctp-surface0 motion-safe:transition-colors motion-safe:duration-300"
 				:href="note.url"
 				:aria-label="`${note.name}'s website`"
 				:title="`${note.name}'s website`"
